@@ -6,26 +6,22 @@
   <title>こもれび村 (Komorebi Village)</title>
   <style>
     /* =========================================================================
-       1. BASE RESET & DESIGN TOKENS (100% Pure Vanilla CSS)
+       1. DESIGN TOKENS & RESET (100% Pure Vanilla CSS)
        ========================================================================= */
     :root {
-      --outer-bg: #D5DEC9;
+      --outer-bg: #E9EFE4;
       --surface: #FFFFFF;
-      --surface-soft: #F5F6F3;
-      --surface-tint: #EFF4F5;
-      --border-soft: #E9ECE6;
+      --surface-soft: #F6F7F4;
+      --surface-tint: #EFF5F6;
+      --border-soft: #E8ECE5;
       --text-main: #25303A;
       --text-muted: #76828D;
-      --accent: #F27D42;
-      --accent-dark: #DC682E;
-      --accent-soft: #FFF1E8;
-      --gold-bg: #FEF4D8;
-      --gold-text: #B8731E;
-      --green-accent: #78B85C;
-      --backdrop-slate: #464957;
-      --backdrop-sky: #CFEAF9;
-      --backdrop-sunset: #F4C8A8;
-      --backdrop-sage: #A8B899;
+      --accent: #F27D52;
+      --accent-dark: #DC673C;
+      --accent-soft: #FFF1EB;
+      --gold-bg: #FEF5DA;
+      --gold-text: #B4711C;
+      --green-accent: #77B75B;
     }
 
     *, *::before, *::after {
@@ -56,15 +52,15 @@
     }
 
     /* =========================================================================
-       2. APP SHELL (Desktop Mobile Frame / Mobile Full Viewport)
+       2. MOBILE APP SHELL
        ========================================================================= */
     .app-shell {
       width: 100%;
-      max-width: 420px;
-      height: min(92vh, 840px);
+      max-width: 430px;
+      height: min(92vh, 860px);
       background-color: var(--surface);
       border-radius: 32px;
-      box-shadow: 0 24px 60px rgba(45, 55, 40, 0.14), 0 4px 16px rgba(45, 55, 40, 0.06);
+      box-shadow: 0 24px 60px rgba(45, 58, 42, 0.14), 0 4px 16px rgba(45, 58, 42, 0.06);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -72,9 +68,7 @@
     }
 
     @media (max-width: 480px) {
-      body {
-        padding: 0;
-      }
+      body { padding: 0; }
       .app-shell {
         max-width: 100%;
         height: 100dvh;
@@ -83,7 +77,7 @@
       }
     }
 
-    /* 2-1. Top Bar */
+    /* Top Header Bar */
     .top-bar {
       flex-shrink: 0;
       display: flex;
@@ -92,13 +86,7 @@
       padding: 14px 18px 10px;
       background: var(--surface);
       border-bottom: 1px solid #F1F3EF;
-      z-index: 10;
-    }
-
-    .top-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      z-index: 20;
     }
 
     .top-title {
@@ -116,7 +104,7 @@
     }
 
     .pill-lv {
-      background: var(--backdrop-slate);
+      background: #3A3F52;
       color: #FFFFFF;
       font-size: 11px;
       font-weight: 800;
@@ -137,7 +125,7 @@
       gap: 4px;
     }
 
-    /* 2-2. Main Scroll Area */
+    /* Scrollable Main Area */
     .main-scroll {
       flex: 1;
       overflow-y: auto;
@@ -146,25 +134,13 @@
       background: var(--surface);
     }
 
-    .main-scroll::-webkit-scrollbar {
-      width: 0;
-      height: 0;
-    }
+    .main-scroll::-webkit-scrollbar { width: 0; height: 0; }
 
-    .tab-panel {
-      display: none;
-      padding: 0 0 24px;
-    }
+    .tab-panel { display: none; padding-bottom: 24px; }
+    .tab-panel.active { display: block; }
+    .pad-panel { padding: 16px 18px 24px; }
 
-    .tab-panel.active {
-      display: block;
-    }
-
-    .pad-panel {
-      padding: 16px 18px 24px;
-    }
-
-    /* 2-3. Bottom Navigation (5 Tabs + Active Orange Dot) */
+    /* Bottom Navigation (5 Tabs + Active Orange Dot) */
     .bottom-nav {
       flex-shrink: 0;
       height: 68px;
@@ -196,9 +172,7 @@
       transition: color 0.18s ease;
     }
 
-    .nav-btn.active {
-      color: var(--accent);
-    }
+    .nav-btn.active { color: var(--accent); }
 
     .nav-dot {
       width: 5px;
@@ -212,17 +186,14 @@
       transition: opacity 0.18s ease, transform 0.18s ease;
     }
 
-    .nav-btn.active .nav-dot {
-      opacity: 1;
-      transform: scale(1);
-    }
+    .nav-btn.active .nav-dot { opacity: 1; transform: scale(1); }
 
     /* =========================================================================
-       3. POP-OUT ISOMETRIC ISLAND STAGE (Matching Reference Image)
+       3. TIME-OF-DAY BACKDROP & FLOATING ISOMETRIC ISLAND STAGE
        ========================================================================= */
     .stage-card {
       background: #FFFFFF;
-      padding: 16px 14px 12px;
+      padding: 18px 14px 12px;
       position: relative;
       user-select: none;
     }
@@ -233,18 +204,18 @@
       inset: 8px;
       border-radius: 22px;
       border: 2.5px dashed var(--accent);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 14px;
       font-weight: 800;
       color: var(--accent);
-      z-index: 30;
+      z-index: 60;
       pointer-events: none;
     }
 
-    /* Horizontal Rounded Rectangle Backdrop BEHIND the island */
+    /* Rounded Rectangle Backdrop Panel BEHIND the middle of the island */
     .backdrop-rect {
       position: absolute;
       width: 92%;
@@ -252,22 +223,51 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      border-radius: 20px;
-      background-color: var(--backdrop-slate);
+      border-radius: 24px;
       overflow: hidden;
       z-index: 1;
-      transition: background-color 0.35s ease;
+      transition: background 0.5s ease;
     }
 
-    .backdrop-rect.theme-slate  { background-color: var(--backdrop-slate); }
-    .backdrop-rect.theme-sky    { background-color: var(--backdrop-sky); }
-    .backdrop-rect.theme-sunset { background-color: var(--backdrop-sunset); }
-    .backdrop-rect.theme-sage   { background-color: var(--backdrop-sage); }
+    .backdrop-rect.tod-morning {
+      background: linear-gradient(180deg, #A9D6F5 0%, #E8F1DF 60%, #FCE5CD 100%);
+    }
+    .backdrop-rect.tod-day {
+      background: linear-gradient(180deg, #7CC3F2 0%, #BFE4FA 100%);
+    }
+    .backdrop-rect.tod-evening {
+      background: linear-gradient(180deg, #5F6896 0%, #D98175 55%, #F7C186 100%);
+    }
+    .backdrop-rect.tod-night {
+      background: linear-gradient(180deg, #35394D 0%, #464B60 100%);
+    }
 
-    /* Drifting flat rounded clouds inside backdrop */
+    /* Sky Celestial Elements (Sun / Moon / Stars) */
+    .sky-celestial {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 0.95; transform: scale(1.15); }
+    }
+
+    .sky-star {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starTwinkle 2.8s ease-in-out infinite;
+    }
+    .sky-star.s2 { animation-delay: -0.9s; animation-duration: 3.4s; }
+    .sky-star.s3 { animation-delay: -1.7s; animation-duration: 2.3s; }
+
+    /* Drifting Stylized Flat Rounded-Bar Clouds (Left -> Right) */
     @keyframes cloudDrift {
-      0%   { transform: translateX(-120px); }
-      100% { transform: translateX(420px); }
+      0%   { transform: translateX(-130px); }
+      100% { transform: translateX(430px); }
     }
 
     .cloud-svg {
@@ -276,27 +276,46 @@
       pointer-events: none;
       will-change: transform;
       animation: cloudDrift linear infinite;
-      opacity: 0.14;
-      transition: opacity 0.35s ease;
     }
 
-    .backdrop-rect.theme-sky .cloud-svg,
-    .backdrop-rect.theme-sunset .cloud-svg,
-    .backdrop-rect.theme-sage .cloud-svg {
-      opacity: 0.65;
+    .cloud-a { top: 16px; width: 96px; animation-duration: 32s; animation-delay: -5s; }
+    .cloud-b { top: 54px; width: 72px; animation-duration: 44s; animation-delay: -22s; }
+    .cloud-c { top: 92px; width: 84px; animation-duration: 52s; animation-delay: -36s; }
+
+    .backdrop-rect.tod-morning .cloud-path { fill: rgba(255, 255, 255, 0.78); }
+    .backdrop-rect.tod-day     .cloud-path { fill: rgba(255, 255, 255, 0.88); }
+    .backdrop-rect.tod-evening .cloud-path { fill: rgba(255, 224, 200, 0.56); }
+    .backdrop-rect.tod-night   .cloud-path { fill: rgba(220, 230, 255, 0.14); }
+
+    /* Corner Time-of-Day Pill (Tappable to cycle) & Labels */
+    .tod-badge-btn {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      z-index: 25;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      transition: transform 0.14s ease;
     }
 
-    .cloud-a { top: 18px; width: 92px; animation-duration: 34s; animation-delay: -6s; }
-    .cloud-b { top: 58px; width: 70px; animation-duration: 46s; animation-delay: -24s; }
-    .cloud-c { top: 96px; width: 82px; animation-duration: 54s; animation-delay: -38s; }
+    .tod-badge-btn:active { transform: scale(0.95); }
 
-    /* Subtle Typographic Accents inspired by reference image */
     .stage-label-top {
       position: absolute;
       top: 12px;
       left: 20px;
       z-index: 4;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.08em;
       color: #B4BCC4;
@@ -316,7 +335,7 @@
     }
 
     .stage-badge-lv {
-      background: #464957;
+      background: #3A3F52;
       color: #FFFFFF;
       font-size: 9px;
       font-weight: 800;
@@ -333,6 +352,21 @@
       line-height: 1.1;
     }
 
+    .tap-mode-banner {
+      display: none;
+      margin: 0 14px 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .tap-mode-banner.active { display: block; }
+
     /* Pop-Out Isometric Island Viewport */
     .island-viewport {
       position: relative;
@@ -344,29 +378,18 @@
     .island-sticker-wrap {
       position: absolute;
       inset: 0;
-      transition: filter 0.25s ease;
     }
 
     .island-sticker-wrap.has-outline {
       filter:
-        drop-shadow(2px 0 0 #FFFFFF)
-        drop-shadow(-2px 0 0 #FFFFFF)
-        drop-shadow(0 2px 0 #FFFFFF)
-        drop-shadow(0 -2px 0 #FFFFFF)
-        drop-shadow(0 10px 18px rgba(35, 42, 52, 0.16));
+        drop-shadow(2.5px 0 0 #FFFFFF)
+        drop-shadow(-2.5px 0 0 #FFFFFF)
+        drop-shadow(0 2.5px 0 #FFFFFF)
+        drop-shadow(0 -2.5px 0 #FFFFFF)
+        drop-shadow(0 12px 20px rgba(35, 42, 52, 0.16));
     }
 
-    .island-base-img {
-      position: absolute;
-      left: 50%;
-      top: 52%;
-      transform: translate(-50%, -50%);
-      width: 82%;
-      height: auto;
-      pointer-events: none;
-      z-index: 2;
-    }
-
+    .island-base-img,
     .fallback-island-svg {
       position: absolute;
       left: 50%;
@@ -374,8 +397,8 @@
       transform: translate(-50%, -50%);
       width: 84%;
       height: auto;
-      z-index: 2;
       pointer-events: none;
+      z-index: 2;
     }
 
     .sprites-layer {
@@ -387,15 +410,9 @@
 
     .iso-sprite {
       position: absolute;
-      transform: translate(-50%, -100%);
-      transform-origin: bottom center;
+      transform: translate(-50%, -50%);
       pointer-events: auto;
       cursor: pointer;
-      transition: transform 0.16s ease;
-    }
-
-    .iso-sprite:active {
-      transform: translate(-50%, -100%) scale(0.95);
     }
 
     .iso-sprite img {
@@ -405,27 +422,51 @@
       pointer-events: none;
     }
 
-    /* SVG Animation Overlay (aligned 400x300) */
-    .svg-fx-overlay {
+    /* House Wrapper: Holds House PNG + House-Relative SVG Overlay (NEVER misaligns!) */
+    .house-wrapper {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 25;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .house-wrapper.tap-placing {
+      cursor: crosshair;
+      outline: 2px dashed var(--accent);
+      outline-offset: 4px;
+      border-radius: 10px;
+    }
+
+    .house-wrapper img,
+    .house-wrapper .fallback-house-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    /* House-Local SVG Overlay (exact 0..100% coordinate space of the house box) */
+    .house-svg-overlay {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 12;
-      pointer-events: none;
       overflow: visible;
+      pointer-events: none;
+      z-index: 10;
     }
 
-    /* Lineless faint light-gray chimney smoke */
+    /* Lineless faint light-gray chimney smoke (4 circles, seamless loop) */
     @keyframes smokeRise {
-      0%   { transform: translate(0px, 0px) scale(0.32); opacity: 0; }
-      20%  { transform: translate(2px, -7px) scale(0.76); opacity: 0.55; }
-      65%  { transform: translate(5px, -21px) scale(1.18); opacity: 0.30; }
-      100% { transform: translate(8px, -36px) scale(1.52); opacity: 0; }
+      0%   { transform: translate(0px, 0px) scale(0.35); opacity: 0; }
+      22%  { transform: translate(1.5px, -6px) scale(0.82); opacity: 0.9; }
+      68%  { transform: translate(4px, -18px) scale(1.22); opacity: 0.5; }
+      100% { transform: translate(6.5px, -30px) scale(1.55); opacity: 0; }
     }
 
     .smoke-circle {
-      fill: rgba(235, 240, 245, 0.55);
+      fill: rgba(215, 222, 230, 0.42);
       stroke: none;
       transform-box: fill-box;
       transform-origin: center;
@@ -436,51 +477,36 @@
     .smoke-3 { animation-delay: -2.0s; }
     .smoke-4 { animation-delay: -3.0s; }
 
-    .svg-fx-overlay.timer-running .smoke-circle { animation-duration: 2.4s; }
-    .svg-fx-overlay.timer-running .smoke-2 { animation-delay: -0.6s; }
-    .svg-fx-overlay.timer-running .smoke-3 { animation-delay: -1.2s; }
-    .svg-fx-overlay.timer-running .smoke-4 { animation-delay: -1.8s; }
+    .house-svg-overlay.timer-running .smoke-circle { animation-duration: 2.4s; }
+    .house-svg-overlay.timer-running .smoke-2 { animation-delay: -0.6s; }
+    .house-svg-overlay.timer-running .smoke-3 { animation-delay: -1.2s; }
+    .house-svg-overlay.timer-running .smoke-4 { animation-delay: -1.8s; }
 
-    /* Yellow roof wind-up key */
+    /* Golden-yellow Roof Wind-Up Key Rotation (scaleX 3D-like spin) */
     @keyframes keySpin {
       0%   { transform: scaleX(1); }
-      25%  { transform: scaleX(0.15); }
+      25%  { transform: scaleX(0.14); }
       50%  { transform: scaleX(-1); }
-      75%  { transform: scaleX(-0.15); }
+      75%  { transform: scaleX(-0.14); }
       100% { transform: scaleX(1); }
     }
 
     .key-head-spin {
       transform-box: fill-box;
       transform-origin: center;
-      animation: keySpin 1.6s linear infinite;
-      animation-play-state: paused;
+      animation: keySpin 4.8s linear infinite;
     }
 
-    .svg-fx-overlay.timer-running .key-head-spin {
-      animation-play-state: running;
+    .house-svg-overlay.timer-running .key-head-spin {
+      animation-duration: 1.3s;
     }
 
-    /* Waterfall sparkles */
-    @keyframes sparkleDrop {
-      0%   { transform: translateY(0); opacity: 0; }
-      30%  { opacity: 0.85; }
-      85%  { opacity: 0.55; }
-      100% { transform: translateY(16px); opacity: 0; }
-    }
-
-    .wf-sparkle {
-      animation: sparkleDrop 1.5s linear infinite;
-    }
-    .wf-sp2 { animation-delay: -0.5s; }
-    .wf-sp3 { animation-delay: -1.0s; }
-
-    /* Stage tooltip */
+    /* Stage Tooltip */
     .stage-tooltip {
       position: absolute;
-      top: 10px;
+      bottom: 12px;
       right: 16px;
-      z-index: 15;
+      z-index: 30;
       background: rgba(37, 48, 58, 0.9);
       color: #FFFFFF;
       font-size: 11px;
@@ -488,18 +514,15 @@
       padding: 5px 12px;
       border-radius: 999px;
       opacity: 0;
-      transform: translateY(-4px);
+      transform: translateY(4px);
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .stage-tooltip.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .stage-tooltip.show { opacity: 1; transform: translateY(0); }
 
     /* =========================================================================
-       4. SHARED CARDS, BUTTONS, PILLS, FORM CONTROLS
+       4. SHARED CARDS, BUTTONS, CHIPS & FORMS
        ========================================================================= */
     .home-body {
       padding: 6px 18px 20px;
@@ -514,33 +537,13 @@
       justify-content: space-between;
       gap: 10px;
       background: var(--accent-soft);
-      border: 1px dashed #F4B38E;
+      border: 1.5px dashed #F4B396;
       border-radius: 16px;
       padding: 10px 14px;
       cursor: pointer;
-      transition: background 0.16s ease;
     }
 
-    .import-banner:hover {
-      background: #FFE7D8;
-    }
-
-    .import-banner.hidden {
-      display: none;
-    }
-
-    .import-banner-text {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent-dark);
-    }
-
-    .import-banner-sub {
-      font-size: 10px;
-      font-weight: 700;
-      color: #A06444;
-      margin-top: 2px;
-    }
+    .import-banner.hidden { display: none; }
 
     .metrics-grid {
       display: grid;
@@ -560,26 +563,9 @@
       border-color: #E2ECEE;
     }
 
-    .metric-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .metric-value {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.15;
-    }
-
-    .metric-sub {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
+    .metric-label { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+    .metric-value { font-size: 22px; font-weight: 800; color: var(--text-main); line-height: 1.15; }
+    .metric-sub   { font-size: 10px; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
 
     .action-row {
       display: grid;
@@ -592,7 +578,7 @@
       background: var(--surface-soft);
       color: var(--text-main);
       border-radius: 999px;
-      padding: 11px 8px;
+      padding: 11px 6px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
@@ -600,18 +586,16 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      transition: transform 0.14s ease, background 0.14s ease;
+      transition: transform 0.14s ease;
     }
 
-    .pill-btn:active {
-      transform: scale(0.96);
-    }
+    .pill-btn:active { transform: scale(0.96); }
 
     .pill-btn.primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #FFFFFF;
-      box-shadow: 0 6px 14px rgba(242, 125, 66, 0.28);
+      box-shadow: 0 6px 14px rgba(242, 125, 82, 0.28);
     }
 
     .btn-primary {
@@ -624,38 +608,29 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(242, 125, 66, 0.25);
+      box-shadow: 0 6px 16px rgba(242, 125, 82, 0.25);
       transition: transform 0.14s ease, background 0.14s ease;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-dark);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.45;
-      box-shadow: none;
-      cursor: not-allowed;
-    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.45; box-shadow: none; cursor: not-allowed; }
 
     .btn-soft {
       border: 1px solid var(--border-soft);
       background: #FFFFFF;
       color: var(--text-main);
       border-radius: 999px;
-      padding: 10px 14px;
-      font-size: 12px;
+      padding: 9px 14px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.14s ease;
     }
 
-    .btn-soft:active {
-      transform: scale(0.96);
+    .btn-soft.active-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
     }
 
     .card-box {
@@ -666,43 +641,21 @@
       margin-bottom: 14px;
     }
 
-    .card-box.white {
-      background: #FFFFFF;
-    }
-
-    .card-box.tint {
-      background: var(--surface-tint);
-      border-color: #E2ECEE;
-    }
-
-    .card-box.gold {
-      background: var(--gold-bg);
-      border-color: #F4E0AE;
-    }
+    .card-box.tint { background: var(--surface-tint); border-color: #E2ECEE; }
+    .card-box.gold { background: var(--gold-bg); border-color: #F4E0AE; }
 
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .section-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .section-sub {
-      margin: 0 0 12px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
+    .section-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--text-main); }
+    .section-sub   { margin: 0 0 10px; font-size: 11px; font-weight: 700; color: var(--text-muted); }
 
     .running-card {
-      background: var(--backdrop-slate);
+      background: #3A3F52;
       color: #FFFFFF;
       border-radius: 20px;
       padding: 14px 16px;
@@ -712,29 +665,49 @@
       cursor: pointer;
     }
 
-    .running-card.show {
+    .running-card.show { display: flex; }
+
+    .chip-row {
       display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      flex: 1;
+      min-width: 56px;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 8px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .chip-btn.active {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #FFFFFF;
     }
 
     /* =========================================================================
-       5. TIMER TAB
+       5. TIMER, GACHA, DECORATE & RECORDS SPECIFIC
        ========================================================================= */
     .timer-ring-wrap {
       position: relative;
-      width: 196px;
-      height: 196px;
-      margin: 8px auto 18px;
+      width: 192px;
+      height: 192px;
+      margin: 6px auto 16px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .timer-ring-svg {
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
+    .timer-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
     .timer-center {
       position: absolute;
       inset: 0;
@@ -744,130 +717,21 @@
       justify-content: center;
     }
 
-    .timer-clock {
-      font-size: 38px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-main);
-      line-height: 1.1;
-    }
+    .timer-clock { font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .timer-meta  { font-size: 11px; font-weight: 700; color: var(--accent); margin-top: 4px; }
 
-    .timer-meta {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-top: 4px;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .chip-btn {
-      flex: 1;
-      min-width: 60px;
-      border: 1px solid var(--border-soft);
-      background: var(--surface-soft);
-      color: var(--text-muted);
-      border-radius: 999px;
-      padding: 9px 10px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-
-    .chip-btn.active {
-      background: var(--text-main);
-      border-color: var(--text-main);
-      color: #FFFFFF;
-    }
-
-    .timer-controls {
-      display: flex;
-      gap: 10px;
-    }
-
-    /* =========================================================================
-       6. GACHA & UPGRADE TAB
-       ========================================================================= */
-    .house-grid {
+    .house-grid, .prop-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 14px;
     }
 
-    .house-card {
+    .house-card, .prop-card {
       background: #FFFFFF;
       border: 1.5px solid var(--border-soft);
       border-radius: 18px;
       padding: 10px;
-      text-align: center;
-    }
-
-    .house-card.current {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .house-thumb {
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 6px 0;
-    }
-
-    .house-thumb img {
-      max-height: 100%;
-      max-width: 100%;
-      object-fit: contain;
-    }
-
-    .gacha-capsule {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 34px;
-      margin: 0 auto 10px;
-      box-shadow: 0 6px 14px rgba(184, 115, 30, 0.12);
-    }
-
-    @keyframes shakeCapsule {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      25% { transform: rotate(-14deg) scale(1.06); }
-      50% { transform: rotate(14deg) scale(1.08); }
-      75% { transform: rotate(-10deg) scale(1.05); }
-    }
-
-    .gacha-capsule.shaking {
-      animation: shakeCapsule 0.42s ease-in-out infinite;
-    }
-
-    /* =========================================================================
-       7. DECORATE TAB
-       ========================================================================= */
-    .prop-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .prop-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 12px 10px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -875,9 +739,11 @@
       gap: 6px;
     }
 
-    .prop-thumb {
-      width: 58px;
-      height: 58px;
+    .house-card.current { border-color: var(--accent); background: var(--accent-soft); }
+
+    .house-thumb, .prop-thumb {
+      width: 62px;
+      height: 62px;
       border-radius: 14px;
       background: var(--surface-tint);
       display: flex;
@@ -886,37 +752,42 @@
       padding: 6px;
     }
 
-    .prop-thumb img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
+    .house-thumb img, .prop-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .prop-thumb img.locked { opacity: 0.25; filter: grayscale(1); }
+
+    .gacha-capsule {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 10px;
+      box-shadow: 0 6px 14px rgba(180, 113, 28, 0.12);
     }
 
-    .prop-thumb img.locked {
-      opacity: 0.28;
-      filter: grayscale(1);
+    @keyframes shakeCapsule {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-14deg) scale(1.06); }
+      50% { transform: rotate(14deg) scale(1.08); }
+      75% { transform: rotate(-10deg) scale(1.05); }
     }
+    .gacha-capsule.shaking { animation: shakeCapsule 0.4s ease-in-out infinite; }
 
-    .slider-group {
-      margin-bottom: 10px;
-    }
-
+    .slider-group { margin-bottom: 9px; }
     .slider-head {
       display: flex;
       justify-content: space-between;
       font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .select-input {
+    .select-input, .text-input {
       width: 100%;
       padding: 10px 14px;
       border-radius: 999px;
@@ -925,13 +796,34 @@
       font-size: 12px;
       font-weight: 800;
       color: var(--text-main);
-      margin-bottom: 12px;
       outline: none;
     }
 
-    /* =========================================================================
-       8. LOG & ASSETS TAB
-       ========================================================================= */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .toggle-pill {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      background: #E5E8E2;
+      color: var(--text-muted);
+    }
+    .toggle-pill.on { background: var(--accent); color: #FFFFFF; }
+
     .asset-slot {
       background: #FFFFFF;
       border: 1px solid var(--border-soft);
@@ -942,19 +834,6 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 8px;
-    }
-
-    .asset-slot-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .asset-slot-status {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-top: 2px;
     }
 
     .upload-label {
@@ -980,13 +859,13 @@
       background: #FFFFFF;
       border: 1px solid var(--border-soft);
       border-radius: 12px;
-      padding: 6px;
+      padding: 6px 4px;
       text-align: center;
     }
 
     .thumb-item img {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       object-fit: contain;
       display: block;
       margin: 0 auto 4px;
@@ -1002,68 +881,6 @@
       text-overflow: ellipsis;
     }
 
-    .theme-dots {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .theme-btn {
-      border: 2px solid transparent;
-      border-radius: 14px;
-      padding: 8px 4px;
-      background: #FFFFFF;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .theme-btn.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .theme-swatch {
-      width: 26px;
-      height: 16px;
-      border-radius: 6px;
-    }
-
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #FFFFFF;
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 8px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .toggle-pill {
-      border: none;
-      border-radius: 999px;
-      padding: 5px 14px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      background: #E5E8E2;
-      color: var(--text-muted);
-    }
-
-    .toggle-pill.on {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-
     .log-row {
       background: #FFFFFF;
       border: 1px solid var(--border-soft);
@@ -1076,16 +893,7 @@
       margin-bottom: 8px;
     }
 
-    .debug-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    /* =========================================================================
-       9. TOAST & MODAL
-       ========================================================================= */
+    /* Toast & Modal */
     .toast {
       position: absolute;
       top: 14px;
@@ -1103,11 +911,7 @@
       white-space: nowrap;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .modal-backdrop {
       position: absolute;
@@ -1119,10 +923,7 @@
       padding: 20px;
       z-index: 80;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       width: 100%;
@@ -1145,31 +946,21 @@
       justify-content: center;
       padding: 12px;
     }
+    .modal-visual img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
-    .modal-visual img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .hidden-input {
-      display: none;
-    }
+    .hidden-input { display: none; }
   </style>
 </head>
 <body>
 
   <div class="app-shell">
-    <!-- Toast Notification -->
     <div id="toast" class="toast"></div>
 
     <!-- =======================================================================
          TOP BAR
          ======================================================================= -->
     <header class="top-bar">
-      <div class="top-brand">
-        <h1 class="top-title">こもれび村</h1>
-      </div>
+      <h1 class="top-title">こもれび村</h1>
       <div class="top-badges">
         <span id="topLvPill" class="pill-lv">LV.1</span>
         <span class="pill-coin">🪙 <span class="coin-val">200</span></span>
@@ -1182,96 +973,55 @@
     <main id="mainScroll" class="main-scroll">
 
       <!-- =====================================================================
-           TAB 1: ホーム (HOME)
+           SHARED STAGE (Visible on Home & Decorate tabs for live adjustment!)
            ===================================================================== -->
-      <section id="tab-home" class="tab-panel active">
-        <!-- Pop-out Isometric Island Stage -->
+      <div id="stageHost">
         <div id="stageCard" class="stage-card">
           <div class="stage-label-top">KOMOREBI</div>
+          <button id="todBadgeBtn" class="tod-badge-btn" onclick="cycleTimeOfDay()" title="タップで時間帯プレビュー切替">🌙 夜</button>
           <div id="stageTooltip" class="stage-tooltip"></div>
 
-          <!-- Horizontal Rounded Rectangle Backdrop BEHIND the island -->
-          <div id="backdropRect" class="backdrop-rect theme-slate">
+          <!-- Horizontal Rounded Rectangle Backdrop Panel -->
+          <div id="backdropRect" class="backdrop-rect tod-day">
+            <!-- Celestial SVG (Sun / Moon / Stars) -->
+            <svg id="skyCelestialSvg" class="sky-celestial" viewBox="0 0 380 180" preserveAspectRatio="xMidYMid slice"></svg>
+
+            <!-- Stylized Flat Rounded-Bar Clouds Drifting Left -> Right -->
             <svg class="cloud-svg cloud-a" viewBox="0 0 120 40" fill="none">
-              <path d="M12 6 H96 A7 7 0 0 1 96 20 H74 A5 5 0 0 0 74 30 H106 A5 5 0 0 1 106 40 H32 A5 5 0 0 1 32 30 H48 A5 5 0 0 0 48 20 H12 A7 7 0 0 1 12 6 Z" fill="#FFFFFF"/>
+              <path class="cloud-path" d="M12 6 H96 A7 7 0 0 1 96 20 H74 A5 5 0 0 0 74 30 H106 A5 5 0 0 1 106 40 H32 A5 5 0 0 1 32 30 H48 A5 5 0 0 0 48 20 H12 A7 7 0 0 1 12 6 Z"/>
             </svg>
             <svg class="cloud-svg cloud-b" viewBox="0 0 120 40" fill="none">
-              <path d="M18 8 H100 A6 6 0 0 1 100 20 H80 A5 5 0 0 0 80 30 H92 A5 5 0 0 1 92 40 H26 A5 5 0 0 1 26 30 H44 A5 5 0 0 0 44 20 H18 A6 6 0 0 1 18 8 Z" fill="#FFFFFF"/>
+              <path class="cloud-path" d="M18 8 H100 A6 6 0 0 1 100 20 H80 A5 5 0 0 0 80 30 H92 A5 5 0 0 1 92 40 H26 A5 5 0 0 1 26 30 H44 A5 5 0 0 0 44 20 H18 A6 6 0 0 1 18 8 Z"/>
             </svg>
             <svg class="cloud-svg cloud-c" viewBox="0 0 120 40" fill="none">
-              <path d="M10 10 H86 A6 6 0 0 1 86 22 H62 A5 5 0 0 0 62 32 H98 A4 4 0 0 1 98 40 H28 A4 4 0 0 1 28 32 H38 A5 5 0 0 0 38 22 H10 A6 6 0 0 1 10 10 Z" fill="#FFFFFF"/>
+              <path class="cloud-path" d="M10 10 H86 A6 6 0 0 1 86 22 H62 A5 5 0 0 0 62 32 H98 A4 4 0 0 1 98 40 H28 A4 4 0 0 1 28 32 H38 A5 5 0 0 0 38 22 H10 A6 6 0 0 1 10 10 Z"/>
             </svg>
           </div>
 
           <!-- Pop-Out Isometric Island Layer -->
           <div class="island-viewport">
             <div id="islandStickerWrap" class="island-sticker-wrap has-outline">
-              <!-- Built-in Fallback Isometric SVG Island -->
+              <!-- Built-in SVG Fallback Island -->
               <svg id="fallbackIslandSvg" class="fallback-island-svg" viewBox="0 0 360 280" fill="none">
-                <!-- Grass Top -->
                 <polygon points="180,38 326,112 180,186 34,112" fill="#92D36E"/>
                 <polygon points="180,38 250,74 180,110 110,74" fill="#A2DC7F"/>
-                <!-- Dirt Sides -->
                 <polygon points="34,112 180,186 180,224 34,150" fill="#C99768"/>
                 <polygon points="326,112 180,186 180,224 326,150" fill="#AD7D52"/>
                 <polygon points="34,112 180,186 180,196 34,122" fill="#77B954"/>
                 <polygon points="326,112 180,186 180,196 326,122" fill="#67A646"/>
-                <!-- River & Pond -->
                 <polygon points="236,96 270,114 218,142 184,124" fill="#69C4F0"/>
                 <polygon points="218,142 252,160 222,176 188,158" fill="#52B6E8"/>
                 <polygon points="222,176 252,160 252,198 222,214" fill="#46A6DC"/>
-                <!-- Stepping Stones -->
                 <ellipse cx="144" cy="140" rx="10" ry="5" fill="#E6DEC8"/>
                 <ellipse cx="122" cy="152" rx="10" ry="5" fill="#E6DEC8"/>
-                <!-- Cute Red Cottage -->
-                <polygon points="154,116 196,138 196,102 154,80" fill="#D95D4D"/>
-                <polygon points="196,138 226,122 226,86 196,102" fill="#B9483B"/>
-                <polygon points="146,84 184,56 232,82 196,104" fill="#F27D42"/>
-                <polygon points="146,84 184,56 196,104" fill="#E06932"/>
-                <!-- Chimney -->
-                <rect x="196" y="54" width="12" height="18" rx="2" fill="#C56A50"/>
-                <!-- Door & Window -->
-                <polygon points="168,123 180,129 180,109 168,103" fill="#F6E5C6"/>
-                <polygon points="205,118 217,112 217,100 205,106" fill="#FFF2B8"/>
-                <!-- Little Tree -->
-                <rect x="248" y="64" width="7" height="18" rx="3" fill="#8C6245"/>
-                <circle cx="252" cy="56" r="16" fill="#6BB655"/>
-                <circle cx="242" cy="60" r="10" fill="#80C866"/>
               </svg>
 
               <!-- Loaded Base Island PNG -->
               <img id="islandBaseImg" class="island-base-img" style="display:none;" alt="こもれび村の島" />
 
-              <!-- House & Props Sprites Layer -->
+              <!-- Props + House Layer (House has its own relative SVG overlay inside!) -->
               <div id="spritesLayer" class="sprites-layer"></div>
             </div>
-
-            <!-- Synchronized SVG Animation Overlay -->
-            <svg id="svgFxOverlay" class="svg-fx-overlay" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
-              <!-- Chimney Smoke (Lineless faint light-gray circles) -->
-              <g id="svgSmokeGroup" transform="translate(216, 72)">
-                <circle class="smoke-circle smoke-1" cx="0" cy="0" r="6"></circle>
-                <circle class="smoke-circle smoke-2" cx="2" cy="-2" r="7.5"></circle>
-                <circle class="smoke-circle smoke-3" cx="-1" cy="-1" r="6.5"></circle>
-                <circle class="smoke-circle smoke-4" cx="1" cy="0" r="5.5"></circle>
-              </g>
-
-              <!-- Yellow Roof Wind-Up Key -->
-              <g id="svgKeyGroup" transform="translate(194, 76)">
-                <rect x="-2.5" y="0" width="5" height="10" rx="2" fill="#E5B13A"></rect>
-                <g class="key-head-spin">
-                  <circle cx="-6" cy="-4" r="5.5" fill="none" stroke="#F7D06B" stroke-width="3.2"></circle>
-                  <circle cx="6" cy="-4" r="5.5" fill="none" stroke="#F7D06B" stroke-width="3.2"></circle>
-                </g>
-              </g>
-
-              <!-- Subtle Waterfall Sparkles -->
-              <g id="svgWaterSparkles" opacity="0.85">
-                <circle class="wf-sparkle" cx="248" cy="176" r="2.2" fill="#FFFFFF"></circle>
-                <circle class="wf-sparkle wf-sp2" cx="255" cy="182" r="1.8" fill="#E6F7FF"></circle>
-                <circle class="wf-sparkle wf-sp3" cx="243" cy="186" r="1.6" fill="#FFFFFF"></circle>
-              </g>
-            </svg>
           </div>
 
           <div class="stage-label-bottom">
@@ -1280,19 +1030,27 @@
           </div>
         </div>
 
-        <!-- Home Content Below Stage -->
+        <div id="tapModeBanner" class="tap-mode-banner">
+          🎯 おうちの屋根をタップすると、その位置にねじが移動します！
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           TAB 1: ホーム (HOME)
+           ===================================================================== -->
+      <section id="tab-home" class="tab-panel active">
         <div class="home-body">
-          <!-- Compact PNG Import Banner (Auto-hides when all 3 sheets are loaded) -->
+          <!-- Compact Batch Import Banner (Auto-hides when all 3 sheets are loaded) -->
           <label id="homeImportBanner" class="import-banner">
             <div>
-              <div class="import-banner-text">📂 3枚のPNG素材をまとめて読み込む</div>
-              <div class="import-banner-sub">自動判別・白背景透過・切り出しして保存（ドロップもOK）</div>
+              <div style="font-size:12px; font-weight:800; color:var(--accent-dark);">📂 3枚まとめて読み込む（自動判別）</div>
+              <div style="font-size:10px; font-weight:700; color:#9E6244; margin-top:2px;">ベース島・おうち4種・小物8種を自動透過＆切り出し</div>
             </div>
-            <span style="font-size:16px;">➔</span>
+            <span style="font-size:16px; color:var(--accent-dark);">➔</span>
             <input type="file" multiple accept="image/*" class="hidden-input" onchange="handleMultiUpload(this.files); this.value='';" />
           </label>
 
-          <!-- Quick Running Timer Status Card -->
+          <!-- Quick Running Timer Status -->
           <div id="homeRunningCard" class="running-card" onclick="switchTab('timer')">
             <div>
               <div style="font-size:10px; font-weight:700; opacity:0.8;">🔑 ネジ巻き集中タイマー稼働中</div>
@@ -1301,25 +1059,25 @@
             <div id="homeRunningClock" style="font-size:22px; font-weight:800; font-variant-numeric:tabular-nums;">25:00</div>
           </div>
 
-          <!-- 2-Column Metric Cards -->
+          <!-- 2-Column Summary Widgets -->
           <div class="metrics-grid">
             <div class="metric-card tint">
-              <div class="metric-label">⏱ 今日の集中</div>
+              <div class="metric-label">⏱ 今日の作業時間</div>
               <div class="metric-value"><span id="homeTodayMin">0</span><span style="font-size:12px; font-weight:700;"> 分</span></div>
               <div class="metric-sub">累計 <span id="homeTotalMin">0</span>分</div>
             </div>
             <div class="metric-card">
-              <div class="metric-label">🪙 節約・ごほうびコイン</div>
-              <div class="metric-value"><span class="coin-val">200</span></div>
-              <div class="metric-sub" id="homeHouseName">小さな木の小屋</div>
+              <div class="metric-label">🏡 村レベル・所有</div>
+              <div class="metric-value">Lv.<span id="homeLvNum">1</span></div>
+              <div class="metric-sub">小物 <span id="homeOwnedCount">0</span> / 8 種</div>
             </div>
           </div>
 
-          <!-- 3 Pill Action Buttons -->
+          <!-- 3 Quick Action Pills -->
           <div class="action-row">
-            <button class="pill-btn primary" onclick="switchTab('timer')">⏱ タイマー開始</button>
-            <button class="pill-btn" onclick="switchTab('gacha')">🎁 ガチャを引く</button>
-            <button class="pill-btn" onclick="switchTab('gacha')">🏡 おうち増築</button>
+            <button class="pill-btn primary" onclick="switchTab('timer')">⏱ 作業スタート</button>
+            <button class="pill-btn" onclick="switchTab('gacha')">🎁 ガチャを回す</button>
+            <button class="pill-btn" onclick="switchTab('records')">🪙 節約を記録</button>
           </div>
         </div>
       </section>
@@ -1337,7 +1095,7 @@
           <div class="timer-ring-wrap">
             <svg class="timer-ring-svg" viewBox="0 0 180 180">
               <circle cx="90" cy="90" r="78" fill="none" stroke="#FFFFFF" stroke-width="11"></circle>
-              <circle id="timerRing" cx="90" cy="90" r="78" fill="none" stroke="#F27D42" stroke-width="11" stroke-linecap="round" stroke-dasharray="490.09" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.5s linear;"></circle>
+              <circle id="timerRing" cx="90" cy="90" r="78" fill="none" stroke="#F27D52" stroke-width="11" stroke-linecap="round" stroke-dasharray="490.09" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.5s linear;"></circle>
             </svg>
             <div class="timer-center">
               <div id="timerClock" class="timer-clock">25:00</div>
@@ -1345,7 +1103,7 @@
             </div>
           </div>
 
-          <div class="timer-controls">
+          <div style="display:flex; gap:10px;">
             <button id="btnTimerToggle" class="btn-primary" style="flex:1;" onclick="toggleTimer()">スタート</button>
             <button class="btn-soft" onclick="resetTimer()">リセット</button>
           </div>
@@ -1353,7 +1111,7 @@
 
         <p class="section-sub">時間プリセット</p>
         <div class="chip-row" id="presetGroup">
-          <button class="chip-btn" onclick="setPreset(10, this)">10秒(お試し)</button>
+          <button class="chip-btn" onclick="setPreset(10, this)">10秒テスト</button>
           <button class="chip-btn" onclick="setPreset(900, this)">15分</button>
           <button class="chip-btn active" onclick="setPreset(1500, this)">25分</button>
           <button class="chip-btn" onclick="setPreset(2700, this)">45分</button>
@@ -1362,83 +1120,172 @@
 
         <p class="section-sub">カテゴリ</p>
         <div class="chip-row" id="categoryGroup">
-          <button class="chip-btn active" onclick="setCategory('仕事', this)">💻 仕事</button>
           <button class="chip-btn" onclick="setCategory('勉強', this)">✏️ 勉強</button>
-          <button class="chip-btn" onclick="setCategory('読書', this)">📖 読書</button>
-          <button class="chip-btn" onclick="setCategory('節約', this)">🪙 節約</button>
+          <button class="chip-btn active" onclick="setCategory('仕事', this)">💻 仕事</button>
+          <button class="chip-btn" onclick="setCategory('創作', this)">🎨 創作</button>
+          <button class="chip-btn" onclick="setCategory('家事', this)">🧹 家事</button>
         </div>
       </section>
 
       <!-- =====================================================================
-           TAB 3: ガチャ＆増築 (GACHA & UPGRADE)
+           TAB 3: ガチャ (GACHA & UPGRADE)
            ===================================================================== -->
       <section id="tab-gacha" class="tab-panel pad-panel">
-        <!-- Item Gacha Machine -->
+        <!-- Village Item Gacha (100 Coins) -->
         <div class="card-box gold" style="text-align:center;">
           <div id="gachaCapsule" class="gacha-capsule">🎁</div>
-          <h2 class="section-title" style="margin-bottom:4px;">こもれびアイテムガチャ</h2>
+          <h2 class="section-title" style="margin-bottom:4px;">村の小物ガチャ</h2>
           <p class="section-sub" style="color:#8F6B2E;">花壇・噴水・水車・風車など全8種のアイソメ小物！</p>
-          <button id="btnPullGacha" class="btn-primary" onclick="pullGacha()">🪙 50コインでガチャを引く</button>
+          <button id="btnPullGacha" class="btn-primary" onclick="pullGacha()">🪙 100コインでガチャを回す</button>
         </div>
 
         <!-- House Upgrade Card -->
         <div class="card-box">
           <div class="section-head">
-            <h2 class="section-title">🏡 おうち増築リフォーム</h2>
+            <h2 class="section-title">🏡 おうち増築カード</h2>
             <span id="upgradeLvText" style="font-size:12px; font-weight:800; color:var(--accent);">現在 Lv.1</span>
           </div>
           <div id="houseUpgradeGrid" class="house-grid"></div>
           <button id="btnUpgradeHouse" class="btn-primary" onclick="upgradeHouse()">🔨 150コインで Lv.2 に増築する</button>
         </div>
+
+        <!-- 8 Props Collection Grid -->
+        <div class="card-box">
+          <div class="section-head">
+            <h2 class="section-title">📚 小物コレクション</h2>
+            <span id="gachaCollectionBadge" style="font-size:11px; font-weight:800; color:var(--text-muted);">0 / 8</span>
+          </div>
+          <div id="gachaCollectionGrid" class="prop-grid" style="margin-bottom:0;"></div>
+        </div>
       </section>
 
       <!-- =====================================================================
-           TAB 4: もようがえ (DECORATE)
+           TAB 4: もようがえ (DECORATE & PER-LEVEL FINE-TUNE)
            ===================================================================== -->
       <section id="tab-decorate" class="tab-panel pad-panel">
-        <div class="section-head">
-          <h2 class="section-title">🌿 村のもようがえ</h2>
-          <span id="unlockedBadge" style="font-size:11px; font-weight:800; color:var(--text-muted);">所持 0 / 8</span>
+        <!-- Per-Level House, Wind-Up Key & Smoke Adjuster -->
+        <div class="card-box tint">
+          <div class="section-head">
+            <h2 class="section-title">🔑 おうち・ねじ・煙の調整（レベル別）</h2>
+            <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="resetCurrentLevelConfig()">このLvを初期化</button>
+          </div>
+
+          <div class="chip-row" id="levelEditTabs">
+            <button class="chip-btn active" data-lv="1" onclick="selectEditLevel(1)">Lv.1</button>
+            <button class="chip-btn" data-lv="2" onclick="selectEditLevel(2)">Lv.2</button>
+            <button class="chip-btn" data-lv="3" onclick="selectEditLevel(3)">Lv.3</button>
+            <button class="chip-btn" data-lv="4" onclick="selectEditLevel(4)">Lv.4</button>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <button id="btnTapPlaceKey" class="btn-soft" style="flex:1;" onclick="toggleTapPlaceKey()">🎯 タップでねじ配置：OFF</button>
+            <button id="btnToggleKey" class="toggle-pill on" onclick="toggleKeyVisibility()">ねじ表示 ON</button>
+          </div>
+
+          <!-- Key Sliders -->
+          <div style="font-size:11px; font-weight:800; color:var(--accent-dark); margin-bottom:6px;">🔑 ねじの位置・大きさ（おうち内 %）</div>
+          <div class="slider-group">
+            <div class="slider-head"><span>ねじ 横 (X)</span><span id="lblKeyX">58%</span></div>
+            <input id="rangeKeyX" type="range" min="0" max="100" step="1" oninput="applyLevelSliders()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>ねじ 縦 (Y)</span><span id="lblKeyY">22%</span></div>
+            <input id="rangeKeyY" type="range" min="-15" max="90" step="1" oninput="applyLevelSliders()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>ねじ 大きさ</span><span id="lblKeyScale">1.0</span></div>
+            <input id="rangeKeyScale" type="range" min="0.5" max="1.8" step="0.05" oninput="applyLevelSliders()" />
+          </div>
+
+          <!-- Smoke Sliders -->
+          <div style="font-size:11px; font-weight:800; color:var(--text-main); margin:12px 0 6px;">💨 煙の位置（おうち内 %）</div>
+          <div class="slider-group">
+            <div class="slider-head"><span>煙 横 (X)</span><span id="lblSmokeX">40%</span></div>
+            <input id="rangeSmokeX" type="range" min="0" max="100" step="1" oninput="applyLevelSliders()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>煙 縦 (Y)</span><span id="lblSmokeY">6%</span></div>
+            <input id="rangeSmokeY" type="range" min="-15" max="80" step="1" oninput="applyLevelSliders()" />
+          </div>
+
+          <!-- House Position Sliders -->
+          <div style="font-size:11px; font-weight:800; color:var(--text-main); margin:12px 0 6px;">🏡 おうちの位置・大きさ（島全体 %）</div>
+          <div class="slider-group">
+            <div class="slider-head"><span>おうち 横 (X)</span><span id="lblHouseX">47%</span></div>
+            <input id="rangeHouseX" type="range" min="15" max="85" step="0.5" oninput="applyLevelSliders()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>おうち 縦 (Y)</span><span id="lblHouseY">38%</span></div>
+            <input id="rangeHouseY" type="range" min="15" max="80" step="0.5" oninput="applyLevelSliders()" />
+          </div>
+          <div class="slider-group" style="margin-bottom:0;">
+            <div class="slider-head"><span>おうち 大きさ</span><span id="lblHouseScale">22%</span></div>
+            <input id="rangeHouseScale" type="range" min="12" max="42" step="0.5" oninput="applyLevelSliders()" />
+          </div>
         </div>
 
-        <div id="decoratePropGrid" class="prop-grid"></div>
-
+        <!-- Props Visibility & Position -->
         <div class="card-box">
-          <div class="section-head" style="margin-bottom:10px;">
-            <h3 class="section-title" style="font-size:13px;">🎛️ 位置・サイズの微調整</h3>
-            <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="resetPositions()">初期位置に戻す</button>
+          <div class="section-head">
+            <h2 class="section-title">🌿 小物の配置 ON/OFF</h2>
+            <span id="unlockedBadge" style="font-size:11px; font-weight:800; color:var(--text-muted);">所持 0 / 8</span>
           </div>
+          <div id="decoratePropGrid" class="prop-grid"></div>
 
-          <select id="adjustSelect" class="select-input" onchange="syncSliders()"></select>
-
+          <div class="section-head" style="margin-top:8px;">
+            <h3 class="section-title" style="font-size:13px;">🎛️ 小物の位置・サイズ調整</h3>
+            <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="resetPropPositions()">小物を初期位置へ</button>
+          </div>
+          <select id="propAdjustSelect" class="select-input" style="margin-bottom:10px;" onchange="syncPropSliders()"></select>
           <div class="slider-group">
-            <div class="slider-head"><span>横位置 (X)</span><span id="lblX">50%</span></div>
-            <input id="rangeX" type="range" min="10" max="90" step="0.5" oninput="applySlider()" />
+            <div class="slider-head"><span>小物 横 (X)</span><span id="lblPropX">50%</span></div>
+            <input id="rangePropX" type="range" min="8" max="92" step="0.5" oninput="applyPropSliders()" />
           </div>
           <div class="slider-group">
-            <div class="slider-head"><span>縦位置 (Y)</span><span id="lblY">55%</span></div>
-            <input id="rangeY" type="range" min="18" max="95" step="0.5" oninput="applySlider()" />
+            <div class="slider-head"><span>小物 縦 (Y)</span><span id="lblPropY">50%</span></div>
+            <input id="rangePropY" type="range" min="8" max="92" step="0.5" oninput="applyPropSliders()" />
           </div>
-          <div class="slider-group">
-            <div class="slider-head"><span>大きさ (Scale)</span><span id="lblW">22%</span></div>
-            <input id="rangeW" type="range" min="8" max="42" step="0.5" oninput="applySlider()" />
+          <div class="slider-group" style="margin-bottom:0;">
+            <div class="slider-head"><span>小物 大きさ</span><span id="lblPropW">14%</span></div>
+            <input id="rangePropW" type="range" min="7" max="30" step="0.5" oninput="applyPropSliders()" />
           </div>
-
-          <button class="btn-soft" style="width:100%; margin-top:6px;" onclick="switchTab('home')">🏡 ホームで配置を確認する</button>
         </div>
       </section>
 
       <!-- =====================================================================
-           TAB 5: 記録＆素材 (LOG & ASSETS)
+           TAB 5: 記録＆素材 (LOGS & ASSETS)
            ===================================================================== -->
       <section id="tab-records" class="tab-panel pad-panel">
+        <!-- Time-of-Day Theme Selector -->
+        <div class="card-box">
+          <h2 class="section-title" style="margin-bottom:8px;">🌤️ 時間帯テーマ</h2>
+          <div class="chip-row" id="todSelector" style="margin-bottom:4px;">
+            <button class="chip-btn active" data-tod="auto" onclick="setTimeOfDayMode('auto')">自動</button>
+            <button class="chip-btn" data-tod="morning" onclick="setTimeOfDayMode('morning')">🌅 朝</button>
+            <button class="chip-btn" data-tod="day" onclick="setTimeOfDayMode('day')">☀️ 昼</button>
+            <button class="chip-btn" data-tod="evening" onclick="setTimeOfDayMode('evening')">🌇 夕方</button>
+            <button class="chip-btn" data-tod="night" onclick="setTimeOfDayMode('night')">🌙 夜</button>
+          </div>
+        </div>
+
+        <!-- Saving Log (節約ログ -> コイン変換) -->
+        <div class="card-box gold">
+          <h2 class="section-title" style="margin-bottom:4px;">🪙 節約ログ（100円 = 10🪙）</h2>
+          <p class="section-sub" style="color:#8F6B2E;">我慢したおやつやカフェ代を記録して村のコインに！</p>
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <input id="savingMemo" class="text-input" type="text" placeholder="例：カフェラテ我慢" style="flex:1.4;" />
+            <input id="savingYen" class="text-input" type="number" min="10" step="50" placeholder="円" style="flex:0.8;" />
+          </div>
+          <button class="btn-primary" onclick="recordSaving()">節約を記録してコインをもらう</button>
+        </div>
+
         <!-- Visual Asset Manager -->
         <div class="card-box tint">
           <div class="section-head">
-            <h2 class="section-title">🖼️ PNG素材マネージャー</h2>
-            <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="clearAssets()">素材をクリア</button>
+            <h2 class="section-title">🖼️ 素材マネージャー</h2>
+            <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="clearAssets()">素材クリア</button>
           </div>
-          <p class="section-sub">3枚のPNGを読み込むと自動で白背景を透過＆切り出しして保存します。</p>
+          <p class="section-sub">ラベルなしPNGをピクセル投影で自動切り出し＆白背景透過します。</p>
 
           <label class="btn-primary" style="display:block; text-align:center; margin-bottom:12px; cursor:pointer;">
             📂 3枚まとめて読み込む（自動判別）
@@ -1447,24 +1294,24 @@
 
           <div class="asset-slot">
             <div>
-              <div class="asset-slot-title">1. ベース島 PNG</div>
-              <div id="statusIsland" class="asset-slot-status">未読み込み（内蔵SVGを表示中）</div>
+              <div style="font-size:12px; font-weight:800;">1. ベース島 PNG</div>
+              <div id="statusIsland" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み（内蔵SVG表示中）</div>
             </div>
             <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('island', this)" /></label>
           </div>
 
           <div class="asset-slot">
             <div>
-              <div class="asset-slot-title">2. おうち Lv.1〜4 シート</div>
-              <div id="statusHouses" class="asset-slot-status">未読み込み</div>
+              <div style="font-size:12px; font-weight:800;">2. おうち Lv.1〜4 シート</div>
+              <div id="statusHouses" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div>
             </div>
             <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('houses', this)" /></label>
           </div>
 
           <div class="asset-slot">
             <div>
-              <div class="asset-slot-title">3. ガチャ小物 8種シート</div>
-              <div id="statusProps" class="asset-slot-status">未読み込み</div>
+              <div style="font-size:12px; font-weight:800;">3. ガチャ小物 8種シート</div>
+              <div id="statusProps" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div>
             </div>
             <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('props', this)" /></label>
           </div>
@@ -1472,50 +1319,19 @@
           <div id="assetThumbGallery" class="thumb-gallery"></div>
         </div>
 
-        <!-- Appearance & Debug Controls -->
+        <!-- Test & Debug Tools -->
         <div class="card-box">
-          <h2 class="section-title" style="margin-bottom:10px;">🎨 背景テーマ＆表示設定</h2>
-          <div class="theme-dots" id="themeSelector">
-            <button class="theme-btn active" data-theme="slate" onclick="setBackdropTheme('slate')">
-              <span class="theme-swatch" style="background:#464957;"></span>ダーク
-            </button>
-            <button class="theme-btn" data-theme="sky" onclick="setBackdropTheme('sky')">
-              <span class="theme-swatch" style="background:#CFEAF9;"></span>スカイ
-            </button>
-            <button class="theme-btn" data-theme="sunset" onclick="setBackdropTheme('sunset')">
-              <span class="theme-swatch" style="background:#F4C8A8;"></span>夕焼け
-            </button>
-            <button class="theme-btn" data-theme="sage" onclick="setBackdropTheme('sage')">
-              <span class="theme-swatch" style="background:#A8B899;"></span>セージ
-            </button>
-          </div>
-
-          <div class="toggle-row">
-            <span>✨ 白いステッカー縁取り</span>
-            <button id="btnToggleOutline" class="toggle-pill on" onclick="toggleOutline()">ON</button>
-          </div>
-          <div class="toggle-row">
-            <span>🔑 屋根の黄色いネジ</span>
-            <button id="btnToggleKey" class="toggle-pill on" onclick="toggleKey()">ON</button>
-          </div>
-
-          <p class="section-sub" style="margin-top:14px; margin-bottom:6px;">テスト・デバッグ操作</p>
-          <div class="chip-row" style="margin-bottom:8px;">
-            <button class="chip-btn" onclick="setHouseLevel(1)">Lv.1</button>
-            <button class="chip-btn" onclick="setHouseLevel(2)">Lv.2</button>
-            <button class="chip-btn" onclick="setHouseLevel(3)">Lv.3</button>
-            <button class="chip-btn" onclick="setHouseLevel(4)">Lv.4</button>
-          </div>
-          <div class="debug-grid">
+          <h2 class="section-title" style="margin-bottom:8px;">🧪 テスト＆データ管理</h2>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <button class="btn-soft" onclick="addCoins(500)">🪙 +500コイン</button>
             <button class="btn-soft" onclick="unlockAllProps()">🎁 全小物アンロック</button>
             <button class="btn-soft" style="grid-column:1 / -1; color:#C94B3C;" onclick="resetAllData()">🗑 すべてのデータを初期化</button>
           </div>
         </div>
 
-        <!-- Recent Focus Sessions -->
+        <!-- Activity Logs -->
         <div class="card-box">
-          <h2 class="section-title" style="margin-bottom:10px;">📝 最近の集中・活動ログ</h2>
+          <h2 class="section-title" style="margin-bottom:10px;">📝 最近の活動ログ</h2>
           <div id="sessionLogList"></div>
         </div>
       </section>
@@ -1569,40 +1385,40 @@
 
   <script>
     /* =========================================================================
-       1. CONSTANTS & METADATA
+       1. CONSTANTS, DEFAULTS & METADATA
        ========================================================================= */
-    const STORAGE_KEY = 'komorebi_village_v2';
-    const IDB_NAME = 'KomorebiIsoAssetsDB';
-    const IDB_STORE = 'sheets';
+    const STORAGE_KEY = 'komorebi_village_v3';
+    const IDB_NAME = 'KomorebiVillageCroppedDB_v3';
+    const IDB_STORE = 'cropped';
 
-    const HOUSE_META = {
-      1: { name: '小さな木の小屋',           cost: 150, x: 49, y: 56, w: 19, smoke: { x: 186, y: 112 }, key: { x: 204, y: 116 } },
-      2: { name: '赤い屋根のコテージ',       cost: 300, x: 49, y: 57, w: 23, smoke: { x: 202, y: 100 }, key: { x: 184, y: 104 } },
-      3: { name: '温室つき2階建てハウス',    cost: 450, x: 49, y: 58, w: 26, smoke: { x: 208, y: 88  }, key: { x: 186, y: 94  } },
-      4: { name: 'バルコニーつき立派なお家', cost: 0,   x: 49, y: 59, w: 29, smoke: { x: 214, y: 82  }, key: { x: 190, y: 88  } }
+    const DEFAULT_LEVEL_CONFIG = {
+      1: { name: '小さな木の小屋',           cost: 150, x: 47, y: 40, scale: 20, keyX: 58, keyY: 22, keyScale: 1.0,  smokeX: 40, smokeY: 6 },
+      2: { name: '赤い屋根のコテージ',       cost: 300, x: 47, y: 39, scale: 24, keyX: 54, keyY: 20, keyScale: 1.0,  smokeX: 42, smokeY: 4 },
+      3: { name: '温室つき2階建てハウス',    cost: 450, x: 47, y: 38, scale: 27, keyX: 48, keyY: 16, keyScale: 1.05, smokeX: 67, smokeY: 7 },
+      4: { name: 'バルコニーつき立派なお家', cost: 0,   x: 47, y: 37, scale: 30, keyX: 48, keyY: 14, keyScale: 1.1,  smokeX: 73, smokeY: 8 }
     };
 
     const PROPS_META = [
-      { id: 'flowerbed',  name: 'チューリップ花壇', row: 0, col: 0, x: 50, y: 82, w: 17, z: 18 },
-      { id: 'fountain',   name: 'こもれび噴水',     row: 0, col: 1, x: 31, y: 69, w: 14, z: 16 },
-      { id: 'bench',      name: 'ベンチとアーバー', row: 0, col: 2, x: 27, y: 56, w: 14, z: 12 },
-      { id: 'waterwheel', name: '川辺の水車',       row: 0, col: 3, x: 58, y: 71, w: 15, z: 15 },
-      { id: 'shrubs',     name: '実のなる茂み',     row: 1, col: 0, x: 74, y: 60, w: 13, z: 13 },
-      { id: 'birdtree',   name: '小鳥の木',         row: 1, col: 1, x: 63, y: 39, w: 16, z: 8  },
-      { id: 'fence',      name: '白い柵',           row: 1, col: 2, x: 76, y: 72, w: 16, z: 17 },
-      { id: 'windmill',   name: '丘の上の風車',     row: 1, col: 3, x: 53, y: 26, w: 12, z: 6  }
+      { id: 'flowerbed',  name: '花壇',             row: 0, col: 0, x: 50, y: 74, w: 18, z: 40 },
+      { id: 'fountain',   name: '噴水',             row: 0, col: 1, x: 29, y: 58, w: 14, z: 32 },
+      { id: 'bench',      name: 'ベンチ＆アーバー', row: 0, col: 2, x: 24, y: 45, w: 14, z: 28 },
+      { id: 'waterwheel', name: '水車',             row: 0, col: 3, x: 57, y: 60, w: 14, z: 35 },
+      { id: 'shrubs',     name: '低木',             row: 1, col: 0, x: 73, y: 54, w: 12, z: 30 },
+      { id: 'birdtree',   name: '鳥のいる木',       row: 1, col: 1, x: 63, y: 24, w: 16, z: 15 },
+      { id: 'fence',      name: '白い柵',           row: 1, col: 2, x: 42, y: 18, w: 14, z: 12 },
+      { id: 'windmill',   name: '風車',             row: 1, col: 3, x: 53, y: 12, w: 13, z: 10 }
     ];
 
-    // Processed PNG DataURLs
     const assets = {
       island: null,
       houses: { 1: null, 2: null, 3: null, 4: null },
       props: {}
     };
 
-    /* =========================================================================
-       2. STATE MANAGEMENT (LocalStorage)
-       ========================================================================= */
+    function cloneDefaults() {
+      return JSON.parse(JSON.stringify(DEFAULT_LEVEL_CONFIG));
+    }
+
     function defaultState() {
       return {
         coins: 200,
@@ -1610,12 +1426,12 @@
         todayMin: 0,
         totalMin: 0,
         category: '仕事',
-        backdropTheme: 'slate',
-        showOutline: true,
+        todMode: 'auto', // auto | morning | day | evening | night
         showKey: true,
         unlockedProps: [],
         placedProps: [],
-        customPos: {},
+        levelConfig: cloneDefaults(),
+        propPos: {},
         logs: [
           { title: 'こもれび村へようこそ！', detail: '初期コイン +200🪙', time: 'はじめ' }
         ]
@@ -1623,6 +1439,9 @@
     }
 
     let state = loadState();
+    let activeTab = 'home';
+    let previewLevel = null; // non-null when editing a specific level in Decorate tab
+    let tapPlaceKeyMode = false;
     let timerPreset = 1500;
     let timerRemain = 1500;
     let timerRunning = false;
@@ -1631,20 +1450,30 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        const merged = { ...base, ...parsed };
+        merged.levelConfig = cloneDefaults();
+        if (parsed.levelConfig) {
+          for (let lv = 1; lv <= 4; lv++) {
+            if (parsed.levelConfig[lv]) {
+              merged.levelConfig[lv] = { ...merged.levelConfig[lv], ...parsed.levelConfig[lv] };
+            }
+          }
+        }
+        return merged;
       } catch (e) {
         return defaultState();
       }
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     /* =========================================================================
-       3. INDEXEDDB PERSISTENCE FOR 3 PNG SHEETS
+       2. INDEXEDDB PERSISTENCE FOR CROPPED PNG DATA URLS
        ========================================================================= */
     function openDB() {
       return new Promise((resolve, reject) => {
@@ -1685,25 +1514,27 @@
     }
 
     /* =========================================================================
-       4. PNG AUTO-TRANSPARENCY & LABEL-STRIPPING CROP ENGINE
+       3. WHITE BACKGROUND REMOVAL + PIXEL-PROJECTION AUTO-CROPPING
        ========================================================================= */
     function loadImg(src) {
       return new Promise(res => {
         const img = new Image();
+        img.crossOrigin = 'anonymous';
         img.onload = () => res(img);
         img.onerror = () => res(null);
         img.src = src;
       });
     }
 
-    function extractSprite(img, sx, sy, sw, sh) {
-      const w = Math.max(1, Math.floor(sw));
-      const h = Math.max(1, Math.floor(sh));
+    // Remove border-connected white background via BFS flood-fill with soft anti-aliased ramp
+    function removeWhiteBgToCanvas(img) {
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
       const c = document.createElement('canvas');
       c.width = w;
       c.height = h;
       const ctx = c.getContext('2d', { willReadFrequently: true });
-      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
 
       const imgData = ctx.getImageData(0, 0, w, h);
       const d = imgData.data;
@@ -1711,41 +1542,39 @@
       const queue = new Int32Array(w * h);
       let head = 0, tail = 0;
 
-      function isWhiteBg(i) {
+      function isBgWhite(i) {
         const r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
         if (a < 15) return true;
         const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
         const minC = r < g ? (r < b ? r : b) : (g < b ? g : b);
         const lum = (r + g + b) / 3;
-        return lum > 235 && (maxC - minC) < 24;
+        return lum >= 242 && (maxC - minC) < 18;
       }
 
-      // Seed border pixels
       for (let x = 0; x < w; x++) {
         const t = x, b = (h - 1) * w + x;
-        if (!visited[t] && isWhiteBg(t * 4)) { visited[t] = 1; queue[tail++] = t; }
-        if (!visited[b] && isWhiteBg(b * 4)) { visited[b] = 1; queue[tail++] = b; }
+        if (!visited[t] && isBgWhite(t * 4)) { visited[t] = 1; queue[tail++] = t; }
+        if (!visited[b] && isBgWhite(b * 4)) { visited[b] = 1; queue[tail++] = b; }
       }
       for (let y = 1; y < h - 1; y++) {
         const l = y * w, r = y * w + (w - 1);
-        if (!visited[l] && isWhiteBg(l * 4)) { visited[l] = 1; queue[tail++] = l; }
-        if (!visited[r] && isWhiteBg(r * 4)) { visited[r] = 1; queue[tail++] = r; }
+        if (!visited[l] && isBgWhite(l * 4)) { visited[l] = 1; queue[tail++] = l; }
+        if (!visited[r] && isBgWhite(r * 4)) { visited[r] = 1; queue[tail++] = r; }
       }
 
-      // BFS flood-fill
       while (head < tail) {
         const p = queue[head++];
         const px = p % w;
         const py = (p - px) / w;
         d[p * 4 + 3] = 0;
 
-        if (px > 0 && !visited[p - 1] && isWhiteBg((p - 1) * 4)) { visited[p - 1] = 1; queue[tail++] = p - 1; }
-        if (px < w - 1 && !visited[p + 1] && isWhiteBg((p + 1) * 4)) { visited[p + 1] = 1; queue[tail++] = p + 1; }
-        if (py > 0 && !visited[p - w] && isWhiteBg((p - w) * 4)) { visited[p - w] = 1; queue[tail++] = p - w; }
-        if (py < h - 1 && !visited[p + w] && isWhiteBg((p + w) * 4)) { visited[p + w] = 1; queue[tail++] = p + w; }
+        if (px > 0 && !visited[p - 1] && isBgWhite((p - 1) * 4)) { visited[p - 1] = 1; queue[tail++] = p - 1; }
+        if (px < w - 1 && !visited[p + 1] && isBgWhite((p + 1) * 4)) { visited[p + 1] = 1; queue[tail++] = p + 1; }
+        if (py > 0 && !visited[p - w] && isBgWhite((p - w) * 4)) { visited[p - w] = 1; queue[tail++] = p - w; }
+        if (py < h - 1 && !visited[p + w] && isBgWhite((p + w) * 4)) { visited[p + w] = 1; queue[tail++] = p + w; }
       }
 
-      // Smooth anti-aliased edge feathering
+      // Soft anti-aliased alpha ramp on pixels bordering transparent background
       for (let y = 1; y < h - 1; y++) {
         for (let x = 1; x < w - 1; x++) {
           const p = y * w + x;
@@ -1753,101 +1582,191 @@
           if (d[i + 3] === 0) continue;
           if (d[(p - 1) * 4 + 3] === 0 || d[(p + 1) * 4 + 3] === 0 || d[(p - w) * 4 + 3] === 0 || d[(p + w) * 4 + 3] === 0) {
             const lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
-            if (lum > 212) {
-              d[i + 3] = Math.round(d[i + 3] * Math.max(0, (246 - lum) / 34));
+            if (lum > 218) {
+              d[i + 3] = Math.round(d[i + 3] * Math.max(0, (246 - lum) / 28));
             }
           }
         }
       }
 
       ctx.putImageData(imgData, 0, 0);
+      return { canvas: c, data: d, width: w, height: h };
+    }
 
-      // Tight bounding-box trim
-      let minX = w, minY = h, maxX = -1, maxY = -1;
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          if (d[(y * w + x) * 4 + 3] > 20) {
+    // Find contiguous non-empty intervals along a 1D projection array
+    function findProjectionSegments(proj, totalLen, minGapRatio = 0.01, minSizeRatio = 0.02) {
+      const minGap = Math.max(2, Math.floor(totalLen * minGapRatio));
+      const minSize = Math.max(4, Math.floor(totalLen * minSizeRatio));
+      const raw = [];
+      let inSeg = false, start = 0;
+
+      for (let i = 0; i < proj.length; i++) {
+        if (proj[i] > 0) {
+          if (!inSeg) { inSeg = true; start = i; }
+        } else if (inSeg) {
+          raw.push({ start, end: i - 1 });
+          inSeg = false;
+        }
+      }
+      if (inSeg) raw.push({ start, end: proj.length - 1 });
+
+      // Merge tiny gaps (< 1% length)
+      const merged = [];
+      for (const seg of raw) {
+        if (merged.length && seg.start - merged[merged.length - 1].end <= minGap) {
+          merged[merged.length - 1].end = seg.end;
+        } else {
+          merged.push({ ...seg });
+        }
+      }
+
+      // Filter noise specks (< 2% length)
+      return merged.filter(s => (s.end - s.start + 1) >= minSize);
+    }
+
+    // Tight-crop a rectangular region from the transparent canvas with 2px padding
+    function tightCropRegion(srcObj, rx, ry, rw, rh) {
+      const { canvas, data, width, height } = srcObj;
+      const x0 = Math.max(0, Math.floor(rx));
+      const y0 = Math.max(0, Math.floor(ry));
+      const x1 = Math.min(width - 1, Math.ceil(rx + rw));
+      const y1 = Math.min(height - 1, Math.ceil(ry + rh));
+
+      let minX = x1, maxX = x0, minY = y1, maxY = y0, found = false;
+      for (let y = y0; y <= y1; y++) {
+        const rowOff = y * width;
+        for (let x = x0; x <= x1; x++) {
+          if (data[(rowOff + x) * 4 + 3] > 20) {
             if (x < minX) minX = x;
             if (x > maxX) maxX = x;
             if (y < minY) minY = y;
             if (y > maxY) maxY = y;
+            found = true;
           }
         }
       }
-      if (maxX < minX || maxY < minY) return c.toDataURL('image/png');
 
+      if (!found) return canvas.toDataURL('image/png');
       const pad = 2;
       const tx = Math.max(0, minX - pad);
       const ty = Math.max(0, minY - pad);
-      const tw = Math.min(w - tx, maxX - minX + 1 + pad * 2);
-      const th = Math.min(h - ty, maxY - minY + 1 + pad * 2);
+      const tw = Math.min(width - tx, maxX - minX + 1 + pad * 2);
+      const th = Math.min(height - ty, maxY - minY + 1 + pad * 2);
 
       const out = document.createElement('canvas');
       out.width = tw;
       out.height = th;
-      out.getContext('2d').drawImage(c, tx, ty, tw, th, 0, 0, tw, th);
+      out.getContext('2d').drawImage(canvas, tx, ty, tw, th, 0, 0, tw, th);
       return out.toDataURL('image/png');
     }
 
-    async function processSheet(type, dataUrl) {
-      const img = await loadImg(dataUrl);
-      if (!img) return false;
-      const iw = img.width, ih = img.height;
-
-      if (type === 'island') {
-        assets.island = extractSprite(img, 0, 0, iw, ih);
-        document.getElementById('statusIsland').textContent = '✅ 透過＆保存済み';
-      } else if (type === 'houses') {
-        // 4 houses horizontally; strip bottom 20% text labels ("Level 1".."Level 4")
-        const cropH = ih * 0.80;
-        for (let lv = 1; lv <= 4; lv++) {
-          assets.houses[lv] = extractSprite(img, iw * (lv - 1) * 0.25, 0, iw * 0.25, cropH);
-        }
-        document.getElementById('statusHouses').textContent = '✅ Lv.1〜4 抽出＆保存済み';
-      } else if (type === 'props') {
-        // 2x4 grid; strip bottom 18% text labels of each cell
-        const cellW = iw * 0.25;
-        const cellH = ih * 0.50;
-        const cropH = cellH * 0.82;
-        PROPS_META.forEach(p => {
-          assets.props[p.id] = extractSprite(img, p.col * cellW, p.row * cellH, cellW, cropH);
-        });
-        document.getElementById('statusProps').textContent = '✅ 全8種 抽出＆保存済み';
-      }
-      return true;
-    }
-
-    function detectSheetType(fileName, img) {
+    // Analyze pixel clusters to auto-detect Island (1) vs Houses (1x4) vs Props (2x4)
+    function analyzeSheetType(fileName, srcObj) {
       const lower = (fileName || '').toLowerCase();
-      if (lower.includes('6lgzxj') || lower.includes('island') || lower.includes('base')) return 'island';
-      if (lower.includes('(1)') || lower.includes('prop') || lower.includes('item')) return 'props';
-      if (lower.includes('house') || lower.includes('level')) return 'houses';
+      if (lower.includes('island') || lower.includes('(2)') || lower.includes('6lgzxj')) return 'island';
+      if (lower.includes('prop') || lower.includes('yncibj')) return 'props';
+      if (lower.includes('house') || lower.includes('(1)')) return 'houses';
 
-      const c = document.createElement('canvas');
-      c.width = 80; c.height = 60;
-      const ctx = c.getContext('2d');
-      ctx.drawImage(img, 0, 0, 80, 60);
-      const d = ctx.getImageData(0, 0, 80, 60).data;
-
-      let topNonWhite = 0, centerNonWhite = 0;
-      for (let y = 0; y < 60; y++) {
-        for (let x = 0; x < 80; x++) {
-          const i = (y * 80 + x) * 4;
-          if (!(d[i] > 235 && d[i + 1] > 235 && d[i + 2] > 235)) {
-            if (y < 14) topNonWhite++;
-            if (x > 24 && x < 56 && y > 18 && y < 44) centerNonWhite++;
+      const { data, width, height } = srcObj;
+      const yProj = new Int32Array(height);
+      const xProj = new Int32Array(width);
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          if (data[(y * width + x) * 4 + 3] > 20) {
+            yProj[y]++;
+            xProj[x]++;
           }
         }
       }
-      if (topNonWhite < 24) return 'houses';
-      if (centerNonWhite > 480) return 'island';
-      return 'props';
+      const rowBands = findProjectionSegments(yProj, height, 0.015, 0.08);
+      const colBands = findProjectionSegments(xProj, width, 0.01, 0.03);
+      if (rowBands.length >= 2) return 'props';
+      if (colBands.length >= 3) return 'houses';
+      return 'island';
+    }
+
+    async function processSheet(type, img, persist = true) {
+      const srcObj = removeWhiteBgToCanvas(img);
+      const { data, width, height } = srcObj;
+
+      if (type === 'island') {
+        assets.island = tightCropRegion(srcObj, 0, 0, width, height);
+        if (persist) await dbSet('island', assets.island);
+        document.getElementById('statusIsland').textContent = '✅ 透過＆自動トリミング済み';
+      } else if (type === 'houses') {
+        // Compute vertical alpha projection across full height
+        const xProj = new Int32Array(width);
+        for (let y = 0; y < height; y++) {
+          const off = y * width;
+          for (let x = 0; x < width; x++) {
+            if (data[(off + x) * 4 + 3] > 20) xProj[x]++;
+          }
+        }
+        let segs = findProjectionSegments(xProj, width, 0.01, 0.02);
+        if (segs.length > 4) {
+          segs = segs.sort((a, b) => (b.end - b.start) - (a.end - a.start)).slice(0, 4).sort((a, b) => a.start - b.start);
+        }
+        if (segs.length === 4) {
+          for (let i = 0; i < 4; i++) {
+            assets.houses[i + 1] = tightCropRegion(srcObj, segs[i].start, 0, segs[i].end - segs[i].start + 1, height);
+          }
+        } else {
+          // Proportional fallback for Lv.1..Lv.4
+          const splits = [0, 0.21, 0.44, 0.71, 1.0];
+          for (let i = 0; i < 4; i++) {
+            assets.houses[i + 1] = tightCropRegion(srcObj, width * splits[i], 0, width * (splits[i + 1] - splits[i]), height);
+          }
+        }
+        if (persist) await dbSet('houses', assets.houses);
+        document.getElementById('statusHouses').textContent = '✅ Lv.1〜4 自動切り出し済み';
+      } else if (type === 'props') {
+        // 1. Horizontal alpha projection to find 2 row bands
+        const yProj = new Int32Array(height);
+        for (let y = 0; y < height; y++) {
+          const off = y * width;
+          for (let x = 0; x < width; x++) {
+            if (data[(off + x) * 4 + 3] > 20) yProj[y]++;
+          }
+        }
+        let rows = findProjectionSegments(yProj, height, 0.015, 0.08);
+        if (rows.length > 2) {
+          rows = rows.sort((a, b) => (b.end - b.start) - (a.end - a.start)).slice(0, 2).sort((a, b) => a.start - b.start);
+        }
+        if (rows.length !== 2) {
+          rows = [{ start: 0, end: Math.floor(height * 0.5) - 1 }, { start: Math.floor(height * 0.5), end: height - 1 }];
+        }
+
+        // 2. Vertical alpha projection within each row band to find 4 prop clusters
+        for (let r = 0; r < 2; r++) {
+          const rb = rows[r];
+          const xProj = new Int32Array(width);
+          for (let y = rb.start; y <= rb.end; y++) {
+            const off = y * width;
+            for (let x = 0; x < width; x++) {
+              if (data[(off + x) * 4 + 3] > 20) xProj[x]++;
+            }
+          }
+          let cols = findProjectionSegments(xProj, width, 0.01, 0.02);
+          if (cols.length > 4) {
+            cols = cols.sort((a, b) => (b.end - b.start) - (a.end - a.start)).slice(0, 4).sort((a, b) => a.start - b.start);
+          }
+          if (cols.length !== 4) {
+            cols = [0, 1, 2, 3].map(c => ({ start: Math.floor(width * c * 0.25), end: Math.floor(width * (c + 1) * 0.25) - 1 }));
+          }
+          for (let c = 0; c < 4; c++) {
+            const meta = PROPS_META[r * 4 + c];
+            assets.props[meta.id] = tightCropRegion(srcObj, cols[c].start, rb.start, cols[c].end - cols[c].start + 1, rb.end - rb.start + 1);
+          }
+        }
+        if (persist) await dbSet('props', assets.props);
+        document.getElementById('statusProps').textContent = '✅ 全8種 自動切り出し済み';
+      }
     }
 
     async function handleMultiUpload(fileList) {
       const files = Array.from(fileList || []);
       if (!files.length) return;
-      showToast('PNG素材を透過＆切り出し中...');
+      showToast('PNG素材を自動解析＆切り出し中...');
       for (const file of files) {
         const dataUrl = await new Promise(res => {
           const r = new FileReader();
@@ -1856,9 +1775,9 @@
         });
         const img = await loadImg(dataUrl);
         if (!img) continue;
-        const type = detectSheetType(file.name, img);
-        await dbSet(type, dataUrl);
-        await processSheet(type, dataUrl);
+        const srcObj = removeWhiteBgToCanvas(img);
+        const type = analyzeSheetType(file.name, srcObj);
+        await processSheet(type, img, true);
       }
       syncAllUI();
       showToast('✨ PNG素材の読み込みが完了しました！');
@@ -1869,10 +1788,12 @@
       if (!file) return;
       const r = new FileReader();
       r.onload = async e => {
-        await dbSet(type, e.target.result);
-        await processSheet(type, e.target.result);
-        syncAllUI();
-        showToast('✨ 素材を透過＆保存しました！');
+        const img = await loadImg(e.target.result);
+        if (img) {
+          await processSheet(type, img, true);
+          syncAllUI();
+          showToast('✨ 素材を切り出し＆保存しました！');
+        }
       };
       r.readAsDataURL(file);
       input.value = '';
@@ -1883,33 +1804,110 @@
       assets.island = null;
       assets.houses = { 1: null, 2: null, 3: null, 4: null };
       assets.props = {};
-      document.getElementById('statusIsland').textContent = '未読み込み（内蔵SVGを表示中）';
+      document.getElementById('statusIsland').textContent = '未読み込み（内蔵SVG表示中）';
       document.getElementById('statusHouses').textContent = '未読み込み';
       document.getElementById('statusProps').textContent = '未読み込み';
       syncAllUI();
       showToast('保存済みのPNG素材をクリアしました');
     }
 
+    // Try loading local files on GitHub Pages if IndexedDB is empty
+    async function tryAutoFetchLocalAssets() {
+      const candidates = {
+        island: ['./images/island.png', './Gemini_Generated_Image_5j1xgr5j1xgr5j1x (2).png'],
+        houses: ['./images/houses.png', './Gemini_Generated_Image_5j1xgr5j1xgr5j1x (1).png'],
+        props:  ['./images/props.png',  './Gemini_Generated_Image_yncibjyncibjynci (1).png']
+      };
+      for (const type of ['island', 'houses', 'props']) {
+        const alreadyLoaded = type === 'island' ? !!assets.island : (type === 'houses' ? !!assets.houses[1] : !!assets.props.flowerbed);
+        if (alreadyLoaded) continue;
+        for (const url of candidates[type]) {
+          const img = await loadImg(url);
+          if (img) {
+            await processSheet(type, img, true);
+            break;
+          }
+        }
+      }
+    }
+
     /* =========================================================================
-       5. STAGE RENDERING
+       4. TIME-OF-DAY BACKGROUND SYSTEM
        ========================================================================= */
-    function getPos(key, def) {
-      return state.customPos[key] ? { ...def, ...state.customPos[key] } : def;
+    function resolveTimeOfDay() {
+      if (state.todMode !== 'auto') return state.todMode;
+      const h = new Date().getHours();
+      if (h >= 5 && h <= 10) return 'morning';
+      if (h >= 11 && h <= 15) return 'day';
+      if (h >= 16 && h <= 18) return 'evening';
+      return 'night';
+    }
+
+    function renderTimeOfDay() {
+      const tod = resolveTimeOfDay();
+      const rect = document.getElementById('backdropRect');
+      rect.className = `backdrop-rect tod-${tod}`;
+
+      const badge = document.getElementById('todBadgeBtn');
+      const labels = { morning: '🌅 朝', day: '☀️ 昼', evening: '🌇 夕方', night: '🌙 夜' };
+      badge.textContent = state.todMode === 'auto' ? `${labels[tod]} (自動)` : labels[tod];
+
+      const cel = document.getElementById('skyCelestialSvg');
+      if (tod === 'morning') {
+        cel.innerHTML = `<circle cx="315" cy="48" r="22" fill="#FFF2C2" opacity="0.9"/><circle cx="315" cy="48" r="32" fill="#FFF2C2" opacity="0.28"/>`;
+      } else if (tod === 'day') {
+        cel.innerHTML = `<circle cx="320" cy="40" r="20" fill="#FFE680" opacity="0.95"/><circle cx="320" cy="40" r="30" fill="#FFE680" opacity="0.25"/>`;
+      } else if (tod === 'evening') {
+        cel.innerHTML = `<circle cx="312" cy="96" r="24" fill="#FFD185" opacity="0.9"/><circle cx="312" cy="96" r="38" fill="#FFAF75" opacity="0.28"/>`;
+      } else {
+        cel.innerHTML = `
+          <path d="M322 26 A15 15 0 1 0 338 46 A12 12 0 1 1 322 26 Z" fill="#FFF5CC" opacity="0.92"/>
+          <circle class="sky-star" cx="56" cy="34" r="2.2" fill="#FFFFFF"/>
+          <circle class="sky-star s2" cx="118" cy="24" r="1.8" fill="#E6EEFF"/>
+          <circle class="sky-star s3" cx="268" cy="30" r="2" fill="#FFF8DC"/>
+          <circle class="sky-star s2" cx="42" cy="84" r="1.5" fill="#FFFFFF"/>
+          <circle class="sky-star s3" cx="348" cy="78" r="1.8" fill="#E6EEFF"/>
+          <circle class="sky-star" cx="288" cy="64" r="1.4" fill="#FFFFFF"/>
+        `;
+      }
+
+      document.querySelectorAll('#todSelector .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tod === state.todMode);
+      });
+    }
+
+    function setTimeOfDayMode(mode) {
+      state.todMode = mode;
+      renderTimeOfDay();
+      saveState();
+    }
+
+    function cycleTimeOfDay() {
+      const order = ['auto', 'morning', 'day', 'evening', 'night'];
+      const next = order[(order.indexOf(state.todMode) + 1) % order.length];
+      setTimeOfDayMode(next);
+      const names = { auto: '自動（現在時刻）', morning: '朝', day: '昼', evening: '夕方', night: '夜' };
+      showToast(`背景テーマ：${names[next]}`);
+    }
+
+    /* =========================================================================
+       5. STAGE RENDERING (HOUSE-RELATIVE SVG OVERLAY!)
+       ========================================================================= */
+    function getActiveDisplayLevel() {
+      return (activeTab === 'decorate' && previewLevel) ? previewLevel : state.houseLevel;
+    }
+
+    function getPropPos(meta) {
+      return state.propPos[meta.id] ? { ...meta, ...state.propPos[meta.id] } : meta;
     }
 
     function renderStage() {
-      // Backdrop theme
-      const rect = document.getElementById('backdropRect');
-      rect.className = `backdrop-rect theme-${state.backdropTheme}`;
+      renderTimeOfDay();
 
-      // White sticker outline
-      document.getElementById('islandStickerWrap').classList.toggle('has-outline', state.showOutline);
-
-      // Base island vs fallback SVG
-      const hasIsland = !!assets.island;
+      // Base island PNG or fallback SVG
       const baseImg = document.getElementById('islandBaseImg');
       const fallbackSvg = document.getElementById('fallbackIslandSvg');
-      if (hasIsland) {
+      if (assets.island) {
         baseImg.src = assets.island;
         baseImg.style.display = 'block';
         fallbackSvg.style.display = 'none';
@@ -1918,32 +1916,15 @@
         fallbackSvg.style.display = 'block';
       }
 
-      // Render House + Placed Props
       const layer = document.getElementById('spritesLayer');
       layer.innerHTML = '';
 
-      const lv = state.houseLevel;
-      const hMeta = HOUSE_META[lv];
-      const hPos = getPos('house', { x: hMeta.x, y: hMeta.y, w: hMeta.w });
-      const houseSrc = assets.houses[lv];
-
-      if (houseSrc) {
-        const el = document.createElement('div');
-        el.className = 'iso-sprite';
-        el.style.left = `${hPos.x}%`;
-        el.style.top = `${hPos.y}%`;
-        el.style.width = `${hPos.w}%`;
-        el.style.zIndex = 14;
-        el.innerHTML = `<img src="${houseSrc}" alt="${hMeta.name}" />`;
-        el.onclick = () => showStageTip(`🏡 Lv.${lv} ${hMeta.name}`);
-        layer.appendChild(el);
-      }
-
+      // 1. Render Placed Props
       state.placedProps.forEach(id => {
         const meta = PROPS_META.find(p => p.id === id);
         const src = assets.props[id];
         if (!meta || !src) return;
-        const pos = getPos(id, { x: meta.x, y: meta.y, w: meta.w });
+        const pos = getPropPos(meta);
         const el = document.createElement('div');
         el.className = 'iso-sprite';
         el.style.left = `${pos.x}%`;
@@ -1955,25 +1936,90 @@
         layer.appendChild(el);
       });
 
-      // Align SVG Smoke & Key with current house (or fallback cottage)
-      const smokeG = document.getElementById('svgSmokeGroup');
-      const keyG = document.getElementById('svgKeyGroup');
+      // 2. Render House Wrapper + House-Relative SVG Overlay (Wind-Up Key + Smoke)
+      const lv = getActiveDisplayLevel();
+      const cfg = state.levelConfig[lv];
+      const houseSrc = assets.houses[lv];
+
+      const houseWrap = document.createElement('div');
+      houseWrap.className = `house-wrapper ${tapPlaceKeyMode ? 'tap-placing' : ''}`;
+      houseWrap.style.left = `${cfg.x}%`;
+      houseWrap.style.top = `${cfg.y}%`;
+      houseWrap.style.width = `${cfg.scale}%`;
+
       if (houseSrc) {
-        const dx = (hPos.x - hMeta.x) * 4;
-        const dy = (hPos.y - hMeta.y) * 3;
-        smokeG.setAttribute('transform', `translate(${(hMeta.smoke.x + dx).toFixed(1)}, ${(hMeta.smoke.y + dy).toFixed(1)})`);
-        keyG.setAttribute('transform', `translate(${(hMeta.key.x + dx).toFixed(1)}, ${(hMeta.key.y + dy).toFixed(1)})`);
+        houseWrap.innerHTML = `<img src="${houseSrc}" alt="${cfg.name}" />`;
       } else {
-        smokeG.setAttribute('transform', 'translate(216, 72)');
-        keyG.setAttribute('transform', 'translate(194, 76)');
+        houseWrap.innerHTML = `
+          <svg class="fallback-house-svg" viewBox="0 0 100 100" fill="none">
+            <polygon points="16,74 52,92 52,54 16,36" fill="#D95D4D"/>
+            <polygon points="52,92 84,76 84,38 52,54" fill="#B9483B"/>
+            <polygon points="8,40 48,14 92,36 52,58" fill="#F27D52"/>
+            <polygon points="8,40 48,14 52,58" fill="#E06932"/>
+            <rect x="34" y="10" width="12" height="18" rx="2" fill="#C56A50"/>
+            <polygon points="28,80 40,86 40,66 28,60" fill="#F6E5C6"/>
+            <polygon points="62,74 74,68 74,56 62,62" fill="#FFF2B8"/>
+          </svg>
+        `;
       }
 
-      keyG.style.display = state.showKey ? 'block' : 'none';
-      document.getElementById('svgFxOverlay').classList.toggle('timer-running', timerRunning);
+      // House-local SVG overlay (viewBox 0 0 100 100 maps directly to house wrapper 0..100%)
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('class', `house-svg-overlay ${timerRunning ? 'timer-running' : ''}`);
+      svg.setAttribute('viewBox', '0 0 100 100');
+      svg.setAttribute('preserveAspectRatio', 'none');
 
-      // Hide import banner once all 3 sheets are loaded
+      // Lineless faint light-gray chimney smoke
+      const smokeHtml = `
+        <g transform="translate(${cfg.smokeX}, ${cfg.smokeY})">
+          <circle class="smoke-circle smoke-1" cx="0" cy="0" r="4.5"></circle>
+          <circle class="smoke-circle smoke-2" cx="1.2" cy="-1.2" r="5.5"></circle>
+          <circle class="smoke-circle smoke-3" cx="-0.8" cy="-0.8" r="4.8"></circle>
+          <circle class="smoke-circle smoke-4" cx="0.6" cy="0" r="4.0"></circle>
+        </g>
+      `;
+
+      // Golden-yellow flat-vector wind-up key
+      const keyHtml = state.showKey ? `
+        <g transform="translate(${cfg.keyX}, ${cfg.keyY}) scale(${cfg.keyScale})">
+          <rect x="-2.2" y="0" width="4.4" height="9" rx="1.8" fill="#E2A933"></rect>
+          <g class="key-head-spin">
+            <circle cx="-5.8" cy="-3.5" r="5.2" fill="none" stroke="#F8D264" stroke-width="3.2"></circle>
+            <circle cx="5.8" cy="-3.5" r="5.2" fill="none" stroke="#F8D264" stroke-width="3.2"></circle>
+            <circle cx="-5.8" cy="-3.5" r="5.2" fill="none" stroke="#FFF1B8" stroke-width="0.9" opacity="0.7"></circle>
+            <circle cx="5.8" cy="-3.5" r="5.2" fill="none" stroke="#FFF1B8" stroke-width="0.9" opacity="0.7"></circle>
+          </g>
+        </g>
+      ` : '';
+
+      svg.innerHTML = smokeHtml + keyHtml;
+      houseWrap.appendChild(svg);
+
+      // Tap-to-place wind-up key directly on house roof!
+      houseWrap.onclick = e => {
+        if (tapPlaceKeyMode) {
+          const rect = houseWrap.getBoundingClientRect();
+          const kx = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+          const ky = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+          state.levelConfig[lv].keyX = Math.max(0, Math.min(100, kx));
+          state.levelConfig[lv].keyY = Math.max(-15, Math.min(90, ky));
+          syncLevelSliders();
+          renderStage();
+          saveState();
+          showToast(`🔑 Lv.${lv} のねじを (${kx}%, ${ky}%) に配置しました`);
+        } else {
+          showStageTip(`🏡 Lv.${lv} ${cfg.name}`);
+        }
+      };
+
+      layer.appendChild(houseWrap);
+
+      // Update stage badges & import banner
+      document.getElementById('stageLvBadge').textContent = `LV.${lv}`;
       const allLoaded = !!assets.island && !!assets.houses[1] && !!assets.props.flowerbed;
       document.getElementById('homeImportBanner').classList.toggle('hidden', allLoaded);
+      document.getElementById('tapModeBanner').classList.toggle('active', tapPlaceKeyMode && activeTab === 'decorate');
     }
 
     function showStageTip(text) {
@@ -1988,30 +2034,20 @@
        6. SYNC ALL UI
        ========================================================================= */
     function syncAllUI() {
-      const lv = state.houseLevel;
-      document.getElementById('topLvPill').textContent = `LV.${lv}`;
-      document.getElementById('stageLvBadge').textContent = `LV.${lv}`;
+      document.getElementById('topLvPill').textContent = `LV.${state.houseLevel}`;
       document.querySelectorAll('.coin-val').forEach(el => el.textContent = state.coins.toLocaleString());
       document.getElementById('homeTodayMin').textContent = state.todayMin;
       document.getElementById('homeTotalMin').textContent = state.totalMin;
-      document.getElementById('homeHouseName').textContent = HOUSE_META[lv].name;
+      document.getElementById('homeLvNum').textContent = state.houseLevel;
+      document.getElementById('homeOwnedCount').textContent = state.unlockedProps.length;
 
-      // Running card on Home
       const runCard = document.getElementById('homeRunningCard');
       runCard.classList.toggle('show', timerRunning);
       document.getElementById('homeRunningCat').textContent = state.category;
       document.getElementById('homeRunningClock').textContent = formatMMSS(timerRemain);
 
-      // Settings toggles
-      document.querySelectorAll('#themeSelector .theme-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.theme === state.backdropTheme);
-      });
-      const outBtn = document.getElementById('btnToggleOutline');
-      outBtn.textContent = state.showOutline ? 'ON' : 'OFF';
-      outBtn.classList.toggle('on', state.showOutline);
-
       const keyBtn = document.getElementById('btnToggleKey');
-      keyBtn.textContent = state.showKey ? 'ON' : 'OFF';
+      keyBtn.textContent = state.showKey ? 'ねじ表示 ON' : 'ねじ表示 OFF';
       keyBtn.classList.toggle('on', state.showKey);
 
       renderStage();
@@ -2074,10 +2110,7 @@
     }
 
     function setPreset(sec, btn) {
-      if (timerRunning) {
-        showToast('一時停止してから時間を変更してください');
-        return;
-      }
+      if (timerRunning) { showToast('一時停止してから時間を変更してください'); return; }
       document.querySelectorAll('#presetGroup .chip-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       timerPreset = sec;
@@ -2119,7 +2152,7 @@
       grid.innerHTML = '';
 
       for (let i = 1; i <= 4; i++) {
-        const meta = HOUSE_META[i];
+        const meta = state.levelConfig[i];
         const src = assets.houses[i];
         const card = document.createElement('div');
         card.className = `house-card ${i === lv ? 'current' : ''}`;
@@ -2137,21 +2170,35 @@
         btn.textContent = '✨ 最大レベル（Lv.4）達成済み';
       } else {
         btn.disabled = false;
-        btn.textContent = `🔨 ${HOUSE_META[lv].cost}コインで Lv.${lv + 1} に増築する`;
+        btn.textContent = `🔨 ${state.levelConfig[lv].cost}コインで Lv.${lv + 1} に増築する`;
       }
+
+      // Collection grid
+      document.getElementById('gachaCollectionBadge').textContent = `${state.unlockedProps.length} / ${PROPS_META.length}`;
+      const colGrid = document.getElementById('gachaCollectionGrid');
+      colGrid.innerHTML = '';
+      PROPS_META.forEach(p => {
+        const owned = state.unlockedProps.includes(p.id);
+        const src = assets.props[p.id];
+        const card = document.createElement('div');
+        card.className = 'prop-card';
+        card.innerHTML = `
+          <div class="prop-thumb">${src ? `<img src="${src}" class="${owned ? '' : 'locked'}" />` : '<span>🌿</span>'}</div>
+          <div style="font-size:11px; font-weight:800;">${p.name}</div>
+          <span style="font-size:10px; font-weight:700; color:${owned ? 'var(--green-accent)' : 'var(--text-muted)'};">${owned ? '所持済み' : '未所持'}</span>
+        `;
+        colGrid.appendChild(card);
+      });
     }
 
     function upgradeHouse() {
       const lv = state.houseLevel;
       if (lv >= 4) return;
-      const cost = HOUSE_META[lv].cost;
-      if (state.coins < cost) {
-        showToast(`コインが足りません（${cost}🪙必要です）`);
-        return;
-      }
+      const cost = state.levelConfig[lv].cost;
+      if (state.coins < cost) { showToast(`コインが足りません（${cost}🪙必要です）`); return; }
       state.coins -= cost;
       state.houseLevel = lv + 1;
-      const next = HOUSE_META[state.houseLevel];
+      const next = state.levelConfig[state.houseLevel];
       state.logs.unshift({
         title: `おうち増築：Lv.${state.houseLevel}`,
         detail: `${next.name} (-${cost}🪙)`,
@@ -2163,15 +2210,12 @@
     }
 
     function pullGacha() {
-      if (state.coins < 50) {
-        showToast('コインが足りません（50🪙必要です）');
-        return;
-      }
+      if (state.coins < 100) { showToast('コインが足りません（100🪙必要です）'); return; }
       const btn = document.getElementById('btnPullGacha');
       const cap = document.getElementById('gachaCapsule');
       btn.disabled = true;
       cap.classList.add('shaking');
-      state.coins -= 50;
+      state.coins -= 100;
       syncAllUI();
 
       setTimeout(() => {
@@ -2183,32 +2227,106 @@
           state.unlockedProps.push(won.id);
           if (!state.placedProps.includes(won.id)) state.placedProps.push(won.id);
         } else {
-          state.coins += 15;
+          state.coins += 30;
         }
         state.logs.unshift({
           title: `ガチャ：${won.name}`,
-          detail: isNew ? 'NEW! 村に自動配置しました' : '重複ボーナス +15🪙',
+          detail: isNew ? 'NEW! 村に自動配置しました' : '重複ボーナス +30🪙',
           time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
         });
         syncAllUI();
         const src = assets.props[won.id];
         openModal(
-          isNew ? 'NEW ITEM!' : '重複ボーナス +15🪙',
+          isNew ? 'NEW ITEM!' : '重複ボーナス +30🪙',
           won.name,
-          isNew ? 'さっそく村に配置しました！「もようがえ」で位置調整やON/OFFができます。' : 'すでに持っているアイテムのため、15コインを還元しました。',
+          isNew ? 'さっそく村に配置しました！「もようがえ」で位置やON/OFFを調整できます。' : 'すでに持っている小物のため、30コインを還元しました。',
           src ? `<img src="${src}" />` : '<span style="font-size:40px;">🎁</span>'
         );
       }, 650);
     }
 
     /* =========================================================================
-       9. DECORATE TAB
+       9. DECORATE & PER-LEVEL HOUSE / KEY / SMOKE ADJUSTMENT
        ========================================================================= */
+    function selectEditLevel(lv) {
+      previewLevel = lv;
+      document.querySelectorAll('#levelEditTabs .chip-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.lv) === lv);
+      });
+      syncLevelSliders();
+      renderStage();
+    }
+
+    function syncLevelSliders() {
+      const lv = previewLevel || state.houseLevel;
+      const cfg = state.levelConfig[lv];
+      document.getElementById('rangeKeyX').value = cfg.keyX;
+      document.getElementById('rangeKeyY').value = cfg.keyY;
+      document.getElementById('rangeKeyScale').value = cfg.keyScale;
+      document.getElementById('rangeSmokeX').value = cfg.smokeX;
+      document.getElementById('rangeSmokeY').value = cfg.smokeY;
+      document.getElementById('rangeHouseX').value = cfg.x;
+      document.getElementById('rangeHouseY').value = cfg.y;
+      document.getElementById('rangeHouseScale').value = cfg.scale;
+
+      document.getElementById('lblKeyX').textContent = `${cfg.keyX}%`;
+      document.getElementById('lblKeyY').textContent = `${cfg.keyY}%`;
+      document.getElementById('lblKeyScale').textContent = Number(cfg.keyScale).toFixed(2);
+      document.getElementById('lblSmokeX').textContent = `${cfg.smokeX}%`;
+      document.getElementById('lblSmokeY').textContent = `${cfg.smokeY}%`;
+      document.getElementById('lblHouseX').textContent = `${cfg.x}%`;
+      document.getElementById('lblHouseY').textContent = `${cfg.y}%`;
+      document.getElementById('lblHouseScale').textContent = `${cfg.scale}%`;
+    }
+
+    function applyLevelSliders() {
+      const lv = previewLevel || state.houseLevel;
+      const cfg = state.levelConfig[lv];
+      cfg.keyX = parseFloat(document.getElementById('rangeKeyX').value);
+      cfg.keyY = parseFloat(document.getElementById('rangeKeyY').value);
+      cfg.keyScale = parseFloat(document.getElementById('rangeKeyScale').value);
+      cfg.smokeX = parseFloat(document.getElementById('rangeSmokeX').value);
+      cfg.smokeY = parseFloat(document.getElementById('rangeSmokeY').value);
+      cfg.x = parseFloat(document.getElementById('rangeHouseX').value);
+      cfg.y = parseFloat(document.getElementById('rangeHouseY').value);
+      cfg.scale = parseFloat(document.getElementById('rangeHouseScale').value);
+      syncLevelSliders();
+      renderStage();
+      saveState();
+    }
+
+    function resetCurrentLevelConfig() {
+      const lv = previewLevel || state.houseLevel;
+      state.levelConfig[lv] = { ...DEFAULT_LEVEL_CONFIG[lv] };
+      syncLevelSliders();
+      renderStage();
+      saveState();
+      showToast(`Lv.${lv} の位置設定を初期値に戻しました`);
+    }
+
+    function toggleTapPlaceKey() {
+      tapPlaceKeyMode = !tapPlaceKeyMode;
+      const btn = document.getElementById('btnTapPlaceKey');
+      btn.textContent = tapPlaceKeyMode ? '🎯 タップでねじ配置：ON' : '🎯 タップでねじ配置：OFF';
+      btn.classList.toggle('active-accent', tapPlaceKeyMode);
+      renderStage();
+    }
+
+    function toggleKeyVisibility() {
+      state.showKey = !state.showKey;
+      syncAllUI();
+    }
+
     function renderDecorateTab() {
+      const lv = previewLevel || state.houseLevel;
+      document.querySelectorAll('#levelEditTabs .chip-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.lv) === lv);
+      });
+      syncLevelSliders();
+
       document.getElementById('unlockedBadge').textContent = `所持 ${state.unlockedProps.length} / ${PROPS_META.length}`;
       const grid = document.getElementById('decoratePropGrid');
       grid.innerHTML = '';
-
       PROPS_META.forEach(p => {
         const owned = state.unlockedProps.includes(p.id);
         const placed = state.placedProps.includes(p.id);
@@ -2233,58 +2351,76 @@
         grid.appendChild(card);
       });
 
-      const sel = document.getElementById('adjustSelect');
-      const prev = sel.value || 'house';
-      sel.innerHTML = `<option value="house">🏡 おうち（現在 Lv.${state.houseLevel}）</option>`;
-      state.placedProps.forEach(id => {
-        const p = PROPS_META.find(item => item.id === id);
-        if (p) sel.innerHTML += `<option value="${p.id}">✨ ${p.name}</option>`;
+      const sel = document.getElementById('propAdjustSelect');
+      const prev = sel.value;
+      sel.innerHTML = '';
+      PROPS_META.forEach(p => {
+        sel.innerHTML += `<option value="${p.id}">✨ ${p.name}</option>`;
       });
-      sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'house';
-      syncSliders();
+      if (prev && PROPS_META.some(p => p.id === prev)) sel.value = prev;
+      syncPropSliders();
     }
 
-    function syncSliders() {
-      const key = document.getElementById('adjustSelect').value || 'house';
-      const def = key === 'house' ? HOUSE_META[state.houseLevel] : PROPS_META.find(p => p.id === key);
-      if (!def) return;
-      const pos = getPos(key, { x: def.x, y: def.y, w: def.w });
-      document.getElementById('rangeX').value = pos.x;
-      document.getElementById('rangeY').value = pos.y;
-      document.getElementById('rangeW').value = pos.w;
-      document.getElementById('lblX').textContent = `${pos.x}%`;
-      document.getElementById('lblY').textContent = `${pos.y}%`;
-      document.getElementById('lblW').textContent = `${pos.w}%`;
+    function syncPropSliders() {
+      const id = document.getElementById('propAdjustSelect').value;
+      const meta = PROPS_META.find(p => p.id === id);
+      if (!meta) return;
+      const pos = getPropPos(meta);
+      document.getElementById('rangePropX').value = pos.x;
+      document.getElementById('rangePropY').value = pos.y;
+      document.getElementById('rangePropW').value = pos.w;
+      document.getElementById('lblPropX').textContent = `${pos.x}%`;
+      document.getElementById('lblPropY').textContent = `${pos.y}%`;
+      document.getElementById('lblPropW').textContent = `${pos.w}%`;
     }
 
-    function applySlider() {
-      const key = document.getElementById('adjustSelect').value || 'house';
-      const x = parseFloat(document.getElementById('rangeX').value);
-      const y = parseFloat(document.getElementById('rangeY').value);
-      const w = parseFloat(document.getElementById('rangeW').value);
-      state.customPos[key] = { x, y, w };
-      document.getElementById('lblX').textContent = `${x}%`;
-      document.getElementById('lblY').textContent = `${y}%`;
-      document.getElementById('lblW').textContent = `${w}%`;
+    function applyPropSliders() {
+      const id = document.getElementById('propAdjustSelect').value;
+      if (!id) return;
+      const x = parseFloat(document.getElementById('rangePropX').value);
+      const y = parseFloat(document.getElementById('rangePropY').value);
+      const w = parseFloat(document.getElementById('rangePropW').value);
+      state.propPos[id] = { x, y, w };
+      document.getElementById('lblPropX').textContent = `${x}%`;
+      document.getElementById('lblPropY').textContent = `${y}%`;
+      document.getElementById('lblPropW').textContent = `${w}%`;
       renderStage();
       saveState();
     }
 
-    function resetPositions() {
-      state.customPos = {};
-      syncAllUI();
-      showToast('配置を初期位置に戻しました');
+    function resetPropPositions() {
+      state.propPos = {};
+      syncPropSliders();
+      renderStage();
+      saveState();
+      showToast('小物の配置を初期位置に戻しました');
     }
 
     /* =========================================================================
-       10. RECORDS, SETTINGS & DEBUG
+       10. RECORDS, SAVING LOG & DEBUG
        ========================================================================= */
+    function recordSaving() {
+      const memo = document.getElementById('savingMemo').value.trim() || 'プチ節約';
+      const yen = parseInt(document.getElementById('savingYen').value, 10);
+      if (!yen || yen <= 0) { showToast('節約した金額（円）を入力してください'); return; }
+      const reward = Math.max(5, Math.round(yen / 10));
+      state.coins += reward;
+      state.logs.unshift({
+        title: `節約：${memo}（¥${yen.toLocaleString()}）`,
+        detail: `ごほうび +${reward}🪙`,
+        time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
+      });
+      document.getElementById('savingMemo').value = '';
+      document.getElementById('savingYen').value = '';
+      syncAllUI();
+      showToast(`🪙 節約記録！+${reward}コイン獲得`);
+    }
+
     function renderRecordsTab() {
-      // Extracted thumbnails
       const gal = document.getElementById('assetThumbGallery');
       const items = [];
       if (assets.island) items.push({ label: 'ベース島', src: assets.island });
-      for (let i = 1; i <= 4; i++) if (assets.houses[i]) items.push({ label: `Lv.${i}`, src: assets.houses[i] });
+      for (let i = 1; i <= 4; i++) if (assets.houses[i]) items.push({ label: `おうちLv.${i}`, src: assets.houses[i] });
       PROPS_META.forEach(p => { if (assets.props[p.id]) items.push({ label: p.name, src: assets.props[p.id] }); });
 
       gal.innerHTML = items.map(it => `
@@ -2294,42 +2430,16 @@
         </div>
       `).join('');
 
-      // Session logs
       const list = document.getElementById('sessionLogList');
-      if (!state.logs.length) {
-        list.innerHTML = '<div style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">まだログがありません</div>';
-      } else {
-        list.innerHTML = state.logs.slice(0, 20).map(l => `
-          <div class="log-row">
-            <div>
-              <div style="font-size:12px; font-weight:800;">${l.title}</div>
-              <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">${l.detail}</div>
-            </div>
-            <span style="font-size:10px; font-weight:700; color:#9AA3AB;">${l.time}</span>
+      list.innerHTML = state.logs.slice(0, 20).map(l => `
+        <div class="log-row">
+          <div>
+            <div style="font-size:12px; font-weight:800;">${l.title}</div>
+            <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">${l.detail}</div>
           </div>
-        `).join('');
-      }
-    }
-
-    function setBackdropTheme(theme) {
-      state.backdropTheme = theme;
-      syncAllUI();
-    }
-
-    function toggleOutline() {
-      state.showOutline = !state.showOutline;
-      syncAllUI();
-    }
-
-    function toggleKey() {
-      state.showKey = !state.showKey;
-      syncAllUI();
-    }
-
-    function setHouseLevel(lv) {
-      state.houseLevel = lv;
-      syncAllUI();
-      showToast(`おうちを Lv.${lv} に切り替えました`);
+          <span style="font-size:10px; font-weight:700; color:#9AA3AB;">${l.time}</span>
+        </div>
+      `).join('');
     }
 
     function addCoins(amount) {
@@ -2349,6 +2459,7 @@
 
     function resetAllData() {
       state = defaultState();
+      previewLevel = null;
       resetTimer();
       syncAllUI();
       showToast('ゲームデータを初期化しました');
@@ -2358,10 +2469,25 @@
        11. NAVIGATION, MODAL, TOAST & INIT
        ========================================================================= */
     function switchTab(tab) {
+      activeTab = tab;
+      if (tab === 'decorate') {
+        previewLevel = previewLevel || state.houseLevel;
+      } else {
+        previewLevel = null;
+        tapPlaceKeyMode = false;
+        const btn = document.getElementById('btnTapPlaceKey');
+        if (btn) {
+          btn.textContent = '🎯 タップでねじ配置：OFF';
+          btn.classList.remove('active-accent');
+        }
+      }
+
+      document.getElementById('stageHost').style.display = (tab === 'home' || tab === 'decorate') ? 'block' : 'none';
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.getElementById(`tab-${tab}`).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.getElementById('mainScroll').scrollTop = 0;
+      renderStage();
     }
 
     function showToast(msg) {
@@ -2395,10 +2521,20 @@
     });
 
     window.onload = async function () {
-      const [sIsland, sHouses, sProps] = await Promise.all([dbGet('island'), dbGet('houses'), dbGet('props')]);
-      if (sIsland) await processSheet('island', sIsland);
-      if (sHouses) await processSheet('houses', sHouses);
-      if (sProps)  await processSheet('props', sProps);
+      const [cIsland, cHouses, cProps] = await Promise.all([dbGet('island'), dbGet('houses'), dbGet('props')]);
+      if (cIsland) {
+        assets.island = cIsland;
+        document.getElementById('statusIsland').textContent = '✅ 透過＆自動トリミング済み';
+      }
+      if (cHouses) {
+        assets.houses = cHouses;
+        document.getElementById('statusHouses').textContent = '✅ Lv.1〜4 自動切り出し済み';
+      }
+      if (cProps) {
+        assets.props = cProps;
+        document.getElementById('statusProps').textContent = '✅ 全8種 自動切り出し済み';
+      }
+      await tryAutoFetchLocalAssets();
       updateTimerView();
       syncAllUI();
     };
