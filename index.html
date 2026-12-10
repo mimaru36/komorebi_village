@@ -9,7 +9,7 @@
        1. DESIGN TOKENS & RESET (100% Pure Vanilla CSS)
        ========================================================================= */
     :root {
-      --outer-bg: #E9EFE4;
+      --outer-bg: #C6D1BA;
       --surface: #FFFFFF;
       --surface-soft: #F6F7F4;
       --surface-tint: #EFF5F6;
@@ -310,16 +310,402 @@
 
     .tod-badge-btn:active { transform: scale(0.95); }
 
-    .stage-label-top {
+    /* Season Pill Button (Tappable to cycle Auto 3h / Spring / Summer / Autumn / Winter) */
+    .season-badge-btn {
       position: absolute;
-      top: 12px;
-      left: 20px;
-      z-index: 4;
+      top: 44px;
+      right: 16px;
+      z-index: 25;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #B4BCC4;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      transition: transform 0.14s ease;
+    }
+
+    .season-badge-btn:active { transform: scale(0.95); }
+
+    /* Seasonal Falling Particle SVG Overlay */
+    .season-particles-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
+      z-index: 35;
+      overflow: hidden;
+    }
+
+    @keyframes petalFall {
+      0%   { transform: translate(0px, -18px) rotate(0deg); opacity: 0; }
+      15%  { opacity: 0.9; }
+      85%  { opacity: 0.85; }
+      100% { transform: translate(28px, 240px) rotate(220deg); opacity: 0; }
+    }
+
+    @keyframes snowFall {
+      0%   { transform: translate(0px, -14px); opacity: 0; }
+      15%  { opacity: 0.95; }
+      85%  { opacity: 0.9; }
+      100% { transform: translate(-14px, 245px); opacity: 0; }
+    }
+
+    @keyframes summerSparkle {
+      0%, 100% { transform: scale(0.4); opacity: 0.15; }
+      50%      { transform: scale(1.15); opacity: 0.9; }
+    }
+
+    .season-petal {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: petalFall 6.5s linear infinite;
+    }
+
+    .season-snow {
+      animation: snowFall 7.2s linear infinite;
+    }
+
+    .season-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: summerSparkle 3.2s ease-in-out infinite;
+    }
+
+    /* Top-Left Edit Mode Toggle Button */
+    .edit-mode-btn {
+      position: absolute;
+      top: 10px;
+      left: 16px;
+      z-index: 26;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .edit-mode-btn:active { transform: scale(0.95); }
+    .edit-mode-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(242, 125, 82, 0.32);
+    }
+
+    .stage-card.edit-mode {
+      padding-bottom: 10px;
+    }
+
+    .stage-card.edit-mode .island-viewport {
+      touch-action: none;
+      outline: 2px dashed rgba(242, 125, 82, 0.55);
+      outline-offset: -4px;
+      border-radius: 18px;
+    }
+
+    .edit-hint-pill {
+      display: none;
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 28;
+      background: rgba(37, 48, 58, 0.86);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .stage-card.edit-mode .edit-hint-pill { display: block; }
+    .stage-card.edit-mode .stage-label-bottom { opacity: 0.25; }
+
+    /* Draggable & Selected Visual Feedback */
+    .stage-card.edit-mode .iso-sprite,
+    .stage-card.edit-mode .house-wrapper {
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .stage-card.edit-mode .iso-sprite:active,
+    .stage-card.edit-mode .house-wrapper:active {
+      cursor: grabbing;
+    }
+
+    .edit-selected {
+      outline: 2.5px solid var(--accent) !important;
+      outline-offset: 3px;
+      border-radius: 12px;
+      box-shadow: 0 0 0 4px rgba(242, 125, 82, 0.18);
+    }
+
+    .edit-selection-tag {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 60;
+      box-shadow: 0 3px 8px rgba(242, 125, 82, 0.3);
+    }
+
+    /* Draggable Key & Smoke Handles on House (Edit Mode Only) */
+    .house-handle {
+      display: none;
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: grab;
+      touch-action: none;
+      z-index: 45;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .stage-card.edit-mode .house-handle { display: flex; }
+
+    .house-handle.key-handle {
+      background: rgba(254, 245, 218, 0.92);
+      border: 2px solid #E2A933;
+      box-shadow: 0 0 10px rgba(248, 210, 100, 0.75);
+    }
+
+    .house-handle.smoke-handle {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px dashed #8B97A4;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .house-handle.selected {
+      border-color: var(--accent);
+      border-style: solid;
+      box-shadow: 0 0 0 4px rgba(242, 125, 82, 0.28);
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    /* Water Shimmer SVG Overlay */
+    .water-shimmer-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    @keyframes waterPulse {
+      0%, 100% { opacity: 0.25; transform: translateY(0px); }
+      50% { opacity: 0.8; transform: translateY(2px); }
+    }
+
+    .water-glint {
+      animation: waterPulse 2.4s ease-in-out infinite;
+    }
+    .water-glint.g2 { animation-delay: -0.8s; animation-duration: 2.9s; }
+    .water-glint.g3 { animation-delay: -1.6s; animation-duration: 2.1s; }
+
+    /* Compact Live Edit Dock (Below Stage) */
+    .live-edit-dock {
+      display: none;
+      margin: 0 14px 12px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1.5px solid #E5E9E2;
+      border-radius: 22px;
+      box-shadow: 0 8px 20px rgba(37, 48, 58, 0.06);
+    }
+
+    .live-edit-dock.active { display: block; }
+
+    .dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dock-target-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .dock-target-pills::-webkit-scrollbar { display: none; }
+
+    .dock-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .dock-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .dock-scale-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dock-step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dock-controls-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 30px);
+      grid-template-rows: repeat(3, 28px);
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .dpad-btn {
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .dpad-btn:active { background: var(--accent-soft); color: var(--accent-dark); }
+
+    .dock-actions-wrap {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .dock-act-btn {
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .dock-act-btn:active { background: var(--accent-soft); }
+    .dock-act-btn.danger { color: #C94B3C; }
+
+    .dock-tray-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .dock-item-tray {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .dock-item-tray::-webkit-scrollbar { display: none; }
+
+    .tray-chip {
+      flex-shrink: 0;
+      width: 64px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .tray-chip.placed {
+      border-color: var(--green-accent);
+      background: #F3FAF0;
+    }
+    .tray-chip img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+    .tray-chip span {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--text-main);
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .stage-label-bottom {
@@ -977,9 +1363,11 @@
            ===================================================================== -->
       <div id="stageHost">
         <div id="stageCard" class="stage-card">
-          <div class="stage-label-top">KOMOREBI</div>
+          <button id="editModeBtn" class="edit-mode-btn" onclick="toggleEditMode()">✏️ へんしゅう</button>
           <button id="todBadgeBtn" class="tod-badge-btn" onclick="cycleTimeOfDay()" title="タップで時間帯プレビュー切替">🌙 夜</button>
+          <button id="seasonBadgeBtn" class="season-badge-btn" onclick="cycleSeasonMode()" title="タップで季節プレビュー切替">🌸 春 (自動)</button>
           <div id="stageTooltip" class="stage-tooltip"></div>
+          <div class="edit-hint-pill">タップで選択・ドラッグで移動（2本指で拡縮）</div>
 
           <!-- Horizontal Rounded Rectangle Backdrop Panel -->
           <div id="backdropRect" class="backdrop-rect tod-day">
@@ -1019,8 +1407,35 @@
               <!-- Loaded Base Island PNG -->
               <img id="islandBaseImg" class="island-base-img" style="display:none;" alt="こもれび村の島" />
 
+              <!-- Subtle Animated Water Shimmer Overlay -->
+              <svg class="water-shimmer-svg" viewBox="0 0 400 300" fill="none">
+                <rect class="water-glint" x="252" y="128" width="4" height="16" rx="2" fill="#FFFFFF" opacity="0.55"/>
+                <rect class="water-glint g2" x="260" y="134" width="3" height="14" rx="1.5" fill="#E3F6FF" opacity="0.5"/>
+                <ellipse class="water-glint g3" cx="222" cy="186" rx="10" ry="3.5" fill="#FFFFFF" opacity="0.45"/>
+                <ellipse class="water-glint" cx="246" cy="212" rx="8" ry="3" fill="#FFFFFF" opacity="0.4"/>
+              </svg>
+
               <!-- Props + House Layer (House has its own relative SVG overlay inside!) -->
               <div id="spritesLayer" class="sprites-layer"></div>
+
+              <!-- Seasonal Particle SVG Overlay (Sakura / Sparkles / Maple Leaves / Snow) -->
+              <svg id="seasonParticlesSvg" class="season-particles-svg" viewBox="0 0 400 300" fill="none"></svg>
+            </div>
+          </div>
+
+          <div class="stage-label-bottom">
+            <span id="stageLvBadge" class="stage-badge-lv">LV.1</span>
+            <span id="stageSeasonTitle" class="stage-badge-title">SPRING</span>
+          </div>
+        </div>
+
+        <!-- Compact Live Touch-Edit Dock (Below Stage) -->
+        <div id="liveEditDock" class="live-edit-dock">
+          <div class="dock-header">
+            <div id="dockSelectedTitle" style="font-size:12px; font-weight:800; color:var(--text-main);">🏡 おうち Lv.1</div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="copyLayoutToAllSeasons()">全季節へコピー</button>
+              <button class="btn-primary" style="width:auto; padding:6px 14px; font-size:11px;" onclick="toggleEditMode(false)">✓ かんりょう</button>
             </div>
           </div>
 
@@ -1028,6 +1443,50 @@
             <span id="stageLvBadge" class="stage-badge-lv">LV.1</span>
             <span class="stage-badge-title">VILLAGE</span>
           </div>
+        </div>
+
+        <!-- Compact Live Touch-Edit Dock (Shown directly below stage while editing) -->
+        <div id="liveEditDock" class="live-edit-dock">
+          <div class="dock-header">
+            <div id="dockSelectedTitle" style="font-size:12px; font-weight:800; color:var(--text-main);">🏡 おうち Lv.1</div>
+            <button class="btn-primary" style="width:auto; padding:6px 14px; font-size:11px;" onclick="toggleEditMode(false)">✓ かんりょう</button>
+          </div>
+
+          <!-- Quick Target Switcher Pills -->
+          <div id="dockTargetPills" class="dock-target-pills"></div>
+
+          <!-- Real-Time Size Control -->
+          <div class="dock-scale-row">
+            <span style="font-size:10px; font-weight:800; color:var(--text-muted); flex-shrink:0;">大きさ</span>
+            <button class="dock-step-btn" onclick="stepSelectedScale(-1)">−</button>
+            <input id="dockScaleRange" type="range" min="10" max="40" step="0.5" oninput="applyDockScale(this.value)" />
+            <button class="dock-step-btn" onclick="stepSelectedScale(1)">＋</button>
+            <span id="dockScaleVal" style="font-size:11px; font-weight:800; min-width:38px; text-align:right;">20%</span>
+          </div>
+
+          <!-- Fine-Tune D-Pad & Layer/Transform Actions -->
+          <div class="dock-controls-grid">
+            <div class="dpad-grid">
+              <div></div>
+              <button class="dpad-btn" onclick="nudgeSelected(0, -0.5)" title="上へ">↑</button>
+              <div></div>
+              <button class="dpad-btn" onclick="nudgeSelected(-0.5, 0)" title="左へ">←</button>
+              <button class="dpad-btn" style="font-size:9px; color:var(--text-muted);" onclick="resetSelectedObject()" title="初期位置へ">↺</button>
+              <button class="dpad-btn" onclick="nudgeSelected(0.5, 0)" title="右へ">→</button>
+              <div></div>
+              <button class="dpad-btn" onclick="nudgeSelected(0, 0.5)" title="下へ">↓</button>
+              <div></div>
+            </div>
+
+            <div id="dockActionsWrap" class="dock-actions-wrap"></div>
+          </div>
+
+          <!-- Horizontal Scrollable Unlocked Item Tray -->
+          <div class="dock-tray-label">
+            <span>🌿 もちものトレイ（タップで配置 / しまう）</span>
+            <span id="dockTrayCount">0種</span>
+          </div>
+          <div id="dockItemTray" class="dock-item-tray"></div>
         </div>
 
         <div id="tapModeBanner" class="tap-mode-banner">
@@ -1040,11 +1499,11 @@
            ===================================================================== -->
       <section id="tab-home" class="tab-panel active">
         <div class="home-body">
-          <!-- Compact Batch Import Banner (Auto-hides when all 3 sheets are loaded) -->
+          <!-- Compact Batch Import Banner (Auto-hides when seasonal sheets are loaded) -->
           <label id="homeImportBanner" class="import-banner">
             <div>
-              <div style="font-size:12px; font-weight:800; color:var(--accent-dark);">📂 3枚まとめて読み込む（自動判別）</div>
-              <div style="font-size:10px; font-weight:700; color:#9E6244; margin-top:2px;">ベース島・おうち4種・小物8種を自動透過＆切り出し</div>
+              <div style="font-size:12px; font-weight:800; color:var(--accent-dark);">📂 四季の素材まとめて読み込む（自動判別）</div>
+              <div style="font-size:10px; font-weight:700; color:#9E6244; margin-top:2px;">3287〜3296.png（島4種・小物4種・おうち2種）を自動透過＆切り出し</div>
             </div>
             <span style="font-size:16px; color:var(--accent-dark);">➔</span>
             <input type="file" multiple accept="image/*" class="hidden-input" onchange="handleMultiUpload(this.files); this.value='';" />
@@ -1069,7 +1528,7 @@
             <div class="metric-card">
               <div class="metric-label">🏡 村レベル・所有</div>
               <div class="metric-value">Lv.<span id="homeLvNum">1</span></div>
-              <div class="metric-sub">小物 <span id="homeOwnedCount">0</span> / 8 種</div>
+              <div class="metric-sub">小物 <span id="homeOwnedCount">0</span> / 9 種</div>
             </div>
           </div>
 
@@ -1135,7 +1594,7 @@
         <div class="card-box gold" style="text-align:center;">
           <div id="gachaCapsule" class="gacha-capsule">🎁</div>
           <h2 class="section-title" style="margin-bottom:4px;">村の小物ガチャ</h2>
-          <p class="section-sub" style="color:#8F6B2E;">花壇・噴水・水車・風車など全8種のアイソメ小物！</p>
+          <p class="section-sub" style="color:#8F6B2E;">四季で姿が変わるアイソメ小物 全9種（季節限定モチーフ含む）！</p>
           <button id="btnPullGacha" class="btn-primary" onclick="pullGacha()">🪙 100コインでガチャを回す</button>
         </div>
 
@@ -1163,6 +1622,22 @@
            TAB 4: もようがえ (DECORATE & PER-LEVEL FINE-TUNE)
            ===================================================================== -->
       <section id="tab-decorate" class="tab-panel pad-panel">
+        <button class="btn-primary" style="margin-bottom:12px;" onclick="toggleEditMode(true)">✏️ プレビューを直接タッチして編集する</button>
+
+        <!-- Per-Season Layout Switcher -->
+        <div class="card-box" style="padding:12px 14px;">
+          <div class="section-head" style="margin-bottom:8px;">
+            <h2 class="section-title" style="font-size:13px;">🌸 季節ごとの配置を編集</h2>
+            <button class="btn-soft" style="padding:4px 10px; font-size:10px;" onclick="copyLayoutToAllSeasons()">この配置を全季節へコピー</button>
+          </div>
+          <div class="chip-row" id="decorateSeasonTabs" style="margin-bottom:0;">
+            <button class="chip-btn active" data-season="spring" onclick="setSeasonMode('spring')">🌸 春</button>
+            <button class="chip-btn" data-season="summer" onclick="setSeasonMode('summer')">🌻 夏</button>
+            <button class="chip-btn" data-season="autumn" onclick="setSeasonMode('autumn')">🍁 秋</button>
+            <button class="chip-btn" data-season="winter" onclick="setSeasonMode('winter')">❄️ 冬</button>
+          </div>
+        </div>
+
         <!-- Per-Level House, Wind-Up Key & Smoke Adjuster -->
         <div class="card-box tint">
           <div class="section-head">
@@ -1227,8 +1702,8 @@
         <!-- Props Visibility & Position -->
         <div class="card-box">
           <div class="section-head">
-            <h2 class="section-title">🌿 小物の配置 ON/OFF</h2>
-            <span id="unlockedBadge" style="font-size:11px; font-weight:800; color:var(--text-muted);">所持 0 / 8</span>
+            <h2 class="section-title">🌿 小物の配置 ON/OFF（<span id="decorateSeasonLabel">春</span>）</h2>
+            <span id="unlockedBadge" style="font-size:11px; font-weight:800; color:var(--text-muted);">所持 0 / 9</span>
           </div>
           <div id="decoratePropGrid" class="prop-grid"></div>
 
@@ -1256,15 +1731,38 @@
            TAB 5: 記録＆素材 (LOGS & ASSETS)
            ===================================================================== -->
       <section id="tab-records" class="tab-panel pad-panel">
-        <!-- Time-of-Day Theme Selector -->
+        <!-- Season Cycle & Time-of-Day Theme Selector -->
         <div class="card-box">
-          <h2 class="section-title" style="margin-bottom:8px;">🌤️ 時間帯テーマ</h2>
-          <div class="chip-row" id="todSelector" style="margin-bottom:4px;">
+          <div class="section-head" style="margin-bottom:6px;">
+            <h2 class="section-title">🌸 四季サイクル（3時間で一巡）</h2>
+            <span id="seasonRemainLabel" style="font-size:10px; font-weight:800; color:var(--accent);">45分ごとに切替</span>
+          </div>
+          <div class="chip-row" id="seasonSelector" style="margin-bottom:12px;">
+            <button class="chip-btn active" data-season="auto" onclick="setSeasonMode('auto')">自動(3h)</button>
+            <button class="chip-btn" data-season="spring" onclick="setSeasonMode('spring')">🌸 春</button>
+            <button class="chip-btn" data-season="summer" onclick="setSeasonMode('summer')">🌻 夏</button>
+            <button class="chip-btn" data-season="autumn" onclick="setSeasonMode('autumn')">🍁 秋</button>
+            <button class="chip-btn" data-season="winter" onclick="setSeasonMode('winter')">❄️ 冬</button>
+          </div>
+
+          <h2 class="section-title" style="margin-bottom:8px;">🌤️ 時間帯テーマ & 表示設定</h2>
+          <div class="chip-row" id="todSelector" style="margin-bottom:10px;">
             <button class="chip-btn active" data-tod="auto" onclick="setTimeOfDayMode('auto')">自動</button>
             <button class="chip-btn" data-tod="morning" onclick="setTimeOfDayMode('morning')">🌅 朝</button>
             <button class="chip-btn" data-tod="day" onclick="setTimeOfDayMode('day')">☀️ 昼</button>
             <button class="chip-btn" data-tod="evening" onclick="setTimeOfDayMode('evening')">🌇 夕方</button>
             <button class="chip-btn" data-tod="night" onclick="setTimeOfDayMode('night')">🌙 夜</button>
+          </div>
+          <div class="toggle-row" style="margin-bottom:10px;">
+            <span>🔑 屋根の回転ねじを表示</span>
+            <button id="btnToggleKeyRec" class="toggle-pill on" onclick="toggleKeyVisibility()">ON</button>
+          </div>
+          <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">🏡 おうちレベル切替（プレビュー用）</div>
+          <div class="chip-row" id="recLevelSwitcher" style="margin-bottom:0;">
+            <button class="chip-btn" data-lv="1" onclick="setHouseLevelQuick(1)">Lv.1</button>
+            <button class="chip-btn" data-lv="2" onclick="setHouseLevelQuick(2)">Lv.2</button>
+            <button class="chip-btn" data-lv="3" onclick="setHouseLevelQuick(3)">Lv.3</button>
+            <button class="chip-btn" data-lv="4" onclick="setHouseLevelQuick(4)">Lv.4</button>
           </div>
         </div>
 
@@ -1282,38 +1780,60 @@
         <!-- Visual Asset Manager -->
         <div class="card-box tint">
           <div class="section-head">
-            <h2 class="section-title">🖼️ 素材マネージャー</h2>
+            <h2 class="section-title">🖼️ 四季の素材マネージャー</h2>
             <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="clearAssets()">素材クリア</button>
           </div>
-          <p class="section-sub">ラベルなしPNGをピクセル投影で自動切り出し＆白背景透過します。</p>
+          <p class="section-sub">3287〜3296.png をまとめて選ぶと自動で季節・種別を判別して透過＆切り出しします。</p>
 
           <label class="btn-primary" style="display:block; text-align:center; margin-bottom:12px; cursor:pointer;">
-            📂 3枚まとめて読み込む（自動判別）
+            📂 全素材まとめて読み込む（自動判別）
             <input type="file" multiple accept="image/*" class="hidden-input" onchange="handleMultiUpload(this.files); this.value='';" />
           </label>
 
+          <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">🏝️ 季節のベース島（3287〜3290）</div>
           <div class="asset-slot">
-            <div>
-              <div style="font-size:12px; font-weight:800;">1. ベース島 PNG</div>
-              <div id="statusIsland" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み（内蔵SVG表示中）</div>
-            </div>
-            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('island', this)" /></label>
+            <div><div style="font-size:12px; font-weight:800;">🌸 春の島</div><div id="statusIsland_spring" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
+            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('island_spring', this)" /></label>
+          </div>
+          <div class="asset-slot">
+            <div><div style="font-size:12px; font-weight:800;">🌻 夏の島</div><div id="statusIsland_summer" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
+            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('island_summer', this)" /></label>
+          </div>
+          <div class="asset-slot">
+            <div><div style="font-size:12px; font-weight:800;">🍁 秋の島</div><div id="statusIsland_autumn" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
+            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('island_autumn', this)" /></label>
+          </div>
+          <div class="asset-slot">
+            <div><div style="font-size:12px; font-weight:800;">❄️ 冬の島</div><div id="statusIsland_winter" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
+            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('island_winter', this)" /></label>
           </div>
 
+          <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin:10px 0 6px;">🏡 おうちシート 2×2（3295・3296）</div>
           <div class="asset-slot">
-            <div>
-              <div style="font-size:12px; font-weight:800;">2. おうち Lv.1〜4 シート</div>
-              <div id="statusHouses" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div>
-            </div>
-            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('houses', this)" /></label>
+            <div><div style="font-size:12px; font-weight:800;">🏡 通常おうち（春夏秋）</div><div id="statusHouses_normal" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
+            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('houses_normal', this)" /></label>
+          </div>
+          <div class="asset-slot">
+            <div><div style="font-size:12px; font-weight:800;">❄️ 雪のおうち（冬）</div><div id="statusHouses_winter" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
+            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('houses_winter', this)" /></label>
           </div>
 
+          <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin:10px 0 6px;">🌿 季節の小物シート（3291〜3294）</div>
           <div class="asset-slot">
-            <div>
-              <div style="font-size:12px; font-weight:800;">3. ガチャ小物 8種シート</div>
-              <div id="statusProps" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div>
-            </div>
-            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('props', this)" /></label>
+            <div><div style="font-size:12px; font-weight:800;">🌸 春の小物（3291）</div><div id="statusProps_spring" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
+            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('props_spring', this)" /></label>
+          </div>
+          <div class="asset-slot">
+            <div><div style="font-size:12px; font-weight:800;">🌻 夏の小物（3292）</div><div id="statusProps_summer" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
+            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('props_summer', this)" /></label>
+          </div>
+          <div class="asset-slot">
+            <div><div style="font-size:12px; font-weight:800;">🍁 秋の小物（3293）</div><div id="statusProps_autumn" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
+            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('props_autumn', this)" /></label>
+          </div>
+          <div class="asset-slot">
+            <div><div style="font-size:12px; font-weight:800;">❄️ 冬の小物（3294）</div><div id="statusProps_winter" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
+            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('props_winter', this)" /></label>
           </div>
 
           <div id="assetThumbGallery" class="thumb-gallery"></div>
@@ -1385,38 +1905,109 @@
 
   <script>
     /* =========================================================================
-       1. CONSTANTS, DEFAULTS & METADATA
+       1. CONSTANTS, DEFAULTS & METADATA (4-SEASON 3-HOUR CYCLE!)
        ========================================================================= */
-    const STORAGE_KEY = 'komorebi_village_v3';
-    const IDB_NAME = 'KomorebiVillageCroppedDB_v3';
+    const STORAGE_KEY = 'komorebi_village_v4';
+    const IDB_NAME = 'KomorebiVillageSeasonalDB_v4';
     const IDB_STORE = 'cropped';
 
+    // 3 hours for full 4-season cycle = 45 minutes per season
+    const SEASON_DURATION_MS = 45 * 60 * 1000;
+    const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
+    const SEASON_META = {
+      spring: { label: '春', icon: '🌸', title: 'SPRING', color: '#E88DA4' },
+      summer: { label: '夏', icon: '🌻', title: 'SUMMER', color: '#77B75B' },
+      autumn: { label: '秋', icon: '🍁', title: 'AUTUMN', color: '#D98245' },
+      winter: { label: '冬', icon: '❄️', title: 'WINTER', color: '#6AAED6' }
+    };
+
     const DEFAULT_LEVEL_CONFIG = {
-      1: { name: '小さな木の小屋',           cost: 150, x: 47, y: 40, scale: 20, keyX: 58, keyY: 22, keyScale: 1.0,  smokeX: 40, smokeY: 6 },
-      2: { name: '赤い屋根のコテージ',       cost: 300, x: 47, y: 39, scale: 24, keyX: 54, keyY: 20, keyScale: 1.0,  smokeX: 42, smokeY: 4 },
-      3: { name: '温室つき2階建てハウス',    cost: 450, x: 47, y: 38, scale: 27, keyX: 48, keyY: 16, keyScale: 1.05, smokeX: 67, smokeY: 7 },
-      4: { name: 'バルコニーつき立派なお家', cost: 0,   x: 47, y: 37, scale: 30, keyX: 48, keyY: 14, keyScale: 1.1,  smokeX: 73, smokeY: 8 }
+      1: { name: '小さな木の小屋',           cost: 150, x: 48, y: 39, scale: 20, keyX: 58, keyY: 22, keyScale: 1.0,  smokeX: 38, smokeY: 12, smokeScale: 1.0 },
+      2: { name: '赤い屋根のコテージ',       cost: 300, x: 48, y: 38, scale: 24, keyX: 54, keyY: 20, keyScale: 1.0,  smokeX: 49, smokeY: 5,  smokeScale: 1.0 },
+      3: { name: 'テラスつき2階建てハウス',  cost: 450, x: 48, y: 37, scale: 27, keyX: 48, keyY: 16, keyScale: 1.05, smokeX: 67, smokeY: 10, smokeScale: 1.0 },
+      4: { name: 'バルコニーつき立派なお家', cost: 0,   x: 48, y: 36, scale: 30, keyX: 48, keyY: 14, keyScale: 1.1,  smokeX: 73, smokeY: 8,  smokeScale: 1.0 }
     };
 
     const PROPS_META = [
-      { id: 'flowerbed',  name: '花壇',             row: 0, col: 0, x: 50, y: 74, w: 18, z: 40 },
-      { id: 'fountain',   name: '噴水',             row: 0, col: 1, x: 29, y: 58, w: 14, z: 32 },
-      { id: 'bench',      name: 'ベンチ＆アーバー', row: 0, col: 2, x: 24, y: 45, w: 14, z: 28 },
-      { id: 'waterwheel', name: '水車',             row: 0, col: 3, x: 57, y: 60, w: 14, z: 35 },
-      { id: 'shrubs',     name: '低木',             row: 1, col: 0, x: 73, y: 54, w: 12, z: 30 },
-      { id: 'birdtree',   name: '鳥のいる木',       row: 1, col: 1, x: 63, y: 24, w: 16, z: 15 },
-      { id: 'fence',      name: '白い柵',           row: 1, col: 2, x: 42, y: 18, w: 14, z: 12 },
-      { id: 'windmill',   name: '風車',             row: 1, col: 3, x: 53, y: 12, w: 13, z: 10 }
+      { id: 'flowerbed',  name: '花壇',             x: 50, y: 74, w: 18, z: 40 },
+      { id: 'fountain',   name: '噴水',             x: 29, y: 58, w: 14, z: 32 },
+      { id: 'bench',      name: 'ベンチ＆アーバー', x: 24, y: 45, w: 14, z: 28 },
+      { id: 'waterwheel', name: '水車',             x: 57, y: 60, w: 14, z: 35 },
+      { id: 'shrubs',     name: '低木',             x: 73, y: 54, w: 12, z: 30 },
+      { id: 'birdtree',   name: '鳥のいる木',       x: 63, y: 24, w: 17, z: 15 },
+      { id: 'fence',      name: '白い柵',           x: 42, y: 18, w: 14, z: 12 },
+      { id: 'windmill',   name: '風車',             x: 53, y: 12, w: 13, z: 10 },
+      { id: 'seasonal',   name: '季節の飾り',       x: 34, y: 46, w: 13, z: 33, seasonNames: { spring: '春の小花プランター', summer: 'ひまわり柵', autumn: '秋のかぼちゃ', winter: '雪の白い柵(角)' } }
     ];
 
+    // Exact normalized bounding boxes [rx, ry, rw, rh] for 3291 (Spring), 3292 (Summer), 3293 (Autumn), 3294 (Winter)
+    const SEASON_PROP_BOXES = {
+      spring: {
+        birdtree:   [0.02, 0.04, 0.24, 0.48],
+        windmill:   [0.27, 0.09, 0.16, 0.39],
+        waterwheel: [0.43, 0.13, 0.17, 0.34],
+        fountain:   [0.60, 0.11, 0.18, 0.36],
+        bench:      [0.79, 0.09, 0.19, 0.39],
+        flowerbed:  [0.51, 0.47, 0.27, 0.33],
+        shrubs:     [0.78, 0.47, 0.10, 0.17],
+        fence:      [0.04, 0.80, 0.19, 0.14],
+        seasonal:   [0.25, 0.57, 0.14, 0.20]
+      },
+      summer: {
+        birdtree:   [0.03, 0.05, 0.22, 0.49],
+        windmill:   [0.26, 0.13, 0.14, 0.34],
+        waterwheel: [0.41, 0.14, 0.17, 0.33],
+        fountain:   [0.58, 0.13, 0.19, 0.34],
+        bench:      [0.78, 0.10, 0.20, 0.38],
+        flowerbed:  [0.19, 0.46, 0.32, 0.28],
+        shrubs:     [0.46, 0.76, 0.10, 0.18],
+        fence:      [0.65, 0.69, 0.16, 0.26],
+        seasonal:   [0.04, 0.57, 0.20, 0.38]
+      },
+      autumn: {
+        birdtree:   [0.02, 0.05, 0.23, 0.57],
+        windmill:   [0.25, 0.06, 0.16, 0.37],
+        waterwheel: [0.41, 0.07, 0.18, 0.36],
+        fountain:   [0.59, 0.07, 0.19, 0.36],
+        bench:      [0.78, 0.06, 0.20, 0.40],
+        flowerbed:  [0.31, 0.60, 0.28, 0.35],
+        shrubs:     [0.58, 0.60, 0.10, 0.18],
+        fence:      [0.78, 0.44, 0.20, 0.29],
+        seasonal:   [0.40, 0.44, 0.11, 0.15]
+      },
+      winter: {
+        birdtree:   [0.04, 0.05, 0.21, 0.47],
+        windmill:   [0.29, 0.07, 0.18, 0.42],
+        waterwheel: [0.52, 0.09, 0.18, 0.38],
+        fountain:   [0.75, 0.08, 0.21, 0.39],
+        bench:      [0.04, 0.54, 0.21, 0.42],
+        flowerbed:  [0.26, 0.56, 0.30, 0.38],
+        shrubs:     [0.57, 0.54, 0.14, 0.21],
+        fence:      [0.82, 0.72, 0.16, 0.24],
+        seasonal:   [0.83, 0.53, 0.15, 0.22]
+      }
+    };
+
     const assets = {
-      island: null,
-      houses: { 1: null, 2: null, 3: null, 4: null },
-      props: {}
+      islands: { spring: null, summer: null, autumn: null, winter: null },
+      houses: {
+        normal: { 1: null, 2: null, 3: null, 4: null },
+        winter: { 1: null, 2: null, 3: null, 4: null }
+      },
+      props: { spring: {}, summer: {}, autumn: {}, winter: {} }
     };
 
     function cloneDefaults() {
       return JSON.parse(JSON.stringify(DEFAULT_LEVEL_CONFIG));
+    }
+
+    function defaultSeasonLayouts() {
+      return {
+        spring: { placedProps: [], propPos: {} },
+        summer: { placedProps: [], propPos: {} },
+        autumn: { placedProps: [], propPos: {} },
+        winter: { placedProps: [], propPos: {} }
+      };
     }
 
     function defaultState() {
@@ -1427,11 +2018,11 @@
         totalMin: 0,
         category: '仕事',
         todMode: 'auto', // auto | morning | day | evening | night
+        seasonMode: 'auto', // auto (3h cycle) | spring | summer | autumn | winter
         showKey: true,
         unlockedProps: [],
-        placedProps: [],
+        seasonLayouts: defaultSeasonLayouts(),
         levelConfig: cloneDefaults(),
-        propPos: {},
         logs: [
           { title: 'こもれび村へようこそ！', detail: '初期コイン +200🪙', time: 'はじめ' }
         ]
@@ -1442,6 +2033,10 @@
     let activeTab = 'home';
     let previewLevel = null; // non-null when editing a specific level in Decorate tab
     let tapPlaceKeyMode = false;
+    let editMode = false;
+    let selectedTarget = { type: 'house' }; // { type: 'house' | 'key' | 'smoke' | 'prop', id?: string }
+    let dragCtx = null;
+    let pinchCtx = null;
     let timerPreset = 1500;
     let timerRemain = 1500;
     let timerRunning = false;
@@ -1462,10 +2057,153 @@
             }
           }
         }
+        merged.seasonLayouts = defaultSeasonLayouts();
+        if (parsed.seasonLayouts) {
+          SEASONS.forEach(s => {
+            if (parsed.seasonLayouts[s]) {
+              merged.seasonLayouts[s] = {
+                placedProps: Array.isArray(parsed.seasonLayouts[s].placedProps) ? parsed.seasonLayouts[s].placedProps : [],
+                propPos: parsed.seasonLayouts[s].propPos || {}
+              };
+            }
+          });
+        }
         return merged;
       } catch (e) {
         return defaultState();
       }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    // Active Season Helpers (3-hour automatic cycle = 45 min per season)
+    function resolveSeason() {
+      if (state.seasonMode !== 'auto' && SEASONS.includes(state.seasonMode)) return state.seasonMode;
+      const idx = Math.floor(Date.now() / SEASON_DURATION_MS) % 4;
+      return SEASONS[idx];
+    }
+
+    function getSeasonRemainingMin() {
+      const elapsed = Date.now() % SEASON_DURATION_MS;
+      return Math.max(1, Math.ceil((SEASON_DURATION_MS - elapsed) / 60000));
+    }
+
+    function getCurrentLayout() {
+      const s = resolveSeason();
+      if (!state.seasonLayouts[s]) state.seasonLayouts[s] = { placedProps: [], propPos: {} };
+      return state.seasonLayouts[s];
+    }
+
+    function getPropDisplayName(meta, season) {
+      const s = season || resolveSeason();
+      return (meta.seasonNames && meta.seasonNames[s]) ? meta.seasonNames[s] : meta.name;
+    }
+
+    function getPropImage(id, season) {
+      const s = season || resolveSeason();
+      return assets.props[s]?.[id] || assets.props.spring?.[id] || assets.props.summer?.[id] || assets.props.autumn?.[id] || assets.props.winter?.[id] || null;
+    }
+
+    function getHouseImage(lv, season) {
+      const s = season || resolveSeason();
+      if (s === 'winter' && assets.houses.winter[lv]) return assets.houses.winter[lv];
+      return assets.houses.normal[lv] || assets.houses.winter[lv] || null;
+    }
+
+    function getIslandImage(season) {
+      const s = season || resolveSeason();
+      return assets.islands[s] || assets.islands.spring || assets.islands.summer || assets.islands.autumn || assets.islands.winter || null;
+    }
+    // Analyze filename & pixel layout to auto-detect all 10 seasonal PNG sheets!
+    function analyzeSheetType(fileName, srcObj) {
+      const lower = (fileName || '').toLowerCase();
+      // Exact match for user's exported filenames (3287..3296)
+      if (lower.includes('3287')) return 'island_spring';
+      if (lower.includes('3288')) return 'island_summer';
+      if (lower.includes('3289')) return 'island_autumn';
+      if (lower.includes('3290')) return 'island_winter';
+      if (lower.includes('3291')) return 'props_spring';
+      if (lower.includes('3292')) return 'props_summer';
+      if (lower.includes('3293')) return 'props_autumn';
+      if (lower.includes('3294')) return 'props_winter';
+      if (lower.includes('3295')) return 'houses_normal';
+      if (lower.includes('3296')) return 'houses_winter';
+
+      // Semantic keyword matching for GitHub / renamed files
+      const seasonHint = lower.includes('spring') || lower.includes('春') ? 'spring'
+        : (lower.includes('summer') || lower.includes('夏') ? 'summer'
+        : (lower.includes('autumn') || lower.includes('fall') || lower.includes('秋') ? 'autumn'
+        : (lower.includes('winter') || lower.includes('snow') || lower.includes('冬') ? 'winter' : null)));
+
+      if (lower.includes('island') || lower.includes('島')) return `island_${seasonHint || 'spring'}`;
+      if (lower.includes('house') || lower.includes('家')) return seasonHint === 'winter' ? 'houses_winter' : 'houses_normal';
+      if (lower.includes('prop') || lower.includes('小物')) return `props_${seasonHint || 'spring'}`;
+
+      // Fallback heuristic based on aspect ratio
+      const ratio = srcObj.width / Math.max(1, srcObj.height);
+      if (ratio > 1.55) return `props_${seasonHint || 'spring'}`;
+      if (ratio < 1.15) return seasonHint === 'winter' ? 'houses_winter' : 'houses_normal';
+      return `island_${seasonHint || 'spring'}`;
+    }
+
+    async function processSheet(type, img, persist = true) {
+      const srcObj = removeWhiteBgToCanvas(img);
+      const { width, height } = srcObj;
+
+      if (type.startsWith('island_')) {
+        const season = type.split('_')[1];
+        assets.islands[season] = tightCropRegion(srcObj, 0, 0, width, height);
+        if (persist) await dbSet(`island_${season}`, assets.islands[season]);
+        const st = document.getElementById(`statusIsland_${season}`);
+        if (st) st.textContent = '✅ 透過＆自動トリミング済み';
+      } else if (type === 'houses_normal' || type === 'houses_winter') {
+        const key = type === 'houses_winter' ? 'winter' : 'normal';
+        // 2x2 Quadrant Grid: TL=Lv.1, TR=Lv.2, BL=Lv.3, BR=Lv.4
+        const hw = width / 2;
+        const hh = height / 2;
+        assets.houses[key][1] = tightCropRegion(srcObj, 0,  0,  hw, hh);
+        assets.houses[key][2] = tightCropRegion(srcObj, hw, 0,  hw, hh);
+        assets.houses[key][3] = tightCropRegion(srcObj, 0,  hh, hw, hh);
+        assets.houses[key][4] = tightCropRegion(srcObj, hw, hh, hw, hh);
+        if (persist) await dbSet(`houses_${key}`, assets.houses[key]);
+        const st = document.getElementById(`statusHouses_${key}`);
+        if (st) st.textContent = '✅ Lv.1〜4 (2×2) 自動切り出し済み';
+      } else if (type.startsWith('props_')) {
+        const season = type.split('_')[1];
+        const boxes = SEASON_PROP_BOXES[season] || SEASON_PROP_BOXES.spring;
+        assets.props[season] = {};
+        for (const meta of PROPS_META) {
+          const b = boxes[meta.id];
+          if (b) {
+            assets.props[season][meta.id] = tightCropRegion(srcObj, width * b[0], height * b[1], width * b[2], height * b[3]);
+          }
+        }
+        if (persist) await dbSet(`props_${season}`, assets.props[season]);
+        const st = document.getElementById(`statusProps_${season}`);
+        if (st) st.textContent = '✅ 全9種 自動切り出し済み';
+      }
+    }
+
+    async function handleMultiUpload(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      showToast(`PNG素材（${files.length}枚）を自動解析＆切り出し中...`);
+      for (const file of files) {
+        const dataUrl = await new Promise(res => {
+          const r = new FileReader();
+          r.onload = e => res(e.target.result);
+          r.readAsDataURL(file);
+        });
+        const img = await loadImg(dataUrl);
+        if (!img) continue;
+        const srcObj = removeWhiteBgToCanvas(img);
+        const type = analyzeSheetType(file.name, srcObj);
+        await processSheet(type, img, true);
+      }
+      syncAllUI();
+      showToast('✨ 四季PNG素材の読み込みが完了しました！');
     }
 
     function saveState() {
@@ -1801,12 +2539,20 @@
 
     async function clearAssets() {
       await dbClear();
-      assets.island = null;
-      assets.houses = { 1: null, 2: null, 3: null, 4: null };
-      assets.props = {};
-      document.getElementById('statusIsland').textContent = '未読み込み（内蔵SVG表示中）';
-      document.getElementById('statusHouses').textContent = '未読み込み';
-      document.getElementById('statusProps').textContent = '未読み込み';
+      assets.islands = { spring: null, summer: null, autumn: null, winter: null };
+      assets.houses = {
+        normal: { 1: null, 2: null, 3: null, 4: null },
+        winter: { 1: null, 2: null, 3: null, 4: null }
+      };
+      assets.props = { spring: {}, summer: {}, autumn: {}, winter: {} };
+      SEASONS.forEach(s => {
+        const si = document.getElementById(`statusIsland_${s}`);
+        if (si) si.textContent = '未読み込み';
+        const sp = document.getElementById(`statusProps_${s}`);
+        if (sp) sp.textContent = '未読み込み';
+      });
+      document.getElementById('statusHouses_normal').textContent = '未読み込み';
+      document.getElementById('statusHouses_winter').textContent = '未読み込み';
       syncAllUI();
       showToast('保存済みのPNG素材をクリアしました');
     }
@@ -1814,14 +2560,24 @@
     // Try loading local files on GitHub Pages if IndexedDB is empty
     async function tryAutoFetchLocalAssets() {
       const candidates = {
-        island: ['./images/island.png', './Gemini_Generated_Image_5j1xgr5j1xgr5j1x (2).png'],
-        houses: ['./images/houses.png', './Gemini_Generated_Image_5j1xgr5j1xgr5j1x (1).png'],
-        props:  ['./images/props.png',  './Gemini_Generated_Image_yncibjyncibjynci (1).png']
+        island_spring: ['./images/3287.png', './3287.png', './images/island_spring.png'],
+        island_summer: ['./images/3288.png', './3288.png', './images/island_summer.png'],
+        island_autumn: ['./images/3289.png', './3289.png', './images/island_autumn.png'],
+        island_winter: ['./images/3290.png', './3290.png', './images/island_winter.png'],
+        props_spring:  ['./images/3291.png', './3291.png', './images/props_spring.png'],
+        props_summer:  ['./images/3292.png', './3292.png', './images/props_summer.png'],
+        props_autumn:  ['./images/3293.png', './3293.png', './images/props_autumn.png'],
+        props_winter:  ['./images/3294.png', './3294.png', './images/props_winter.png'],
+        houses_normal: ['./images/3295.png', './3295.png', './images/houses_normal.png'],
+        houses_winter: ['./images/3296.png', './3296.png', './images/houses_winter.png']
       };
-      for (const type of ['island', 'houses', 'props']) {
-        const alreadyLoaded = type === 'island' ? !!assets.island : (type === 'houses' ? !!assets.houses[1] : !!assets.props.flowerbed);
-        if (alreadyLoaded) continue;
-        for (const url of candidates[type]) {
+
+      for (const [type, urls] of Object.entries(candidates)) {
+        const already = type.startsWith('island_') ? !!assets.islands[type.split('_')[1]]
+          : (type.startsWith('houses_') ? !!assets.houses[type.split('_')[1]][1]
+          : !!assets.props[type.split('_')[1]]?.flowerbed);
+        if (already) continue;
+        for (const url of urls) {
           const img = await loadImg(url);
           if (img) {
             await processSheet(type, img, true);
@@ -1890,6 +2646,85 @@
       showToast(`背景テーマ：${names[next]}`);
     }
 
+    function setSeasonMode(mode) {
+      state.seasonMode = mode;
+      syncAllUI();
+    }
+
+    function cycleSeasonMode() {
+      const order = ['auto', 'spring', 'summer', 'autumn', 'winter'];
+      const next = order[(order.indexOf(state.seasonMode) + 1) % order.length];
+      setSeasonMode(next);
+      const names = { auto: '自動（3時間で四季が一巡）', spring: '🌸 春', summer: '🌻 夏', autumn: '🍁 秋', winter: '❄️ 冬' };
+      showToast(`季節モード：${names[next]}`);
+    }
+
+    function copyLayoutToAllSeasons() {
+      const srcSeason = resolveSeason();
+      const srcLayout = getCurrentLayout();
+      SEASONS.forEach(s => {
+        if (s !== srcSeason) {
+          state.seasonLayouts[s] = JSON.parse(JSON.stringify(srcLayout));
+        }
+      });
+      saveState();
+      showToast(`✨ ${SEASON_META[srcSeason].label}の配置を春夏秋冬すべてにコピーしました！`);
+    }
+
+    function renderSeasonEffects(season) {
+      const meta = SEASON_META[season];
+      const badge = document.getElementById('seasonBadgeBtn');
+      const rem = getSeasonRemainingMin();
+      badge.textContent = state.seasonMode === 'auto'
+        ? `${meta.icon} ${meta.label} (あと${rem}分)`
+        : `${meta.icon} ${meta.label}`;
+
+      const stTitle = document.getElementById('stageSeasonTitle');
+      stTitle.textContent = meta.title;
+      stTitle.style.color = meta.color;
+
+      const remEl = document.getElementById('seasonRemainLabel');
+      if (remEl) {
+        remEl.textContent = state.seasonMode === 'auto'
+          ? `現在 ${meta.icon}${meta.label}・次の季節まであと${rem}分`
+          : `手動プレビュー中（${meta.icon}${meta.label}）`;
+      }
+
+      document.querySelectorAll('#seasonSelector .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.season === state.seasonMode);
+      });
+      document.querySelectorAll('#decorateSeasonTabs .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.season === season);
+      });
+      const decLbl = document.getElementById('decorateSeasonLabel');
+      if (decLbl) decLbl.textContent = `${meta.icon} ${meta.label}`;
+
+      // Seasonal SVG Particles
+      const svg = document.getElementById('seasonParticlesSvg');
+      if (!svg) return;
+      if (season === 'spring') {
+        const pts = [[65,0,-0.4],[130,0,-2.1],[205,0,-3.8],[285,0,-1.3],[335,0,-4.9],[105,0,-5.4],[250,0,-2.8]];
+        svg.innerHTML = pts.map(([x, y, d], i) =>
+          `<ellipse class="season-petal" cx="${x}" cy="${y}" rx="4.2" ry="2.2" fill="${i % 2 ? '#FFC4D6' : '#FFAEC9'}" style="animation-delay:${d}s; animation-duration:${5.8 + (i % 3)}s;"/>`
+        ).join('');
+      } else if (season === 'summer') {
+        const pts = [[92,95,-0.5],[188,68,-1.6],[296,115,-2.3],[148,188,-0.9],[268,195,-1.9]];
+        svg.innerHTML = pts.map(([x, y, d], i) =>
+          `<circle class="season-sparkle" cx="${x}" cy="${y}" r="${2.2 + (i % 2)}" fill="#FFF6B8" style="animation-delay:${d}s;"/>`
+        ).join('');
+      } else if (season === 'autumn') {
+        const pts = [[70,0,-0.6],[145,0,-2.4],[220,0,-4.1],[290,0,-1.4],[340,0,-5.0],[115,0,-3.3]];
+        svg.innerHTML = pts.map(([x, y, d], i) =>
+          `<ellipse class="season-petal" cx="${x}" cy="${y}" rx="4.6" ry="2.5" fill="${i % 2 ? '#E87A3C' : '#F2B149'}" style="animation-delay:${d}s; animation-duration:${6.2 + (i % 3)}s;"/>`
+        ).join('');
+      } else {
+        const pts = [[55,0,-0.3],[110,0,-2.1],[165,0,-4.2],[215,0,-1.5],[270,0,-3.6],[325,0,-5.2],[88,0,-6.0],[245,0,-2.8],[355,0,-0.9]];
+        svg.innerHTML = pts.map(([x, y, d], i) =>
+          `<circle class="season-snow" cx="${x}" cy="${y}" r="${2.1 + (i % 3) * 0.6}" fill="#FFFFFF" opacity="0.9" style="animation-delay:${d}s; animation-duration:${6.4 + (i % 3) * 1.1}s;"/>`
+        ).join('');
+      }
+    }
+
     /* =========================================================================
        5. STAGE RENDERING (HOUSE-RELATIVE SVG OVERLAY!)
        ========================================================================= */
@@ -1898,17 +2733,22 @@
     }
 
     function getPropPos(meta) {
-      return state.propPos[meta.id] ? { ...meta, ...state.propPos[meta.id] } : meta;
+      const layout = getCurrentLayout();
+      return layout.propPos[meta.id] ? { ...meta, ...layout.propPos[meta.id] } : meta;
     }
 
     function renderStage() {
+      const season = resolveSeason();
+      const layout = getCurrentLayout();
       renderTimeOfDay();
+      renderSeasonEffects(season);
 
-      // Base island PNG or fallback SVG
+      // Base island PNG (per-season) or fallback SVG
       const baseImg = document.getElementById('islandBaseImg');
       const fallbackSvg = document.getElementById('fallbackIslandSvg');
-      if (assets.island) {
-        baseImg.src = assets.island;
+      const islandSrc = getIslandImage(season);
+      if (islandSrc) {
+        baseImg.src = islandSrc;
         baseImg.style.display = 'block';
         fallbackSvg.style.display = 'none';
       } else {
@@ -1919,38 +2759,57 @@
       const layer = document.getElementById('spritesLayer');
       layer.innerHTML = '';
 
-      // 1. Render Placed Props
-      state.placedProps.forEach(id => {
+      // 1. Render Placed Props for CURRENT SEASON
+      layout.placedProps.forEach(id => {
         const meta = PROPS_META.find(p => p.id === id);
-        const src = assets.props[id];
-        if (!meta || !src) return;
+        if (!meta) return;
+        const src = getPropImage(id, season);
         const pos = getPropPos(meta);
+        const dispName = getPropDisplayName(meta, season);
+        const isSel = editMode && selectedTarget.type === 'prop' && selectedTarget.id === id;
         const el = document.createElement('div');
-        el.className = 'iso-sprite';
+        el.className = `iso-sprite ${isSel ? 'edit-selected' : ''}`;
         el.style.left = `${pos.x}%`;
         el.style.top = `${pos.y}%`;
         el.style.width = `${pos.w}%`;
-        el.style.zIndex = meta.z;
-        el.innerHTML = `<img src="${src}" alt="${meta.name}" />`;
-        el.onclick = () => showStageTip(`✨ ${meta.name}`);
+        el.style.zIndex = pos.z != null ? pos.z : meta.z;
+        const flipStyle = pos.flipX ? 'transform: scaleX(-1);' : '';
+        el.innerHTML = `
+          ${isSel ? `<div class="edit-selection-tag">✨ ${dispName}</div>` : ''}
+          ${src ? `<img src="${src}" alt="${dispName}" style="${flipStyle}" />` : `<div style="background:rgba(255,255,255,0.9); border-radius:10px; padding:4px; text-align:center; font-size:18px; ${flipStyle}">🌿</div>`}
+        `;
+        el.onpointerdown = e => {
+          if (!editMode) return;
+          e.stopPropagation();
+          selectEditTarget({ type: 'prop', id });
+          startStageDrag(e, { type: 'prop', id });
+        };
+        el.onclick = () => {
+          if (editMode) return;
+          showStageTip(`✨ ${dispName}`);
+        };
         layer.appendChild(el);
       });
 
       // 2. Render House Wrapper + House-Relative SVG Overlay (Wind-Up Key + Smoke)
       const lv = getActiveDisplayLevel();
       const cfg = state.levelConfig[lv];
-      const houseSrc = assets.houses[lv];
+      const houseSrc = getHouseImage(lv, season);
+      const isHouseSel = editMode && selectedTarget.type === 'house';
+      const isKeySel = editMode && selectedTarget.type === 'key';
+      const isSmokeSel = editMode && selectedTarget.type === 'smoke';
 
       const houseWrap = document.createElement('div');
-      houseWrap.className = `house-wrapper ${tapPlaceKeyMode ? 'tap-placing' : ''}`;
+      houseWrap.className = `house-wrapper ${tapPlaceKeyMode ? 'tap-placing' : ''} ${isHouseSel ? 'edit-selected' : ''}`;
       houseWrap.style.left = `${cfg.x}%`;
       houseWrap.style.top = `${cfg.y}%`;
       houseWrap.style.width = `${cfg.scale}%`;
 
+      const selTagHtml = isHouseSel ? `<div class="edit-selection-tag">🏡 おうち Lv.${lv}</div>` : '';
       if (houseSrc) {
-        houseWrap.innerHTML = `<img src="${houseSrc}" alt="${cfg.name}" />`;
+        houseWrap.innerHTML = `${selTagHtml}<img src="${houseSrc}" alt="${cfg.name}" />`;
       } else {
-        houseWrap.innerHTML = `
+        houseWrap.innerHTML = `${selTagHtml}
           <svg class="fallback-house-svg" viewBox="0 0 100 100" fill="none">
             <polygon points="16,74 52,92 52,54 16,36" fill="#D95D4D"/>
             <polygon points="52,92 84,76 84,38 52,54" fill="#B9483B"/>
@@ -1971,8 +2830,9 @@
       svg.setAttribute('preserveAspectRatio', 'none');
 
       // Lineless faint light-gray chimney smoke
+      const smScale = cfg.smokeScale || 1.0;
       const smokeHtml = `
-        <g transform="translate(${cfg.smokeX}, ${cfg.smokeY})">
+        <g transform="translate(${cfg.smokeX}, ${cfg.smokeY}) scale(${smScale})">
           <circle class="smoke-circle smoke-1" cx="0" cy="0" r="4.5"></circle>
           <circle class="smoke-circle smoke-2" cx="1.2" cy="-1.2" r="5.5"></circle>
           <circle class="smoke-circle smoke-3" cx="-0.8" cy="-0.8" r="4.8"></circle>
@@ -1996,8 +2856,45 @@
       svg.innerHTML = smokeHtml + keyHtml;
       houseWrap.appendChild(svg);
 
+      // Draggable Handles for Key & Smoke (visible in Edit Mode)
+      if (editMode) {
+        if (state.showKey) {
+          const kHandle = document.createElement('div');
+          kHandle.className = `house-handle key-handle ${isKeySel ? 'selected' : ''}`;
+          kHandle.style.left = `${cfg.keyX}%`;
+          kHandle.style.top = `${cfg.keyY}%`;
+          kHandle.innerHTML = `${isKeySel ? `<div class="edit-selection-tag">🔑 ねじ (Lv.${lv})</div>` : ''}🔑`;
+          kHandle.onpointerdown = e => {
+            e.stopPropagation();
+            selectEditTarget({ type: 'key' });
+            startHouseLocalDrag(e, 'key', houseWrap);
+          };
+          houseWrap.appendChild(kHandle);
+        }
+
+        const sHandle = document.createElement('div');
+        sHandle.className = `house-handle smoke-handle ${isSmokeSel ? 'selected' : ''}`;
+        sHandle.style.left = `${cfg.smokeX}%`;
+        sHandle.style.top = `${cfg.smokeY}%`;
+        sHandle.innerHTML = `${isSmokeSel ? `<div class="edit-selection-tag">💨 煙 (Lv.${lv})</div>` : ''}💨`;
+        sHandle.onpointerdown = e => {
+          e.stopPropagation();
+          selectEditTarget({ type: 'smoke' });
+          startHouseLocalDrag(e, 'smoke', houseWrap);
+        };
+        houseWrap.appendChild(sHandle);
+      }
+
+      houseWrap.onpointerdown = e => {
+        if (!editMode) return;
+        e.stopPropagation();
+        selectEditTarget({ type: 'house' });
+        startStageDrag(e, { type: 'house' });
+      };
+
       // Tap-to-place wind-up key directly on house roof!
       houseWrap.onclick = e => {
+        if (editMode) return;
         if (tapPlaceKeyMode) {
           const rect = houseWrap.getBoundingClientRect();
           const kx = Math.round(((e.clientX - rect.left) / rect.width) * 100);
@@ -2017,9 +2914,371 @@
 
       // Update stage badges & import banner
       document.getElementById('stageLvBadge').textContent = `LV.${lv}`;
-      const allLoaded = !!assets.island && !!assets.houses[1] && !!assets.props.flowerbed;
-      document.getElementById('homeImportBanner').classList.toggle('hidden', allLoaded);
-      document.getElementById('tapModeBanner').classList.toggle('active', tapPlaceKeyMode && activeTab === 'decorate');
+      const hasAnyAssets = !!getIslandImage(season) && !!getHouseImage(1, season) && !!getPropImage('flowerbed', season);
+      document.getElementById('homeImportBanner').classList.toggle('hidden', hasAnyAssets);
+      document.getElementById('tapModeBanner').classList.toggle('active', tapPlaceKeyMode && activeTab === 'decorate' && !editMode);
+
+      document.getElementById('stageCard').classList.toggle('edit-mode', editMode);
+      const editBtn = document.getElementById('editModeBtn');
+      editBtn.classList.toggle('active', editMode);
+      editBtn.textContent = editMode ? '✓ かんりょう' : '✏️ へんしゅう';
+      document.getElementById('liveEditDock').classList.toggle('active', editMode);
+      if (editMode) renderEditDock();
+    }
+
+    /* =========================================================================
+       5B. DIRECT TOUCH EDIT MODE (DRAG, PINCH-TO-ZOOM & LIVE DOCK)
+       ========================================================================= */
+    function toggleEditMode(force) {
+      editMode = typeof force === 'boolean' ? force : !editMode;
+      if (editMode) {
+        tapPlaceKeyMode = false;
+        const layout = getCurrentLayout();
+        if (selectedTarget.type === 'prop' && !layout.placedProps.includes(selectedTarget.id)) {
+          selectedTarget = { type: 'house' };
+        }
+        document.getElementById('mainScroll').scrollTop = 0;
+      }
+      renderStage();
+    }
+
+    function selectEditTarget(target) {
+      selectedTarget = target;
+      renderStage();
+    }
+
+    function startStageDrag(e, target) {
+      if (pinchCtx) return;
+      const vp = document.querySelector('.island-viewport');
+      const rect = vp.getBoundingClientRect();
+      const lv = getActiveDisplayLevel();
+      let startObjX = 50, startObjY = 50;
+      if (target.type === 'house') {
+        startObjX = state.levelConfig[lv].x;
+        startObjY = state.levelConfig[lv].y;
+      } else if (target.type === 'prop') {
+        const meta = PROPS_META.find(p => p.id === target.id);
+        const pos = getPropPos(meta);
+        startObjX = pos.x;
+        startObjY = pos.y;
+      }
+      dragCtx = {
+        mode: 'stage',
+        target,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        startObjX,
+        startObjY,
+        rect
+      };
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    }
+
+    function startHouseLocalDrag(e, subType, houseEl) {
+      if (pinchCtx) return;
+      const rect = houseEl.getBoundingClientRect();
+      const lv = getActiveDisplayLevel();
+      const cfg = state.levelConfig[lv];
+      dragCtx = {
+        mode: 'houseLocal',
+        subType,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        startObjX: subType === 'key' ? cfg.keyX : cfg.smokeX,
+        startObjY: subType === 'key' ? cfg.keyY : cfg.smokeY,
+        rect
+      };
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    }
+
+    window.addEventListener('pointermove', e => {
+      if (!dragCtx || e.pointerId !== dragCtx.pointerId || pinchCtx) return;
+      const dxPct = ((e.clientX - dragCtx.startX) / dragCtx.rect.width) * 100;
+      const dyPct = ((e.clientY - dragCtx.startY) / dragCtx.rect.height) * 100;
+      const lv = getActiveDisplayLevel();
+
+      if (dragCtx.mode === 'stage') {
+        const nx = Math.round(Math.max(5, Math.min(95, dragCtx.startObjX + dxPct)) * 2) / 2;
+        const ny = Math.round(Math.max(5, Math.min(95, dragCtx.startObjY + dyPct)) * 2) / 2;
+        if (dragCtx.target.type === 'house') {
+          state.levelConfig[lv].x = nx;
+          state.levelConfig[lv].y = ny;
+        } else if (dragCtx.target.type === 'prop') {
+          const meta = PROPS_META.find(p => p.id === dragCtx.target.id);
+          const pos = getPropPos(meta);
+          getCurrentLayout().propPos[dragCtx.target.id] = { ...pos, x: nx, y: ny };
+        }
+      } else if (dragCtx.mode === 'houseLocal') {
+        const nx = Math.round(Math.max(0, Math.min(100, dragCtx.startObjX + dxPct)));
+        const ny = Math.round(Math.max(-15, Math.min(90, dragCtx.startObjY + dyPct)));
+        if (dragCtx.subType === 'key') {
+          state.levelConfig[lv].keyX = nx;
+          state.levelConfig[lv].keyY = ny;
+        } else {
+          state.levelConfig[lv].smokeX = nx;
+          state.levelConfig[lv].smokeY = ny;
+        }
+      }
+      renderStage();
+      syncLevelSliders();
+      syncPropSliders();
+    });
+
+    window.addEventListener('pointerup', e => {
+      if (dragCtx && e.pointerId === dragCtx.pointerId) {
+        dragCtx = null;
+        saveState();
+      }
+    });
+    window.addEventListener('pointercancel', () => { dragCtx = null; });
+
+    // 2-Finger Pinch-to-Zoom on Stage
+    const vpEl = document.querySelector('.island-viewport');
+    vpEl.addEventListener('touchstart', e => {
+      if (!editMode || e.touches.length !== 2) return;
+      dragCtx = null;
+      const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      pinchCtx = { startDist: Math.max(10, dist), startScale: getSelectedScaleInfo().val };
+    }, { passive: true });
+
+    vpEl.addEventListener('touchmove', e => {
+      if (!editMode || !pinchCtx || e.touches.length !== 2) return;
+      e.preventDefault();
+      const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      const ratio = dist / pinchCtx.startDist;
+      applyDockScale(pinchCtx.startScale * ratio);
+    }, { passive: false });
+
+    vpEl.addEventListener('touchend', e => {
+      if (e.touches.length < 2 && pinchCtx) {
+        pinchCtx = null;
+        saveState();
+      }
+    });
+
+    function getSelectedScaleInfo() {
+      const lv = getActiveDisplayLevel();
+      const cfg = state.levelConfig[lv];
+      if (selectedTarget.type === 'house') {
+        return { min: 12, max: 45, step: 0.5, val: cfg.scale, label: `${Math.round(cfg.scale)}%`, unit: '%' };
+      }
+      if (selectedTarget.type === 'key') {
+        return { min: 0.5, max: 2.0, step: 0.05, val: cfg.keyScale, label: `${Math.round(cfg.keyScale * 100)}%`, unit: 'x' };
+      }
+      if (selectedTarget.type === 'smoke') {
+        const s = cfg.smokeScale || 1.0;
+        return { min: 0.5, max: 2.0, step: 0.05, val: s, label: `${Math.round(s * 100)}%`, unit: 'x' };
+      }
+      const meta = PROPS_META.find(p => p.id === selectedTarget.id);
+      const pos = getPropPos(meta);
+      return { min: 7, max: 34, step: 0.5, val: pos.w, label: `${Math.round(pos.w)}%`, unit: '%' };
+    }
+
+    function applyDockScale(rawVal) {
+      const info = getSelectedScaleInfo();
+      const val = Math.max(info.min, Math.min(info.max, Math.round(parseFloat(rawVal) / info.step) * info.step));
+      const lv = getActiveDisplayLevel();
+      if (selectedTarget.type === 'house') state.levelConfig[lv].scale = val;
+      else if (selectedTarget.type === 'key') state.levelConfig[lv].keyScale = val;
+      else if (selectedTarget.type === 'smoke') state.levelConfig[lv].smokeScale = val;
+      else if (selectedTarget.type === 'prop') {
+        const meta = PROPS_META.find(p => p.id === selectedTarget.id);
+        const pos = getPropPos(meta);
+        getCurrentLayout().propPos[selectedTarget.id] = { ...pos, w: val };
+      }
+      renderStage();
+      syncLevelSliders();
+      syncPropSliders();
+      saveState();
+    }
+
+    function stepSelectedScale(dir) {
+      const info = getSelectedScaleInfo();
+      const delta = info.unit === 'x' ? 0.1 : 1.0;
+      applyDockScale(info.val + dir * delta);
+    }
+
+    function nudgeSelected(dx, dy) {
+      const lv = getActiveDisplayLevel();
+      const cfg = state.levelConfig[lv];
+      if (selectedTarget.type === 'house') {
+        cfg.x = Math.max(5, Math.min(95, cfg.x + dx));
+        cfg.y = Math.max(5, Math.min(95, cfg.y + dy));
+      } else if (selectedTarget.type === 'key') {
+        cfg.keyX = Math.max(0, Math.min(100, cfg.keyX + dx * 2));
+        cfg.keyY = Math.max(-15, Math.min(90, cfg.keyY + dy * 2));
+      } else if (selectedTarget.type === 'smoke') {
+        cfg.smokeX = Math.max(0, Math.min(100, cfg.smokeX + dx * 2));
+        cfg.smokeY = Math.max(-15, Math.min(90, cfg.smokeY + dy * 2));
+      } else if (selectedTarget.type === 'prop') {
+        const meta = PROPS_META.find(p => p.id === selectedTarget.id);
+        const pos = getPropPos(meta);
+        getCurrentLayout().propPos[selectedTarget.id] = {
+          ...pos,
+          x: Math.max(5, Math.min(95, pos.x + dx)),
+          y: Math.max(5, Math.min(95, pos.y + dy))
+        };
+      }
+      renderStage();
+      syncLevelSliders();
+      syncPropSliders();
+      saveState();
+    }
+
+    function adjustSelectedPropLayer(delta) {
+      if (selectedTarget.type !== 'prop') return;
+      const meta = PROPS_META.find(p => p.id === selectedTarget.id);
+      const pos = getPropPos(meta);
+      const curZ = pos.z != null ? pos.z : meta.z;
+      getCurrentLayout().propPos[selectedTarget.id] = { ...pos, z: Math.max(5, Math.min(60, curZ + delta)) };
+      renderStage();
+      saveState();
+    }
+
+    function flipSelectedProp() {
+      if (selectedTarget.type !== 'prop') return;
+      const meta = PROPS_META.find(p => p.id === selectedTarget.id);
+      const pos = getPropPos(meta);
+      getCurrentLayout().propPos[selectedTarget.id] = { ...pos, flipX: !pos.flipX };
+      renderStage();
+      saveState();
+    }
+
+    function hideSelectedProp() {
+      if (selectedTarget.type !== 'prop') return;
+      const layout = getCurrentLayout();
+      layout.placedProps = layout.placedProps.filter(id => id !== selectedTarget.id);
+      selectedTarget = { type: 'house' };
+      syncAllUI();
+    }
+
+    function resetSelectedObject() {
+      const lv = getActiveDisplayLevel();
+      const def = DEFAULT_LEVEL_CONFIG[lv];
+      if (selectedTarget.type === 'house') {
+        state.levelConfig[lv].x = def.x;
+        state.levelConfig[lv].y = def.y;
+        state.levelConfig[lv].scale = def.scale;
+      } else if (selectedTarget.type === 'key') {
+        state.levelConfig[lv].keyX = def.keyX;
+        state.levelConfig[lv].keyY = def.keyY;
+        state.levelConfig[lv].keyScale = def.keyScale;
+      } else if (selectedTarget.type === 'smoke') {
+        state.levelConfig[lv].smokeX = def.smokeX;
+        state.levelConfig[lv].smokeY = def.smokeY;
+        state.levelConfig[lv].smokeScale = def.smokeScale;
+      } else if (selectedTarget.type === 'prop') {
+        delete getCurrentLayout().propPos[selectedTarget.id];
+      }
+      renderStage();
+      syncLevelSliders();
+      syncPropSliders();
+      saveState();
+      showToast('選択中のアイテムを初期位置に戻しました');
+    }
+
+    function renderEditDock() {
+      const lv = getActiveDisplayLevel();
+      const season = resolveSeason();
+      const sMeta = SEASON_META[season];
+      const layout = getCurrentLayout();
+      const titleEl = document.getElementById('dockSelectedTitle');
+      if (selectedTarget.type === 'house') titleEl.textContent = `${sMeta.icon} おうち Lv.${lv}`;
+      else if (selectedTarget.type === 'key') titleEl.textContent = `🔑 ねじ (Lv.${lv})`;
+      else if (selectedTarget.type === 'smoke') titleEl.textContent = `💨 煙 (Lv.${lv})`;
+      else {
+        const meta = PROPS_META.find(p => p.id === selectedTarget.id);
+        titleEl.textContent = `${sMeta.icon} ${meta ? getPropDisplayName(meta, season) : '小物'}`;
+      }
+
+      // Target Switcher Pills
+      const pillsEl = document.getElementById('dockTargetPills');
+      const pills = [
+        { label: `🏡 おうち`, target: { type: 'house' }, active: selectedTarget.type === 'house' },
+        { label: `🔑 ねじ`, target: { type: 'key' }, active: selectedTarget.type === 'key' },
+        { label: `💨 煙`, target: { type: 'smoke' }, active: selectedTarget.type === 'smoke' }
+      ];
+      layout.placedProps.forEach(id => {
+        const meta = PROPS_META.find(p => p.id === id);
+        if (meta) {
+          pills.push({ label: `✨ ${getPropDisplayName(meta, season)}`, target: { type: 'prop', id }, active: selectedTarget.type === 'prop' && selectedTarget.id === id });
+        }
+      });
+      pillsEl.innerHTML = '';
+      pills.forEach(p => {
+        const b = document.createElement('button');
+        b.className = `dock-pill ${p.active ? 'active' : ''}`;
+        b.textContent = p.label;
+        b.onclick = () => selectEditTarget(p.target);
+        pillsEl.appendChild(b);
+      });
+
+      // Scale slider
+      const info = getSelectedScaleInfo();
+      const range = document.getElementById('dockScaleRange');
+      range.min = info.min;
+      range.max = info.max;
+      range.step = info.step;
+      range.value = info.val;
+      document.getElementById('dockScaleVal').textContent = info.label;
+
+      // Context actions
+      const actWrap = document.getElementById('dockActionsWrap');
+      if (selectedTarget.type === 'prop') {
+        actWrap.innerHTML = `
+          <button class="dock-act-btn" onclick="adjustSelectedPropLayer(4)">手前へ (z+)</button>
+          <button class="dock-act-btn" onclick="adjustSelectedPropLayer(-4)">奥へ (z-)</button>
+          <button class="dock-act-btn" onclick="flipSelectedProp()">↔ 反転</button>
+          <button class="dock-act-btn danger" onclick="hideSelectedProp()">しまう</button>
+        `;
+      } else {
+        actWrap.innerHTML = `
+          <button class="dock-act-btn" style="grid-column:1 / -1;" onclick="resetSelectedObject()">↺ 初期位置に戻す</button>
+          <button class="dock-act-btn" style="grid-column:1 / -1;" onclick="toggleKeyVisibility()">🔑 ねじ表示：${state.showKey ? 'ON' : 'OFF'}</button>
+        `;
+      }
+
+      // Unlocked Item Tray
+      document.getElementById('dockTrayCount').textContent = `${state.unlockedProps.length}種`;
+      const trayEl = document.getElementById('dockItemTray');
+      trayEl.innerHTML = '';
+      if (!state.unlockedProps.length) {
+        trayEl.innerHTML = `<div style="font-size:10px; color:var(--text-muted); padding:6px 2px;">まだ小物がありません（ガチャやテスト解放で追加できます）</div>`;
+      } else {
+        state.unlockedProps.forEach(id => {
+          const meta = PROPS_META.find(p => p.id === id);
+          if (!meta) return;
+          const placed = layout.placedProps.includes(id);
+          const src = getPropImage(id, season);
+          const dispName = getPropDisplayName(meta, season);
+          const chip = document.createElement('div');
+          chip.className = `tray-chip ${placed ? 'placed' : ''}`;
+          chip.innerHTML = `
+            ${src ? `<img src="${src}" alt="${dispName}" />` : '<span style="font-size:20px;">🌿</span>'}
+            <span>${dispName}</span>
+          `;
+          chip.onclick = () => {
+            if (placed) {
+              layout.placedProps = layout.placedProps.filter(pid => pid !== id);
+              if (selectedTarget.type === 'prop' && selectedTarget.id === id) selectedTarget = { type: 'house' };
+            } else {
+              layout.placedProps.push(id);
+              selectedTarget = { type: 'prop', id };
+            }
+            syncAllUI();
+          };
+          trayEl.appendChild(chip);
+        });
+      }
+    }
+
+    function setHouseLevelQuick(lv) {
+      state.houseLevel = lv;
+      if (previewLevel) previewLevel = lv;
+      syncAllUI();
+      showToast(`🏡 おうちを Lv.${lv} に切り替えました`);
     }
 
     function showStageTip(text) {
@@ -2050,6 +3309,15 @@
       keyBtn.textContent = state.showKey ? 'ねじ表示 ON' : 'ねじ表示 OFF';
       keyBtn.classList.toggle('on', state.showKey);
 
+      const keyBtnRec = document.getElementById('btnToggleKeyRec');
+      if (keyBtnRec) {
+        keyBtnRec.textContent = state.showKey ? 'ON' : 'OFF';
+        keyBtnRec.classList.toggle('on', state.showKey);
+      }
+      document.querySelectorAll('#recLevelSwitcher .chip-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.lv) === state.houseLevel);
+      });
+
       renderStage();
       renderGachaTab();
       renderDecorateTab();
@@ -2058,36 +3326,77 @@
     }
 
     /* =========================================================================
-       7. TIMER LOGIC
+       7. TIMER SYSTEM (WIND-UP FOCUS TIMER)
        ========================================================================= */
     function formatMMSS(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
+      const s = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, '0');
+      const r = String(s % 60).padStart(2, '0');
+      return `${m}:${r}`;
     }
 
-    function calcReward(sec) {
-      if (sec <= 30) return { coins: 20, mins: 1 };
-      const mins = Math.round(sec / 60);
-      return { coins: mins * 2, mins };
+    function calcTimerReward(sec) {
+      if (sec <= 30) return { mins: 1, coins: 20 };
+      const mins = Math.max(1, Math.round(sec / 60));
+      return { mins, coins: mins * 2 };
     }
 
     function updateTimerView() {
-      document.getElementById('timerClock').textContent = formatMMSS(timerRemain);
-      const rw = calcReward(timerPreset);
-      document.getElementById('timerRewardHint').textContent = `完了で +${rw.coins}🪙`;
-      document.getElementById('timerStatusBadge').textContent = timerRunning ? '稼働中' : '待機中';
-      document.getElementById('btnTimerToggle').textContent = timerRunning ? '一時停止' : (timerRemain < timerPreset ? '再開する' : 'スタート');
+      const clockText = formatMMSS(timerRemain);
+      const clockEl = document.getElementById('timerClock');
+      if (clockEl) clockEl.textContent = clockText;
 
-      const circum = 490.09;
-      const ratio = timerPreset > 0 ? timerRemain / timerPreset : 1;
-      document.getElementById('timerRing').style.strokeDashoffset = (circum * (1 - ratio)).toFixed(2);
-      syncAllUI();
+      const homeClockEl = document.getElementById('homeRunningClock');
+      if (homeClockEl) homeClockEl.textContent = clockText;
+
+      const rw = calcTimerReward(timerPreset);
+      const hintEl = document.getElementById('timerRewardHint');
+      if (hintEl) hintEl.textContent = `完了で +${rw.coins}🪙`;
+
+      const ringEl = document.getElementById('timerRing');
+      if (ringEl) {
+        const ratio = timerPreset > 0 ? (1 - timerRemain / timerPreset) : 0;
+        ringEl.style.strokeDashoffset = (490.09 * Math.max(0, Math.min(1, ratio))).toFixed(2);
+      }
+
+      const statusEl = document.getElementById('timerStatusBadge');
+      const toggleBtn = document.getElementById('btnTimerToggle');
+      if (statusEl) statusEl.textContent = timerRunning ? '⚙️ ネジ回転中' : (timerRemain < timerPreset ? '一時停止中' : '待機中');
+      if (toggleBtn) toggleBtn.textContent = timerRunning ? '一時停止' : (timerRemain < timerPreset ? '再開する' : 'スタート');
+
+      const runCard = document.getElementById('homeRunningCard');
+      if (runCard) runCard.classList.toggle('show', timerRunning);
+      const runCat = document.getElementById('homeRunningCat');
+      if (runCat) runCat.textContent = state.category;
+
+      const houseSvg = document.querySelector('.house-svg-overlay');
+      if (houseSvg) houseSvg.classList.toggle('timer-running', timerRunning);
+    }
+
+    function setPreset(sec, btnEl) {
+      if (timerRunning) {
+        showToast('一時停止してから時間を変更してください');
+        return;
+      }
+      timerPreset = sec;
+      timerRemain = sec;
+      document.querySelectorAll('#presetGroup .chip-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      updateTimerView();
+    }
+
+    function setCategory(cat, btnEl) {
+      state.category = cat;
+      document.querySelectorAll('#categoryGroup .chip-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      updateTimerView();
+      saveState();
     }
 
     function toggleTimer() {
       if (timerRunning) {
         clearInterval(timerId);
+        timerId = null;
         timerRunning = false;
         updateTimerView();
       } else {
@@ -2097,49 +3406,43 @@
         timerId = setInterval(() => {
           timerRemain -= 1;
           updateTimerView();
-          if (timerRemain <= 0) finishTimer();
+          if (timerRemain <= 0) completeTimer();
         }, 1000);
       }
     }
 
     function resetTimer() {
       clearInterval(timerId);
+      timerId = null;
       timerRunning = false;
       timerRemain = timerPreset;
       updateTimerView();
     }
 
-    function setPreset(sec, btn) {
-      if (timerRunning) { showToast('一時停止してから時間を変更してください'); return; }
-      document.querySelectorAll('#presetGroup .chip-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      timerPreset = sec;
-      timerRemain = sec;
-      updateTimerView();
-    }
-
-    function setCategory(cat, btn) {
-      document.querySelectorAll('#categoryGroup .chip-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.category = cat;
-      syncAllUI();
-    }
-
-    function finishTimer() {
+    function completeTimer() {
       clearInterval(timerId);
+      timerId = null;
       timerRunning = false;
-      const rw = calcReward(timerPreset);
+      const rw = calcTimerReward(timerPreset);
       timerRemain = timerPreset;
+
       state.coins += rw.coins;
       state.todayMin += rw.mins;
       state.totalMin += rw.mins;
       state.logs.unshift({
-        title: `${state.category}（${rw.mins}分）`,
-        detail: `集中完了 +${rw.coins}🪙`,
+        title: `作業：${state.category}（${rw.mins}分）`,
+        detail: `ごほうび +${rw.coins}🪙`,
         time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
       });
+
       updateTimerView();
-      showToast(`🎉 集中完了！+${rw.coins}🪙 獲得`);
+      syncAllUI();
+      openModal(
+        'TIMER COMPLETE!',
+        `${state.category}（${rw.mins}分）達成！`,
+        `おつかれさまでした！ごほうびとして +${rw.coins}🪙 を受け取りました。`,
+        '<span style="font-size:46px;">🔑</span>'
+      );
     }
 
     /* =========================================================================
@@ -2147,70 +3450,57 @@
        ========================================================================= */
     function renderGachaTab() {
       const lv = state.houseLevel;
+      const season = resolveSeason();
+      const cfg = state.levelConfig[lv];
       document.getElementById('upgradeLvText').textContent = `現在 Lv.${lv}`;
-      const grid = document.getElementById('houseUpgradeGrid');
-      grid.innerHTML = '';
 
+      const houseGrid = document.getElementById('houseUpgradeGrid');
+      houseGrid.innerHTML = '';
       for (let i = 1; i <= 4; i++) {
         const meta = state.levelConfig[i];
-        const src = assets.houses[i];
+        const src = getHouseImage(i, season);
         const card = document.createElement('div');
         card.className = `house-card ${i === lv ? 'current' : ''}`;
         card.innerHTML = `
-          <div style="font-size:10px; font-weight:800; color:${i === lv ? 'var(--accent)' : 'var(--text-muted)'};">Lv.${i}</div>
-          <div class="house-thumb">${src ? `<img src="${src}" alt="${meta.name}" />` : '<span style="font-size:26px;">🏡</span>'}</div>
-          <div style="font-size:11px; font-weight:800;">${meta.name}</div>
+          <div class="house-thumb">${src ? `<img src="${src}" alt="Lv.${i}" />` : '<span style="font-size:26px;">🏡</span>'}</div>
+          <div style="font-size:11px; font-weight:800;">Lv.${i} ${meta.name}</div>
+          <div style="font-size:10px; font-weight:700; color:${i <= lv ? 'var(--accent)' : 'var(--text-muted)'};">${i === lv ? '現在のおうち' : (i < lv ? '達成済み' : `必要 ${state.levelConfig[i - 1].cost}🪙`)}</div>
         `;
-        grid.appendChild(card);
+        houseGrid.appendChild(card);
       }
 
-      const btn = document.getElementById('btnUpgradeHouse');
+      const upBtn = document.getElementById('btnUpgradeHouse');
       if (lv >= 4) {
-        btn.disabled = true;
-        btn.textContent = '✨ 最大レベル（Lv.4）達成済み';
+        upBtn.textContent = '✨ 最大レベル（Lv.4）達成済み！';
+        upBtn.disabled = true;
       } else {
-        btn.disabled = false;
-        btn.textContent = `🔨 ${state.levelConfig[lv].cost}コインで Lv.${lv + 1} に増築する`;
+        upBtn.textContent = `🔨 ${cfg.cost}コインで Lv.${lv + 1} に増築する`;
+        upBtn.disabled = state.coins < cfg.cost;
       }
 
-      // Collection grid
       document.getElementById('gachaCollectionBadge').textContent = `${state.unlockedProps.length} / ${PROPS_META.length}`;
       const colGrid = document.getElementById('gachaCollectionGrid');
       colGrid.innerHTML = '';
       PROPS_META.forEach(p => {
         const owned = state.unlockedProps.includes(p.id);
-        const src = assets.props[p.id];
+        const src = getPropImage(p.id, season);
+        const dispName = getPropDisplayName(p, season);
         const card = document.createElement('div');
         card.className = 'prop-card';
         card.innerHTML = `
-          <div class="prop-thumb">${src ? `<img src="${src}" class="${owned ? '' : 'locked'}" />` : '<span>🌿</span>'}</div>
-          <div style="font-size:11px; font-weight:800;">${p.name}</div>
-          <span style="font-size:10px; font-weight:700; color:${owned ? 'var(--green-accent)' : 'var(--text-muted)'};">${owned ? '所持済み' : '未所持'}</span>
+          <div class="prop-thumb">${src ? `<img src="${src}" class="${owned ? '' : 'locked'}" alt="${dispName}" />` : '<span>🌿</span>'}</div>
+          <div style="font-size:11px; font-weight:800;">${dispName}</div>
+          <div style="font-size:10px; font-weight:700; color:${owned ? 'var(--green-accent)' : 'var(--text-muted)'};">${owned ? '所持済み' : '未所持'}</div>
         `;
         colGrid.appendChild(card);
       });
     }
 
-    function upgradeHouse() {
-      const lv = state.houseLevel;
-      if (lv >= 4) return;
-      const cost = state.levelConfig[lv].cost;
-      if (state.coins < cost) { showToast(`コインが足りません（${cost}🪙必要です）`); return; }
-      state.coins -= cost;
-      state.houseLevel = lv + 1;
-      const next = state.levelConfig[state.houseLevel];
-      state.logs.unshift({
-        title: `おうち増築：Lv.${state.houseLevel}`,
-        detail: `${next.name} (-${cost}🪙)`,
-        time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
-      });
-      syncAllUI();
-      const src = assets.houses[state.houseLevel];
-      openModal('HOUSE UPGRADE!', `Lv.${state.houseLevel} ${next.name}`, 'おうちが立派に増築されました！ホームで眺めてみましょう。', src ? `<img src="${src}" />` : '<span style="font-size:40px;">🏡</span>');
-    }
-
     function pullGacha() {
-      if (state.coins < 100) { showToast('コインが足りません（100🪙必要です）'); return; }
+      if (state.coins < 100) {
+        showToast('コインが足りません（100🪙必要です）');
+        return;
+      }
       const btn = document.getElementById('btnPullGacha');
       const cap = document.getElementById('gachaCapsule');
       btn.disabled = true;
@@ -2221,39 +3511,75 @@
       setTimeout(() => {
         cap.classList.remove('shaking');
         btn.disabled = false;
-        const won = PROPS_META[Math.floor(Math.random() * PROPS_META.length)];
+
+        const season = resolveSeason();
+        const unowned = PROPS_META.filter(p => !state.unlockedProps.includes(p.id));
+        const pool = (unowned.length && Math.random() < 0.78) ? unowned : PROPS_META;
+        const won = pool[Math.floor(Math.random() * pool.length)];
         const isNew = !state.unlockedProps.includes(won.id);
+        const dispName = getPropDisplayName(won, season);
+
         if (isNew) {
           state.unlockedProps.push(won.id);
-          if (!state.placedProps.includes(won.id)) state.placedProps.push(won.id);
+          // Place in all 4 seasons initially so user can customize per season!
+          SEASONS.forEach(s => {
+            if (!state.seasonLayouts[s].placedProps.includes(won.id)) {
+              state.seasonLayouts[s].placedProps.push(won.id);
+            }
+          });
         } else {
-          state.coins += 30;
+          state.coins += 50;
         }
+
         state.logs.unshift({
-          title: `ガチャ：${won.name}`,
-          detail: isNew ? 'NEW! 村に自動配置しました' : '重複ボーナス +30🪙',
+          title: `ガチャ：${dispName}`,
+          detail: isNew ? 'NEW! 四季それぞれの島に配置されました' : '重複キャッシュバック +50🪙',
           time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
         });
         syncAllUI();
-        const src = assets.props[won.id];
+
+        const src = getPropImage(won.id, season);
         openModal(
-          isNew ? 'NEW ITEM!' : '重複ボーナス +30🪙',
-          won.name,
-          isNew ? 'さっそく村に配置しました！「もようがえ」で位置やON/OFFを調整できます。' : 'すでに持っている小物のため、30コインを還元しました。',
-          src ? `<img src="${src}" />` : '<span style="font-size:40px;">🎁</span>'
+          isNew ? 'NEW ITEM!' : 'DUPLICATE BONUS',
+          dispName,
+          isNew ? '新しい小物を手に入れて島に配置しました！季節ごとに好きな位置へカスタマイズできます。' : 'すでに持っている小物のため、50🪙が戻ってきました！',
+          src ? `<img src="${src}" alt="${dispName}" />` : '<span style="font-size:44px;">🌿</span>'
         );
       }, 650);
     }
 
+    function upgradeHouse() {
+      if (state.houseLevel >= 4) return;
+      const cost = state.levelConfig[state.houseLevel].cost;
+      if (state.coins < cost) {
+        showToast(`コインが足りません（${cost}🪙必要です）`);
+        return;
+      }
+      state.coins -= cost;
+      state.houseLevel += 1;
+      const newCfg = state.levelConfig[state.houseLevel];
+      state.logs.unshift({
+        title: `おうち増築：Lv.${state.houseLevel} ${newCfg.name}`,
+        detail: `-${cost}🪙`,
+        time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
+      });
+      syncAllUI();
+
+      const src = getHouseImage(state.houseLevel, resolveSeason());
+      openModal(
+        `HOUSE LV.${state.houseLevel}!`,
+        newCfg.name,
+        'おうちが立派に増築されました！ホーム画面で新しい姿を見てみましょう。',
+        src ? `<img src="${src}" alt="Lv.${state.houseLevel}" />` : '<span style="font-size:44px;">🏡</span>'
+      );
+    }
+
     /* =========================================================================
-       9. DECORATE & PER-LEVEL HOUSE / KEY / SMOKE ADJUSTMENT
+       9. DECORATE TAB & PER-LEVEL SLIDERS
        ========================================================================= */
     function selectEditLevel(lv) {
       previewLevel = lv;
-      document.querySelectorAll('#levelEditTabs .chip-btn').forEach(b => {
-        b.classList.toggle('active', Number(b.dataset.lv) === lv);
-      });
-      syncLevelSliders();
+      renderDecorateTab();
       renderStage();
     }
 
@@ -2319,6 +3645,8 @@
 
     function renderDecorateTab() {
       const lv = previewLevel || state.houseLevel;
+      const season = resolveSeason();
+      const layout = getCurrentLayout();
       document.querySelectorAll('#levelEditTabs .chip-btn').forEach(b => {
         b.classList.toggle('active', Number(b.dataset.lv) === lv);
       });
@@ -2329,13 +3657,14 @@
       grid.innerHTML = '';
       PROPS_META.forEach(p => {
         const owned = state.unlockedProps.includes(p.id);
-        const placed = state.placedProps.includes(p.id);
-        const src = assets.props[p.id];
+        const placed = layout.placedProps.includes(p.id);
+        const src = getPropImage(p.id, season);
+        const dispName = getPropDisplayName(p, season);
         const card = document.createElement('div');
         card.className = 'prop-card';
         card.innerHTML = `
           <div class="prop-thumb">${src ? `<img src="${src}" class="${owned ? '' : 'locked'}" />` : '<span>🌿</span>'}</div>
-          <div style="font-size:11px; font-weight:800;">${p.name}</div>
+          <div style="font-size:11px; font-weight:800;">${dispName}</div>
           ${owned
             ? `<button class="toggle-pill ${placed ? 'on' : ''}" style="width:100%;">${placed ? '表示中 (ON)' : 'しまう (OFF)'}</button>`
             : `<span style="font-size:10px; color:var(--text-muted);">ガチャで入手</span>`
@@ -2343,8 +3672,8 @@
         `;
         if (owned) {
           card.querySelector('button').onclick = () => {
-            if (placed) state.placedProps = state.placedProps.filter(id => id !== p.id);
-            else state.placedProps.push(p.id);
+            if (placed) layout.placedProps = layout.placedProps.filter(id => id !== p.id);
+            else layout.placedProps.push(p.id);
             syncAllUI();
           };
         }
@@ -2355,7 +3684,7 @@
       const prev = sel.value;
       sel.innerHTML = '';
       PROPS_META.forEach(p => {
-        sel.innerHTML += `<option value="${p.id}">✨ ${p.name}</option>`;
+        sel.innerHTML += `<option value="${p.id}">✨ ${getPropDisplayName(p, season)}</option>`;
       });
       if (prev && PROPS_META.some(p => p.id === prev)) sel.value = prev;
       syncPropSliders();
@@ -2380,12 +3709,22 @@
       const x = parseFloat(document.getElementById('rangePropX').value);
       const y = parseFloat(document.getElementById('rangePropY').value);
       const w = parseFloat(document.getElementById('rangePropW').value);
-      state.propPos[id] = { x, y, w };
+      const layout = getCurrentLayout();
+      const prev = layout.propPos[id] || {};
+      layout.propPos[id] = { ...prev, x, y, w };
       document.getElementById('lblPropX').textContent = `${x}%`;
       document.getElementById('lblPropY').textContent = `${y}%`;
       document.getElementById('lblPropW').textContent = `${w}%`;
       renderStage();
       saveState();
+    }
+
+    function resetPropPositions() {
+      getCurrentLayout().propPos = {};
+      syncPropSliders();
+      renderStage();
+      saveState();
+      showToast(`${SEASON_META[resolveSeason()].label}の小物を初期位置に戻しました`);
     }
 
     function resetPropPositions() {
@@ -2417,11 +3756,19 @@
     }
 
     function renderRecordsTab() {
+      const season = resolveSeason();
       const gal = document.getElementById('assetThumbGallery');
       const items = [];
-      if (assets.island) items.push({ label: 'ベース島', src: assets.island });
-      for (let i = 1; i <= 4; i++) if (assets.houses[i]) items.push({ label: `おうちLv.${i}`, src: assets.houses[i] });
-      PROPS_META.forEach(p => { if (assets.props[p.id]) items.push({ label: p.name, src: assets.props[p.id] }); });
+      const isl = getIslandImage(season);
+      if (isl) items.push({ label: `${SEASON_META[season].label}の島`, src: isl });
+      for (let i = 1; i <= 4; i++) {
+        const hs = getHouseImage(i, season);
+        if (hs) items.push({ label: `おうちLv.${i}`, src: hs });
+      }
+      PROPS_META.forEach(p => {
+        const ps = getPropImage(p.id, season);
+        if (ps) items.push({ label: getPropDisplayName(p, season), src: ps });
+      });
 
       gal.innerHTML = items.map(it => `
         <div class="thumb-item">
@@ -2440,6 +3787,25 @@
           <span style="font-size:10px; font-weight:700; color:#9AA3AB;">${l.time}</span>
         </div>
       `).join('');
+    }
+
+    function addCoins(amount) {
+      state.coins += amount;
+      syncAllUI();
+      showToast(`🪙 +${amount}コインを追加しました`);
+    }
+
+    function unlockAllProps() {
+      PROPS_META.forEach(p => {
+        if (!state.unlockedProps.includes(p.id)) state.unlockedProps.push(p.id);
+        SEASONS.forEach(s => {
+          if (!state.seasonLayouts[s].placedProps.includes(p.id)) {
+            state.seasonLayouts[s].placedProps.push(p.id);
+          }
+        });
+      });
+      syncAllUI();
+      showToast('🎁 全9種の小物をアンロック＆全季節に配置しました！');
     }
 
     function addCoins(amount) {
@@ -2475,6 +3841,7 @@
       } else {
         previewLevel = null;
         tapPlaceKeyMode = false;
+        if (tab !== 'home') editMode = false;
         const btn = document.getElementById('btnTapPlaceKey');
         if (btn) {
           btn.textContent = '🎯 タップでねじ配置：OFF';
@@ -2487,6 +3854,9 @@
       document.getElementById(`tab-${tab}`).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.getElementById('mainScroll').scrollTop = 0;
+      if (tab === 'decorate') renderDecorateTab();
+      if (tab === 'gacha') renderGachaTab();
+      if (tab === 'records') renderRecordsTab();
       renderStage();
     }
 
@@ -2521,23 +3891,45 @@
     });
 
     window.onload = async function () {
-      const [cIsland, cHouses, cProps] = await Promise.all([dbGet('island'), dbGet('houses'), dbGet('props')]);
-      if (cIsland) {
-        assets.island = cIsland;
-        document.getElementById('statusIsland').textContent = '✅ 透過＆自動トリミング済み';
-      }
-      if (cHouses) {
-        assets.houses = cHouses;
-        document.getElementById('statusHouses').textContent = '✅ Lv.1〜4 自動切り出し済み';
-      }
-      if (cProps) {
-        assets.props = cProps;
-        document.getElementById('statusProps').textContent = '✅ 全8種 自動切り出し済み';
-      }
+      const keys = [
+        'island_spring', 'island_summer', 'island_autumn', 'island_winter',
+        'houses_normal', 'houses_winter',
+        'props_spring', 'props_summer', 'props_autumn', 'props_winter'
+      ];
+      const loaded = await Promise.all(keys.map(k => dbGet(k)));
+      keys.forEach((k, idx) => {
+        const val = loaded[idx];
+        if (!val) return;
+        if (k.startsWith('island_')) {
+          const s = k.split('_')[1];
+          assets.islands[s] = val;
+          const st = document.getElementById(`statusIsland_${s}`);
+          if (st) st.textContent = '✅ 透過＆自動トリミング済み';
+        } else if (k.startsWith('houses_')) {
+          const hKey = k.split('_')[1];
+          assets.houses[hKey] = val;
+          const st = document.getElementById(`statusHouses_${hKey}`);
+          if (st) st.textContent = '✅ Lv.1〜4 (2×2) 自動切り出し済み';
+        } else if (k.startsWith('props_')) {
+          const s = k.split('_')[1];
+          assets.props[s] = val;
+          const st = document.getElementById(`statusProps_${s}`);
+          if (st) st.textContent = '✅ 全9種 自動切り出し済み';
+        }
+      });
+
       await tryAutoFetchLocalAssets();
       updateTimerView();
       syncAllUI();
+
+      // Auto-refresh season (3h cycle) & time-of-day every 30 seconds
+      setInterval(() => {
+        if (state.seasonMode === 'auto' || state.todMode === 'auto') {
+          renderStage();
+        }
+      }, 30000);
     };
   </script>
 </body>
 </html>
+```
