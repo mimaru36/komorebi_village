@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>こもれび村 (Komorebi Village)</title>
+  <style>
+    /* =========================================================================
+       1. BASE RESET & DESIGN TOKENS (100% Pure Vanilla CSS)
+       ========================================================================= */
+    :root {
+      --outer-bg: #D5DEC9;
+      --surface: #FFFFFF;
+      --surface-soft: #F5F6F3;
+      --surface-tint: #EFF4F5;
+      --border-soft: #E9ECE6;
+      --text-main: #25303A;
+      --text-muted: #76828D;
+      --accent: #F27D42;
+      --accent-dark: #DC682E;
+      --accent-soft: #FFF1E8;
+      --gold-bg: #FEF4D8;
+      --gold-text: #B8731E;
+      --green-accent: #78B85C;
+      --backdrop-slate: #464957;
+      --backdrop-sky: #CFEAF9;
+      --backdrop-sunset: #F4C8A8;
+      --backdrop-sage: #A8B899;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--outer-bg);
+      color: var(--text-main);
+      font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* =========================================================================
+       2. APP SHELL (Desktop Mobile Frame / Mobile Full Viewport)
+       ========================================================================= */
+    .app-shell {
+      width: 100%;
+      max-width: 420px;
+      height: min(92vh, 840px);
+      background-color: var(--surface);
+      border-radius: 32px;
+      box-shadow: 0 24px 60px rgba(45, 55, 40, 0.14), 0 4px 16px rgba(45, 55, 40, 0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 0;
+      }
+      .app-shell {
+        max-width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* 2-1. Top Bar */
+    .top-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px 10px;
+      background: var(--surface);
+      border-bottom: 1px solid #F1F3EF;
+      z-index: 10;
+    }
+
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    .top-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-lv {
+      background: var(--backdrop-slate);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .pill-coin {
+      background: var(--gold-bg);
+      color: var(--gold-text);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 2-2. Main Scroll Area */
+    .main-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+    }
+
+    .main-scroll::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 0 0 24px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .pad-panel {
+      padding: 16px 18px 24px;
+    }
+
+    /* 2-3. Bottom Navigation (5 Tabs + Active Orange Dot) */
+    .bottom-nav {
+      flex-shrink: 0;
+      height: 68px;
+      background: #FFFFFF;
+      border-top: 1px solid #EEF0EC;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 4px 6px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      flex: 1;
+      height: 54px;
+      border: none;
+      background: transparent;
+      color: #98A2AB;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      padding: 0;
+      transition: color 0.18s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      bottom: 0;
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .nav-btn.active .nav-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* =========================================================================
+       3. POP-OUT ISOMETRIC ISLAND STAGE (Matching Reference Image)
+       ========================================================================= */
+    .stage-card {
+      background: #FFFFFF;
+      padding: 16px 14px 12px;
+      position: relative;
+      user-select: none;
+    }
+
+    .stage-card.drag-over::after {
+      content: "ここに3枚のPNG素材をドロップ！";
+      position: absolute;
+      inset: 8px;
+      border-radius: 22px;
+      border: 2.5px dashed var(--accent);
+      background: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    /* Horizontal Rounded Rectangle Backdrop BEHIND the island */
+    .backdrop-rect {
+      position: absolute;
+      width: 92%;
+      height: 54%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 20px;
+      background-color: var(--backdrop-slate);
+      overflow: hidden;
+      z-index: 1;
+      transition: background-color 0.35s ease;
+    }
+
+    .backdrop-rect.theme-slate  { background-color: var(--backdrop-slate); }
+    .backdrop-rect.theme-sky    { background-color: var(--backdrop-sky); }
+    .backdrop-rect.theme-sunset { background-color: var(--backdrop-sunset); }
+    .backdrop-rect.theme-sage   { background-color: var(--backdrop-sage); }
+
+    /* Drifting flat rounded clouds inside backdrop */
+    @keyframes cloudDrift {
+      0%   { transform: translateX(-120px); }
+      100% { transform: translateX(420px); }
+    }
+
+    .cloud-svg {
+      position: absolute;
+      left: 0;
+      pointer-events: none;
+      will-change: transform;
+      animation: cloudDrift linear infinite;
+      opacity: 0.14;
+      transition: opacity 0.35s ease;
+    }
+
+    .backdrop-rect.theme-sky .cloud-svg,
+    .backdrop-rect.theme-sunset .cloud-svg,
+    .backdrop-rect.theme-sage .cloud-svg {
+      opacity: 0.65;
+    }
+
+    .cloud-a { top: 18px; width: 92px; animation-duration: 34s; animation-delay: -6s; }
+    .cloud-b { top: 58px; width: 70px; animation-duration: 46s; animation-delay: -24s; }
+    .cloud-c { top: 96px; width: 82px; animation-duration: 54s; animation-delay: -38s; }
+
+    /* Subtle Typographic Accents inspired by reference image */
+    .stage-label-top {
+      position: absolute;
+      top: 12px;
+      left: 20px;
+      z-index: 4;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #B4BCC4;
+      pointer-events: none;
+    }
+
+    .stage-label-bottom {
+      position: absolute;
+      bottom: 8px;
+      left: 20px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      pointer-events: none;
+    }
+
+    .stage-badge-lv {
+      background: #464957;
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.06em;
+    }
+
+    .stage-badge-title {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--green-accent);
+      line-height: 1.1;
+    }
+
+    /* Pop-Out Isometric Island Viewport */
+    .island-viewport {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+
+    .island-sticker-wrap {
+      position: absolute;
+      inset: 0;
+      transition: filter 0.25s ease;
+    }
+
+    .island-sticker-wrap.has-outline {
+      filter:
+        drop-shadow(2px 0 0 #FFFFFF)
+        drop-shadow(-2px 0 0 #FFFFFF)
+        drop-shadow(0 2px 0 #FFFFFF)
+        drop-shadow(0 -2px 0 #FFFFFF)
+        drop-shadow(0 10px 18px rgba(35, 42, 52, 0.16));
+    }
+
+    .island-base-img {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 82%;
+      height: auto;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .fallback-island-svg {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 84%;
+      height: auto;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .sprites-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .iso-sprite {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      transform-origin: bottom center;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .iso-sprite:active {
+      transform: translate(-50%, -100%) scale(0.95);
+    }
+
+    .iso-sprite img {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    /* SVG Animation Overlay (aligned 400x300) */
+    .svg-fx-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 12;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    /* Lineless faint light-gray chimney smoke */
+    @keyframes smokeRise {
+      0%   { transform: translate(0px, 0px) scale(0.32); opacity: 0; }
+      20%  { transform: translate(2px, -7px) scale(0.76); opacity: 0.55; }
+      65%  { transform: translate(5px, -21px) scale(1.18); opacity: 0.30; }
+      100% { transform: translate(8px, -36px) scale(1.52); opacity: 0; }
+    }
+
+    .smoke-circle {
+      fill: rgba(235, 240, 245, 0.55);
+      stroke: none;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: smokeRise 4.0s ease-out infinite;
+    }
+    .smoke-1 { animation-delay: 0s; }
+    .smoke-2 { animation-delay: -1.0s; }
+    .smoke-3 { animation-delay: -2.0s; }
+    .smoke-4 { animation-delay: -3.0s; }
+
+    .svg-fx-overlay.timer-running .smoke-circle { animation-duration: 2.4s; }
+    .svg-fx-overlay.timer-running .smoke-2 { animation-delay: -0.6s; }
+    .svg-fx-overlay.timer-running .smoke-3 { animation-delay: -1.2s; }
+    .svg-fx-overlay.timer-running .smoke-4 { animation-delay: -1.8s; }
+
+    /* Yellow roof wind-up key */
+    @keyframes keySpin {
+      0%   { transform: scaleX(1); }
+      25%  { transform: scaleX(0.15); }
+      50%  { transform: scaleX(-1); }
+      75%  { transform: scaleX(-0.15); }
+      100% { transform: scaleX(1); }
+    }
+
+    .key-head-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: keySpin 1.6s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .svg-fx-overlay.timer-running .key-head-spin {
+      animation-play-state: running;
+    }
+
+    /* Waterfall sparkles */
+    @keyframes sparkleDrop {
+      0%   { transform: translateY(0); opacity: 0; }
+      30%  { opacity: 0.85; }
+      85%  { opacity: 0.55; }
+      100% { transform: translateY(16px); opacity: 0; }
+    }
+
+    .wf-sparkle {
+      animation: sparkleDrop 1.5s linear infinite;
+    }
+    .wf-sp2 { animation-delay: -0.5s; }
+    .wf-sp3 { animation-delay: -1.0s; }
+
+    /* Stage tooltip */
+    .stage-tooltip {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      z-index: 15;
+      background: rgba(37, 48, 58, 0.9);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .stage-tooltip.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       4. SHARED CARDS, BUTTONS, PILLS, FORM CONTROLS
+       ========================================================================= */
+    .home-body {
+      padding: 6px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .import-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--accent-soft);
+      border: 1px dashed #F4B38E;
+      border-radius: 16px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .import-banner:hover {
+      background: #FFE7D8;
+    }
+
+    .import-banner.hidden {
+      display: none;
+    }
+
+    .import-banner-text {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .import-banner-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #A06444;
+      margin-top: 2px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: var(--surface-soft);
+      border-radius: 20px;
+      padding: 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .metric-card.tint {
+      background: var(--surface-tint);
+      border-color: #E2ECEE;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .metric-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 11px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(242, 125, 66, 0.28);
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 13px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(242, 125, 66, 0.25);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-soft {
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .btn-soft:active {
+      transform: scale(0.96);
+    }
+
+    .card-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-box.white {
+      background: #FFFFFF;
+    }
+
+    .card-box.tint {
+      background: var(--surface-tint);
+      border-color: #E2ECEE;
+    }
+
+    .card-box.gold {
+      background: var(--gold-bg);
+      border-color: #F4E0AE;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-sub {
+      margin: 0 0 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .running-card {
+      background: var(--backdrop-slate);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .running-card.show {
+      display: flex;
+    }
+
+    /* =========================================================================
+       5. TIMER TAB
+       ========================================================================= */
+    .timer-ring-wrap {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      margin: 8px auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .timer-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-clock {
+      font-size: 38px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .timer-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip-btn {
+      flex: 1;
+      min-width: 60px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 9px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #FFFFFF;
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       6. GACHA & UPGRADE TAB
+       ========================================================================= */
+    .house-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .house-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .house-card.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .house-thumb {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+    }
+
+    .house-thumb img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .gacha-capsule {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      margin: 0 auto 10px;
+      box-shadow: 0 6px 14px rgba(184, 115, 30, 0.12);
+    }
+
+    @keyframes shakeCapsule {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-14deg) scale(1.06); }
+      50% { transform: rotate(14deg) scale(1.08); }
+      75% { transform: rotate(-10deg) scale(1.05); }
+    }
+
+    .gacha-capsule.shaking {
+      animation: shakeCapsule 0.42s ease-in-out infinite;
+    }
+
+    /* =========================================================================
+       7. DECORATE TAB
+       ========================================================================= */
+    .prop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .prop-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 12px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prop-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: var(--surface-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .prop-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .prop-thumb img.locked {
+      opacity: 0.28;
+      filter: grayscale(1);
+    }
+
+    .slider-group {
+      margin-bottom: 10px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .select-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    /* =========================================================================
+       8. LOG & ASSETS TAB
+       ========================================================================= */
+    .asset-slot {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .asset-slot-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .asset-slot-status {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .upload-label {
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .thumb-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .thumb-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .thumb-item img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 4px;
+    }
+
+    .thumb-item span {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .theme-dots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .theme-btn {
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 8px 4px;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .theme-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .theme-swatch {
+      width: 26px;
+      height: 16px;
+      border-radius: 6px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .toggle-pill {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      background: #E5E8E2;
+      color: var(--text-muted);
+    }
+
+    .toggle-pill.on {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .log-row {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .debug-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* =========================================================================
+       9. TOAST & MODAL
+       ========================================================================= */
+    .toast {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-60px);
+      background: rgba(37, 48, 58, 0.94);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 18px;
+      border-radius: 999px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 34, 42, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 320px;
+      background: #FFFFFF;
+      border-radius: 26px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-visual {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: var(--surface-tint);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-visual img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- =======================================================================
+         TOP BAR
+         ======================================================================= -->
+    <header class="top-bar">
+      <div class="top-brand">
+        <h1 class="top-title">こもれび村</h1>
+      </div>
+      <div class="top-badges">
+        <span id="topLvPill" class="pill-lv">LV.1</span>
+        <span class="pill-coin">🪙 <span class="coin-val">200</span></span>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         MAIN SCROLL AREA
+         ======================================================================= -->
+    <main id="mainScroll" class="main-scroll">
+
+      <!-- =====================================================================
+           TAB 1: ホーム (HOME)
+           ===================================================================== -->
+      <section id="tab-home" class="tab-panel active">
+        <!-- Pop-out Isometric Island Stage -->
+        <div id="stageCard" class="stage-card">
+          <div class="stage-label-top">KOMOREBI</div>
+          <div id="stageTooltip" class="stage-tooltip"></div>
+
+          <!-- Horizontal Rounded Rectangle Backdrop BEHIND the island -->
+          <div id="backdropRect" class="backdrop-rect theme-slate">
+            <svg class="cloud-svg cloud-a" viewBox="0 0 120 40" fill="none">
+              <path d="M12 6 H96 A7 7 0 0 1 96 20 H74 A5 5 0 0 0 74 30 H106 A5 5 0 0 1 106 40 H32 A5 5 0 0 1 32 30 H48 A5 5 0 0 0 48 20 H12 A7 7 0 0 1 12 6 Z" fill="#FFFFFF"/>
+            </svg>
+            <svg class="cloud-svg cloud-b" viewBox="0 0 120 40" fill="none">
+              <path d="M18 8 H100 A6 6 0 0 1 100 20 H80 A5 5 0 0 0 80 30 H92 A5 5 0 0 1 92 40 H26 A5 5 0 0 1 26 30 H44 A5 5 0 0 0 44 20 H18 A6 6 0 0 1 18 8 Z" fill="#FFFFFF"/>
+            </svg>
+            <svg class="cloud-svg cloud-c" viewBox="0 0 120 40" fill="none">
+              <path d="M10 10 H86 A6 6 0 0 1 86 22 H62 A5 5 0 0 0 62 32 H98 A4 4 0 0 1 98 40 H28 A4 4 0 0 1 28 32 H38 A5 5 0 0 0 38 22 H10 A6 6 0 0 1 10 10 Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+
+          <!-- Pop-Out Isometric Island Layer -->
+          <div class="island-viewport">
+            <div id="islandStickerWrap" class="island-sticker-wrap has-outline">
+              <!-- Built-in Fallback Isometric SVG Island -->
+              <svg id="fallbackIslandSvg" class="fallback-island-svg" viewBox="0 0 360 280" fill="none">
+                <!-- Grass Top -->
+                <polygon points="180,38 326,112 180,186 34,112" fill="#92D36E"/>
+                <polygon points="180,38 250,74 180,110 110,74" fill="#A2DC7F"/>
+                <!-- Dirt Sides -->
+                <polygon points="34,112 180,186 180,224 34,150" fill="#C99768"/>
+                <polygon points="326,112 180,186 180,224 326,150" fill="#AD7D52"/>
+                <polygon points="34,112 180,186 180,196 34,122" fill="#77B954"/>
+                <polygon points="326,112 180,186 180,196 326,122" fill="#67A646"/>
+                <!-- River & Pond -->
+                <polygon points="236,96 270,114 218,142 184,124" fill="#69C4F0"/>
+                <polygon points="218,142 252,160 222,176 188,158" fill="#52B6E8"/>
+                <polygon points="222,176 252,160 252,198 222,214" fill="#46A6DC"/>
+                <!-- Stepping Stones -->
+                <ellipse cx="144" cy="140" rx="10" ry="5" fill="#E6DEC8"/>
+                <ellipse cx="122" cy="152" rx="10" ry="5" fill="#E6DEC8"/>
+                <!-- Cute Red Cottage -->
+                <polygon points="154,116 196,138 196,102 154,80" fill="#D95D4D"/>
+                <polygon points="196,138 226,122 226,86 196,102" fill="#B9483B"/>
+                <polygon points="146,84 184,56 232,82 196,104" fill="#F27D42"/>
+                <polygon points="146,84 184,56 196,104" fill="#E06932"/>
+                <!-- Chimney -->
+                <rect x="196" y="54" width="12" height="18" rx="2" fill="#C56A50"/>
+                <!-- Door & Window -->
+                <polygon points="168,123 180,129 180,109 168,103" fill="#F6E5C6"/>
+                <polygon points="205,118 217,112 217,100 205,106" fill="#FFF2B8"/>
+                <!-- Little Tree -->
+                <rect x="248" y="64" width="7" height="18" rx="3" fill="#8C6245"/>
+                <circle cx="252" cy="56" r="16" fill="#6BB655"/>
+                <circle cx="242" cy="60" r="10" fill="#80C866"/>
+              </svg>
+
+              <!-- Loaded Base Island PNG -->
+              <img id="islandBaseImg" class="island-base-img" style="display:none;" alt="こもれび村の島" />
+
+              <!-- House & Props Sprites Layer -->
+              <div id="spritesLayer" class="sprites-layer"></div>
+            </div>
+
+            <!-- Synchronized SVG Animation Overlay -->
+            <svg id="svgFxOverlay" class="svg-fx-overlay" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+              <!-- Chimney Smoke (Lineless faint light-gray circles) -->
+              <g id="svgSmokeGroup" transform="translate(216, 72)">
+                <circle class="smoke-circle smoke-1" cx="0" cy="0" r="6"></circle>
+                <circle class="smoke-circle smoke-2" cx="2" cy="-2" r="7.5"></circle>
+                <circle class="smoke-circle smoke-3" cx="-1" cy="-1" r="6.5"></circle>
+                <circle class="smoke-circle smoke-4" cx="1" cy="0" r="5.5"></circle>
+              </g>
+
+              <!-- Yellow Roof Wind-Up Key -->
+              <g id="svgKeyGroup" transform="translate(194, 76)">
+                <rect x="-2.5" y="0" width="5" height="10" rx="2" fill="#E5B13A"></rect>
+                <g class="key-head-spin">
+                  <circle cx="-6" cy="-4" r="5.5" fill="none" stroke="#F7D06B" stroke-width="3.2"></circle>
+                  <circle cx="6" cy="-4" r="5.5" fill="none" stroke="#F7D06B" stroke-width="3.2"></circle>
+                </g>
+              </g>
+
+              <!-- Subtle Waterfall Sparkles -->
+              <g id="svgWaterSparkles" opacity="0.85">
+                <circle class="wf-sparkle" cx="248" cy="176" r="2.2" fill="#FFFFFF"></circle>
+                <circle class="wf-sparkle wf-sp2" cx="255" cy="182" r="1.8" fill="#E6F7FF"></circle>
+                <circle class="wf-sparkle wf-sp3" cx="243" cy="186" r="1.6" fill="#FFFFFF"></circle>
+              </g>
+            </svg>
+          </div>
+
+          <div class="stage-label-bottom">
+            <span id="stageLvBadge" class="stage-badge-lv">LV.1</span>
+            <span class="stage-badge-title">VILLAGE</span>
+          </div>
+        </div>
+
+        <!-- Home Content Below Stage -->
+        <div class="home-body">
+          <!-- Compact PNG Import Banner (Auto-hides when all 3 sheets are loaded) -->
+          <label id="homeImportBanner" class="import-banner">
+            <div>
+              <div class="import-banner-text">📂 3枚のPNG素材をまとめて読み込む</div>
+              <div class="import-banner-sub">自動判別・白背景透過・切り出しして保存（ドロップもOK）</div>
+            </div>
+            <span style="font-size:16px;">➔</span>
+            <input type="file" multiple accept="image/*" class="hidden-input" onchange="handleMultiUpload(this.files); this.value='';" />
+          </label>
+
+          <!-- Quick Running Timer Status Card -->
+          <div id="homeRunningCard" class="running-card" onclick="switchTab('timer')">
+            <div>
+              <div style="font-size:10px; font-weight:700; opacity:0.8;">🔑 ネジ巻き集中タイマー稼働中</div>
+              <div id="homeRunningCat" style="font-size:13px; font-weight:800; margin-top:2px;">仕事</div>
+            </div>
+            <div id="homeRunningClock" style="font-size:22px; font-weight:800; font-variant-numeric:tabular-nums;">25:00</div>
+          </div>
+
+          <!-- 2-Column Metric Cards -->
+          <div class="metrics-grid">
+            <div class="metric-card tint">
+              <div class="metric-label">⏱ 今日の集中</div>
+              <div class="metric-value"><span id="homeTodayMin">0</span><span style="font-size:12px; font-weight:700;"> 分</span></div>
+              <div class="metric-sub">累計 <span id="homeTotalMin">0</span>分</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">🪙 節約・ごほうびコイン</div>
+              <div class="metric-value"><span class="coin-val">200</span></div>
+              <div class="metric-sub" id="homeHouseName">小さな木の小屋</div>
+            </div>
+          </div>
+
+          <!-- 3 Pill Action Buttons -->
+          <div class="action-row">
+            <button class="pill-btn primary" onclick="switchTab('timer')">⏱ タイマー開始</button>
+            <button class="pill-btn" onclick="switchTab('gacha')">🎁 ガチャを引く</button>
+            <button class="pill-btn" onclick="switchTab('gacha')">🏡 おうち増築</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 2: タイマー (TIMER)
+           ===================================================================== -->
+      <section id="tab-timer" class="tab-panel pad-panel">
+        <div class="section-head">
+          <h2 class="section-title">🔑 ネジ巻き集中タイマー</h2>
+          <span id="timerStatusBadge" style="font-size:11px; font-weight:800; color:var(--accent);">待機中</span>
+        </div>
+
+        <div class="card-box tint" style="text-align:center;">
+          <div class="timer-ring-wrap">
+            <svg class="timer-ring-svg" viewBox="0 0 180 180">
+              <circle cx="90" cy="90" r="78" fill="none" stroke="#FFFFFF" stroke-width="11"></circle>
+              <circle id="timerRing" cx="90" cy="90" r="78" fill="none" stroke="#F27D42" stroke-width="11" stroke-linecap="round" stroke-dasharray="490.09" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.5s linear;"></circle>
+            </svg>
+            <div class="timer-center">
+              <div id="timerClock" class="timer-clock">25:00</div>
+              <div id="timerRewardHint" class="timer-meta">完了で +50🪙</div>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="btnTimerToggle" class="btn-primary" style="flex:1;" onclick="toggleTimer()">スタート</button>
+            <button class="btn-soft" onclick="resetTimer()">リセット</button>
+          </div>
+        </div>
+
+        <p class="section-sub">時間プリセット</p>
+        <div class="chip-row" id="presetGroup">
+          <button class="chip-btn" onclick="setPreset(10, this)">10秒(お試し)</button>
+          <button class="chip-btn" onclick="setPreset(900, this)">15分</button>
+          <button class="chip-btn active" onclick="setPreset(1500, this)">25分</button>
+          <button class="chip-btn" onclick="setPreset(2700, this)">45分</button>
+          <button class="chip-btn" onclick="setPreset(3600, this)">60分</button>
+        </div>
+
+        <p class="section-sub">カテゴリ</p>
+        <div class="chip-row" id="categoryGroup">
+          <button class="chip-btn active" onclick="setCategory('仕事', this)">💻 仕事</button>
+          <button class="chip-btn" onclick="setCategory('勉強', this)">✏️ 勉強</button>
+          <button class="chip-btn" onclick="setCategory('読書', this)">📖 読書</button>
+          <button class="chip-btn" onclick="setCategory('節約', this)">🪙 節約</button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 3: ガチャ＆増築 (GACHA & UPGRADE)
+           ===================================================================== -->
+      <section id="tab-gacha" class="tab-panel pad-panel">
+        <!-- Item Gacha Machine -->
+        <div class="card-box gold" style="text-align:center;">
+          <div id="gachaCapsule" class="gacha-capsule">🎁</div>
+          <h2 class="section-title" style="margin-bottom:4px;">こもれびアイテムガチャ</h2>
+          <p class="section-sub" style="color:#8F6B2E;">花壇・噴水・水車・風車など全8種のアイソメ小物！</p>
+          <button id="btnPullGacha" class="btn-primary" onclick="pullGacha()">🪙 50コインでガチャを引く</button>
+        </div>
+
+        <!-- House Upgrade Card -->
+        <div class="card-box">
+          <div class="section-head">
+            <h2 class="section-title">🏡 おうち増築リフォーム</h2>
+            <span id="upgradeLvText" style="font-size:12px; font-weight:800; color:var(--accent);">現在 Lv.1</span>
+          </div>
+          <div id="houseUpgradeGrid" class="house-grid"></div>
+          <button id="btnUpgradeHouse" class="btn-primary" onclick="upgradeHouse()">🔨 150コインで Lv.2 に増築する</button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 4: もようがえ (DECORATE)
+           ===================================================================== -->
+      <section id="tab-decorate" class="tab-panel pad-panel">
+        <div class="section-head">
+          <h2 class="section-title">🌿 村のもようがえ</h2>
+          <span id="unlockedBadge" style="font-size:11px; font-weight:800; color:var(--text-muted);">所持 0 / 8</span>
+        </div>
+
+        <div id="decoratePropGrid" class="prop-grid"></div>
+
+        <div class="card-box">
+          <div class="section-head" style="margin-bottom:10px;">
+            <h3 class="section-title" style="font-size:13px;">🎛️ 位置・サイズの微調整</h3>
+            <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="resetPositions()">初期位置に戻す</button>
+          </div>
+
+          <select id="adjustSelect" class="select-input" onchange="syncSliders()"></select>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>横位置 (X)</span><span id="lblX">50%</span></div>
+            <input id="rangeX" type="range" min="10" max="90" step="0.5" oninput="applySlider()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>縦位置 (Y)</span><span id="lblY">55%</span></div>
+            <input id="rangeY" type="range" min="18" max="95" step="0.5" oninput="applySlider()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>大きさ (Scale)</span><span id="lblW">22%</span></div>
+            <input id="rangeW" type="range" min="8" max="42" step="0.5" oninput="applySlider()" />
+          </div>
+
+          <button class="btn-soft" style="width:100%; margin-top:6px;" onclick="switchTab('home')">🏡 ホームで配置を確認する</button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 5: 記録＆素材 (LOG & ASSETS)
+           ===================================================================== -->
+      <section id="tab-records" class="tab-panel pad-panel">
+        <!-- Visual Asset Manager -->
+        <div class="card-box tint">
+          <div class="section-head">
+            <h2 class="section-title">🖼️ PNG素材マネージャー</h2>
+            <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="clearAssets()">素材をクリア</button>
+          </div>
+          <p class="section-sub">3枚のPNGを読み込むと自動で白背景を透過＆切り出しして保存します。</p>
+
+          <label class="btn-primary" style="display:block; text-align:center; margin-bottom:12px; cursor:pointer;">
+            📂 3枚まとめて読み込む（自動判別）
+            <input type="file" multiple accept="image/*" class="hidden-input" onchange="handleMultiUpload(this.files); this.value='';" />
+          </label>
+
+          <div class="asset-slot">
+            <div>
+              <div class="asset-slot-title">1. ベース島 PNG</div>
+              <div id="statusIsland" class="asset-slot-status">未読み込み（内蔵SVGを表示中）</div>
+            </div>
+            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('island', this)" /></label>
+          </div>
+
+          <div class="asset-slot">
+            <div>
+              <div class="asset-slot-title">2. おうち Lv.1〜4 シート</div>
+              <div id="statusHouses" class="asset-slot-status">未読み込み</div>
+            </div>
+            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('houses', this)" /></label>
+          </div>
+
+          <div class="asset-slot">
+            <div>
+              <div class="asset-slot-title">3. ガチャ小物 8種シート</div>
+              <div id="statusProps" class="asset-slot-status">未読み込み</div>
+            </div>
+            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('props', this)" /></label>
+          </div>
+
+          <div id="assetThumbGallery" class="thumb-gallery"></div>
+        </div>
+
+        <!-- Appearance & Debug Controls -->
+        <div class="card-box">
+          <h2 class="section-title" style="margin-bottom:10px;">🎨 背景テーマ＆表示設定</h2>
+          <div class="theme-dots" id="themeSelector">
+            <button class="theme-btn active" data-theme="slate" onclick="setBackdropTheme('slate')">
+              <span class="theme-swatch" style="background:#464957;"></span>ダーク
+            </button>
+            <button class="theme-btn" data-theme="sky" onclick="setBackdropTheme('sky')">
+              <span class="theme-swatch" style="background:#CFEAF9;"></span>スカイ
+            </button>
+            <button class="theme-btn" data-theme="sunset" onclick="setBackdropTheme('sunset')">
+              <span class="theme-swatch" style="background:#F4C8A8;"></span>夕焼け
+            </button>
+            <button class="theme-btn" data-theme="sage" onclick="setBackdropTheme('sage')">
+              <span class="theme-swatch" style="background:#A8B899;"></span>セージ
+            </button>
+          </div>
+
+          <div class="toggle-row">
+            <span>✨ 白いステッカー縁取り</span>
+            <button id="btnToggleOutline" class="toggle-pill on" onclick="toggleOutline()">ON</button>
+          </div>
+          <div class="toggle-row">
+            <span>🔑 屋根の黄色いネジ</span>
+            <button id="btnToggleKey" class="toggle-pill on" onclick="toggleKey()">ON</button>
+          </div>
+
+          <p class="section-sub" style="margin-top:14px; margin-bottom:6px;">テスト・デバッグ操作</p>
+          <div class="chip-row" style="margin-bottom:8px;">
+            <button class="chip-btn" onclick="setHouseLevel(1)">Lv.1</button>
+            <button class="chip-btn" onclick="setHouseLevel(2)">Lv.2</button>
+            <button class="chip-btn" onclick="setHouseLevel(3)">Lv.3</button>
+            <button class="chip-btn" onclick="setHouseLevel(4)">Lv.4</button>
+          </div>
+          <div class="debug-grid">
+            <button class="btn-soft" onclick="addCoins(500)">🪙 +500コイン</button>
+            <button class="btn-soft" onclick="unlockAllProps()">🎁 全小物アンロック</button>
+            <button class="btn-soft" style="grid-column:1 / -1; color:#C94B3C;" onclick="resetAllData()">🗑 すべてのデータを初期化</button>
+          </div>
+        </div>
+
+        <!-- Recent Focus Sessions -->
+        <div class="card-box">
+          <h2 class="section-title" style="margin-bottom:10px;">📝 最近の集中・活動ログ</h2>
+          <div id="sessionLogList"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =======================================================================
+         BOTTOM NAVIGATION (5 TABS)
+         ======================================================================= -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>ホーム</span>
+        <span class="nav-dot"></span>
+      </button>
+      <button class="nav-btn" data-tab="timer" onclick="switchTab('timer')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M9 2h6"></path></svg>
+        <span>タイマー</span>
+        <span class="nav-dot"></span>
+      </button>
+      <button class="nav-btn" data-tab="gacha" onclick="switchTab('gacha')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+        <span>ガチャ</span>
+        <span class="nav-dot"></span>
+      </button>
+      <button class="nav-btn" data-tab="decorate" onclick="switchTab('decorate')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+        <span>もようがえ</span>
+        <span class="nav-dot"></span>
+      </button>
+      <button class="nav-btn" data-tab="records" onclick="switchTab('records')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>記録＆素材</span>
+        <span class="nav-dot"></span>
+      </button>
+    </nav>
+
+    <!-- =======================================================================
+         RESULT MODAL
+         ======================================================================= -->
+    <div id="resultModal" class="modal-backdrop">
+      <div class="modal-card">
+        <div id="modalVisual" class="modal-visual"></div>
+        <div id="modalBadge" style="display:inline-block; background:var(--gold-bg); color:var(--gold-text); font-size:10px; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:8px;"></div>
+        <h3 id="modalTitle" style="margin:0 0 6px; font-size:18px; font-weight:800;"></h3>
+        <p id="modalDesc" style="margin:0 0 18px; font-size:12px; color:var(--text-muted); line-height:1.5;"></p>
+        <button class="btn-primary" onclick="closeModal()">やったね！</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CONSTANTS & METADATA
+       ========================================================================= */
+    const STORAGE_KEY = 'komorebi_village_v2';
+    const IDB_NAME = 'KomorebiIsoAssetsDB';
+    const IDB_STORE = 'sheets';
+
+    const HOUSE_META = {
+      1: { name: '小さな木の小屋',           cost: 150, x: 49, y: 56, w: 19, smoke: { x: 186, y: 112 }, key: { x: 204, y: 116 } },
+      2: { name: '赤い屋根のコテージ',       cost: 300, x: 49, y: 57, w: 23, smoke: { x: 202, y: 100 }, key: { x: 184, y: 104 } },
+      3: { name: '温室つき2階建てハウス',    cost: 450, x: 49, y: 58, w: 26, smoke: { x: 208, y: 88  }, key: { x: 186, y: 94  } },
+      4: { name: 'バルコニーつき立派なお家', cost: 0,   x: 49, y: 59, w: 29, smoke: { x: 214, y: 82  }, key: { x: 190, y: 88  } }
+    };
+
+    const PROPS_META = [
+      { id: 'flowerbed',  name: 'チューリップ花壇', row: 0, col: 0, x: 50, y: 82, w: 17, z: 18 },
+      { id: 'fountain',   name: 'こもれび噴水',     row: 0, col: 1, x: 31, y: 69, w: 14, z: 16 },
+      { id: 'bench',      name: 'ベンチとアーバー', row: 0, col: 2, x: 27, y: 56, w: 14, z: 12 },
+      { id: 'waterwheel', name: '川辺の水車',       row: 0, col: 3, x: 58, y: 71, w: 15, z: 15 },
+      { id: 'shrubs',     name: '実のなる茂み',     row: 1, col: 0, x: 74, y: 60, w: 13, z: 13 },
+      { id: 'birdtree',   name: '小鳥の木',         row: 1, col: 1, x: 63, y: 39, w: 16, z: 8  },
+      { id: 'fence',      name: '白い柵',           row: 1, col: 2, x: 76, y: 72, w: 16, z: 17 },
+      { id: 'windmill',   name: '丘の上の風車',     row: 1, col: 3, x: 53, y: 26, w: 12, z: 6  }
+    ];
+
+    // Processed PNG DataURLs
+    const assets = {
+      island: null,
+      houses: { 1: null, 2: null, 3: null, 4: null },
+      props: {}
+    };
+
+    /* =========================================================================
+       2. STATE MANAGEMENT (LocalStorage)
+       ========================================================================= */
+    function defaultState() {
+      return {
+        coins: 200,
+        houseLevel: 1,
+        todayMin: 0,
+        totalMin: 0,
+        category: '仕事',
+        backdropTheme: 'slate',
+        showOutline: true,
+        showKey: true,
+        unlockedProps: [],
+        placedProps: [],
+        customPos: {},
+        logs: [
+          { title: 'こもれび村へようこそ！', detail: '初期コイン +200🪙', time: 'はじめ' }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let timerPreset = 1500;
+    let timerRemain = 1500;
+    let timerRunning = false;
+    let timerId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       3. INDEXEDDB PERSISTENCE FOR 3 PNG SHEETS
+       ========================================================================= */
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+            req.result.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbGet(key) {
+      try {
+        const db = await openDB();
+        return await new Promise(res => {
+          const r = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(key);
+          r.onsuccess = () => res(r.result || null);
+          r.onerror = () => res(null);
+        });
+      } catch (e) { return null; }
+    }
+
+    async function dbSet(key, val) {
+      try {
+        const db = await openDB();
+        db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(val, key);
+      } catch (e) {}
+    }
+
+    async function dbClear() {
+      try {
+        const db = await openDB();
+        db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).clear();
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       4. PNG AUTO-TRANSPARENCY & LABEL-STRIPPING CROP ENGINE
+       ========================================================================= */
+    function loadImg(src) {
+      return new Promise(res => {
+        const img = new Image();
+        img.onload = () => res(img);
+        img.onerror = () => res(null);
+        img.src = src;
+      });
+    }
+
+    function extractSprite(img, sx, sy, sw, sh) {
+      const w = Math.max(1, Math.floor(sw));
+      const h = Math.max(1, Math.floor(sh));
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+      const visited = new Uint8Array(w * h);
+      const queue = new Int32Array(w * h);
+      let head = 0, tail = 0;
+
+      function isWhiteBg(i) {
+        const r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
+        if (a < 15) return true;
+        const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
+        const minC = r < g ? (r < b ? r : b) : (g < b ? g : b);
+        const lum = (r + g + b) / 3;
+        return lum > 235 && (maxC - minC) < 24;
+      }
+
+      // Seed border pixels
+      for (let x = 0; x < w; x++) {
+        const t = x, b = (h - 1) * w + x;
+        if (!visited[t] && isWhiteBg(t * 4)) { visited[t] = 1; queue[tail++] = t; }
+        if (!visited[b] && isWhiteBg(b * 4)) { visited[b] = 1; queue[tail++] = b; }
+      }
+      for (let y = 1; y < h - 1; y++) {
+        const l = y * w, r = y * w + (w - 1);
+        if (!visited[l] && isWhiteBg(l * 4)) { visited[l] = 1; queue[tail++] = l; }
+        if (!visited[r] && isWhiteBg(r * 4)) { visited[r] = 1; queue[tail++] = r; }
+      }
+
+      // BFS flood-fill
+      while (head < tail) {
+        const p = queue[head++];
+        const px = p % w;
+        const py = (p - px) / w;
+        d[p * 4 + 3] = 0;
+
+        if (px > 0 && !visited[p - 1] && isWhiteBg((p - 1) * 4)) { visited[p - 1] = 1; queue[tail++] = p - 1; }
+        if (px < w - 1 && !visited[p + 1] && isWhiteBg((p + 1) * 4)) { visited[p + 1] = 1; queue[tail++] = p + 1; }
+        if (py > 0 && !visited[p - w] && isWhiteBg((p - w) * 4)) { visited[p - w] = 1; queue[tail++] = p - w; }
+        if (py < h - 1 && !visited[p + w] && isWhiteBg((p + w) * 4)) { visited[p + w] = 1; queue[tail++] = p + w; }
+      }
+
+      // Smooth anti-aliased edge feathering
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const p = y * w + x;
+          const i = p * 4;
+          if (d[i + 3] === 0) continue;
+          if (d[(p - 1) * 4 + 3] === 0 || d[(p + 1) * 4 + 3] === 0 || d[(p - w) * 4 + 3] === 0 || d[(p + w) * 4 + 3] === 0) {
+            const lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
+            if (lum > 212) {
+              d[i + 3] = Math.round(d[i + 3] * Math.max(0, (246 - lum) / 34));
+            }
+          }
+        }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+
+      // Tight bounding-box trim
+      let minX = w, minY = h, maxX = -1, maxY = -1;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (d[(y * w + x) * 4 + 3] > 20) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < minX || maxY < minY) return c.toDataURL('image/png');
+
+      const pad = 2;
+      const tx = Math.max(0, minX - pad);
+      const ty = Math.max(0, minY - pad);
+      const tw = Math.min(w - tx, maxX - minX + 1 + pad * 2);
+      const th = Math.min(h - ty, maxY - minY + 1 + pad * 2);
+
+      const out = document.createElement('canvas');
+      out.width = tw;
+      out.height = th;
+      out.getContext('2d').drawImage(c, tx, ty, tw, th, 0, 0, tw, th);
+      return out.toDataURL('image/png');
+    }
+
+    async function processSheet(type, dataUrl) {
+      const img = await loadImg(dataUrl);
+      if (!img) return false;
+      const iw = img.width, ih = img.height;
+
+      if (type === 'island') {
+        assets.island = extractSprite(img, 0, 0, iw, ih);
+        document.getElementById('statusIsland').textContent = '✅ 透過＆保存済み';
+      } else if (type === 'houses') {
+        // 4 houses horizontally; strip bottom 20% text labels ("Level 1".."Level 4")
+        const cropH = ih * 0.80;
+        for (let lv = 1; lv <= 4; lv++) {
+          assets.houses[lv] = extractSprite(img, iw * (lv - 1) * 0.25, 0, iw * 0.25, cropH);
+        }
+        document.getElementById('statusHouses').textContent = '✅ Lv.1〜4 抽出＆保存済み';
+      } else if (type === 'props') {
+        // 2x4 grid; strip bottom 18% text labels of each cell
+        const cellW = iw * 0.25;
+        const cellH = ih * 0.50;
+        const cropH = cellH * 0.82;
+        PROPS_META.forEach(p => {
+          assets.props[p.id] = extractSprite(img, p.col * cellW, p.row * cellH, cellW, cropH);
+        });
+        document.getElementById('statusProps').textContent = '✅ 全8種 抽出＆保存済み';
+      }
+      return true;
+    }
+
+    function detectSheetType(fileName, img) {
+      const lower = (fileName || '').toLowerCase();
+      if (lower.includes('6lgzxj') || lower.includes('island') || lower.includes('base')) return 'island';
+      if (lower.includes('(1)') || lower.includes('prop') || lower.includes('item')) return 'props';
+      if (lower.includes('house') || lower.includes('level')) return 'houses';
+
+      const c = document.createElement('canvas');
+      c.width = 80; c.height = 60;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, 80, 60);
+      const d = ctx.getImageData(0, 0, 80, 60).data;
+
+      let topNonWhite = 0, centerNonWhite = 0;
+      for (let y = 0; y < 60; y++) {
+        for (let x = 0; x < 80; x++) {
+          const i = (y * 80 + x) * 4;
+          if (!(d[i] > 235 && d[i + 1] > 235 && d[i + 2] > 235)) {
+            if (y < 14) topNonWhite++;
+            if (x > 24 && x < 56 && y > 18 && y < 44) centerNonWhite++;
+          }
+        }
+      }
+      if (topNonWhite < 24) return 'houses';
+      if (centerNonWhite > 480) return 'island';
+      return 'props';
+    }
+
+    async function handleMultiUpload(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      showToast('PNG素材を透過＆切り出し中...');
+      for (const file of files) {
+        const dataUrl = await new Promise(res => {
+          const r = new FileReader();
+          r.onload = e => res(e.target.result);
+          r.readAsDataURL(file);
+        });
+        const img = await loadImg(dataUrl);
+        if (!img) continue;
+        const type = detectSheetType(file.name, img);
+        await dbSet(type, dataUrl);
+        await processSheet(type, dataUrl);
+      }
+      syncAllUI();
+      showToast('✨ PNG素材の読み込みが完了しました！');
+    }
+
+    function handleSingleUpload(type, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = async e => {
+        await dbSet(type, e.target.result);
+        await processSheet(type, e.target.result);
+        syncAllUI();
+        showToast('✨ 素材を透過＆保存しました！');
+      };
+      r.readAsDataURL(file);
+      input.value = '';
+    }
+
+    async function clearAssets() {
+      await dbClear();
+      assets.island = null;
+      assets.houses = { 1: null, 2: null, 3: null, 4: null };
+      assets.props = {};
+      document.getElementById('statusIsland').textContent = '未読み込み（内蔵SVGを表示中）';
+      document.getElementById('statusHouses').textContent = '未読み込み';
+      document.getElementById('statusProps').textContent = '未読み込み';
+      syncAllUI();
+      showToast('保存済みのPNG素材をクリアしました');
+    }
+
+    /* =========================================================================
+       5. STAGE RENDERING
+       ========================================================================= */
+    function getPos(key, def) {
+      return state.customPos[key] ? { ...def, ...state.customPos[key] } : def;
+    }
+
+    function renderStage() {
+      // Backdrop theme
+      const rect = document.getElementById('backdropRect');
+      rect.className = `backdrop-rect theme-${state.backdropTheme}`;
+
+      // White sticker outline
+      document.getElementById('islandStickerWrap').classList.toggle('has-outline', state.showOutline);
+
+      // Base island vs fallback SVG
+      const hasIsland = !!assets.island;
+      const baseImg = document.getElementById('islandBaseImg');
+      const fallbackSvg = document.getElementById('fallbackIslandSvg');
+      if (hasIsland) {
+        baseImg.src = assets.island;
+        baseImg.style.display = 'block';
+        fallbackSvg.style.display = 'none';
+      } else {
+        baseImg.style.display = 'none';
+        fallbackSvg.style.display = 'block';
+      }
+
+      // Render House + Placed Props
+      const layer = document.getElementById('spritesLayer');
+      layer.innerHTML = '';
+
+      const lv = state.houseLevel;
+      const hMeta = HOUSE_META[lv];
+      const hPos = getPos('house', { x: hMeta.x, y: hMeta.y, w: hMeta.w });
+      const houseSrc = assets.houses[lv];
+
+      if (houseSrc) {
+        const el = document.createElement('div');
+        el.className = 'iso-sprite';
+        el.style.left = `${hPos.x}%`;
+        el.style.top = `${hPos.y}%`;
+        el.style.width = `${hPos.w}%`;
+        el.style.zIndex = 14;
+        el.innerHTML = `<img src="${houseSrc}" alt="${hMeta.name}" />`;
+        el.onclick = () => showStageTip(`🏡 Lv.${lv} ${hMeta.name}`);
+        layer.appendChild(el);
+      }
+
+      state.placedProps.forEach(id => {
+        const meta = PROPS_META.find(p => p.id === id);
+        const src = assets.props[id];
+        if (!meta || !src) return;
+        const pos = getPos(id, { x: meta.x, y: meta.y, w: meta.w });
+        const el = document.createElement('div');
+        el.className = 'iso-sprite';
+        el.style.left = `${pos.x}%`;
+        el.style.top = `${pos.y}%`;
+        el.style.width = `${pos.w}%`;
+        el.style.zIndex = meta.z;
+        el.innerHTML = `<img src="${src}" alt="${meta.name}" />`;
+        el.onclick = () => showStageTip(`✨ ${meta.name}`);
+        layer.appendChild(el);
+      });
+
+      // Align SVG Smoke & Key with current house (or fallback cottage)
+      const smokeG = document.getElementById('svgSmokeGroup');
+      const keyG = document.getElementById('svgKeyGroup');
+      if (houseSrc) {
+        const dx = (hPos.x - hMeta.x) * 4;
+        const dy = (hPos.y - hMeta.y) * 3;
+        smokeG.setAttribute('transform', `translate(${(hMeta.smoke.x + dx).toFixed(1)}, ${(hMeta.smoke.y + dy).toFixed(1)})`);
+        keyG.setAttribute('transform', `translate(${(hMeta.key.x + dx).toFixed(1)}, ${(hMeta.key.y + dy).toFixed(1)})`);
+      } else {
+        smokeG.setAttribute('transform', 'translate(216, 72)');
+        keyG.setAttribute('transform', 'translate(194, 76)');
+      }
+
+      keyG.style.display = state.showKey ? 'block' : 'none';
+      document.getElementById('svgFxOverlay').classList.toggle('timer-running', timerRunning);
+
+      // Hide import banner once all 3 sheets are loaded
+      const allLoaded = !!assets.island && !!assets.houses[1] && !!assets.props.flowerbed;
+      document.getElementById('homeImportBanner').classList.toggle('hidden', allLoaded);
+    }
+
+    function showStageTip(text) {
+      const tip = document.getElementById('stageTooltip');
+      tip.textContent = text;
+      tip.classList.add('show');
+      clearTimeout(tip._t);
+      tip._t = setTimeout(() => tip.classList.remove('show'), 1800);
+    }
+
+    /* =========================================================================
+       6. SYNC ALL UI
+       ========================================================================= */
+    function syncAllUI() {
+      const lv = state.houseLevel;
+      document.getElementById('topLvPill').textContent = `LV.${lv}`;
+      document.getElementById('stageLvBadge').textContent = `LV.${lv}`;
+      document.querySelectorAll('.coin-val').forEach(el => el.textContent = state.coins.toLocaleString());
+      document.getElementById('homeTodayMin').textContent = state.todayMin;
+      document.getElementById('homeTotalMin').textContent = state.totalMin;
+      document.getElementById('homeHouseName').textContent = HOUSE_META[lv].name;
+
+      // Running card on Home
+      const runCard = document.getElementById('homeRunningCard');
+      runCard.classList.toggle('show', timerRunning);
+      document.getElementById('homeRunningCat').textContent = state.category;
+      document.getElementById('homeRunningClock').textContent = formatMMSS(timerRemain);
+
+      // Settings toggles
+      document.querySelectorAll('#themeSelector .theme-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.theme === state.backdropTheme);
+      });
+      const outBtn = document.getElementById('btnToggleOutline');
+      outBtn.textContent = state.showOutline ? 'ON' : 'OFF';
+      outBtn.classList.toggle('on', state.showOutline);
+
+      const keyBtn = document.getElementById('btnToggleKey');
+      keyBtn.textContent = state.showKey ? 'ON' : 'OFF';
+      keyBtn.classList.toggle('on', state.showKey);
+
+      renderStage();
+      renderGachaTab();
+      renderDecorateTab();
+      renderRecordsTab();
+      saveState();
+    }
+
+    /* =========================================================================
+       7. TIMER LOGIC
+       ========================================================================= */
+    function formatMMSS(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function calcReward(sec) {
+      if (sec <= 30) return { coins: 20, mins: 1 };
+      const mins = Math.round(sec / 60);
+      return { coins: mins * 2, mins };
+    }
+
+    function updateTimerView() {
+      document.getElementById('timerClock').textContent = formatMMSS(timerRemain);
+      const rw = calcReward(timerPreset);
+      document.getElementById('timerRewardHint').textContent = `完了で +${rw.coins}🪙`;
+      document.getElementById('timerStatusBadge').textContent = timerRunning ? '稼働中' : '待機中';
+      document.getElementById('btnTimerToggle').textContent = timerRunning ? '一時停止' : (timerRemain < timerPreset ? '再開する' : 'スタート');
+
+      const circum = 490.09;
+      const ratio = timerPreset > 0 ? timerRemain / timerPreset : 1;
+      document.getElementById('timerRing').style.strokeDashoffset = (circum * (1 - ratio)).toFixed(2);
+      syncAllUI();
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerId);
+        timerRunning = false;
+        updateTimerView();
+      } else {
+        if (timerRemain <= 0) timerRemain = timerPreset;
+        timerRunning = true;
+        updateTimerView();
+        timerId = setInterval(() => {
+          timerRemain -= 1;
+          updateTimerView();
+          if (timerRemain <= 0) finishTimer();
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerId);
+      timerRunning = false;
+      timerRemain = timerPreset;
+      updateTimerView();
+    }
+
+    function setPreset(sec, btn) {
+      if (timerRunning) {
+        showToast('一時停止してから時間を変更してください');
+        return;
+      }
+      document.querySelectorAll('#presetGroup .chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      timerPreset = sec;
+      timerRemain = sec;
+      updateTimerView();
+    }
+
+    function setCategory(cat, btn) {
+      document.querySelectorAll('#categoryGroup .chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.category = cat;
+      syncAllUI();
+    }
+
+    function finishTimer() {
+      clearInterval(timerId);
+      timerRunning = false;
+      const rw = calcReward(timerPreset);
+      timerRemain = timerPreset;
+      state.coins += rw.coins;
+      state.todayMin += rw.mins;
+      state.totalMin += rw.mins;
+      state.logs.unshift({
+        title: `${state.category}（${rw.mins}分）`,
+        detail: `集中完了 +${rw.coins}🪙`,
+        time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
+      });
+      updateTimerView();
+      showToast(`🎉 集中完了！+${rw.coins}🪙 獲得`);
+    }
+
+    /* =========================================================================
+       8. GACHA & HOUSE UPGRADE
+       ========================================================================= */
+    function renderGachaTab() {
+      const lv = state.houseLevel;
+      document.getElementById('upgradeLvText').textContent = `現在 Lv.${lv}`;
+      const grid = document.getElementById('houseUpgradeGrid');
+      grid.innerHTML = '';
+
+      for (let i = 1; i <= 4; i++) {
+        const meta = HOUSE_META[i];
+        const src = assets.houses[i];
+        const card = document.createElement('div');
+        card.className = `house-card ${i === lv ? 'current' : ''}`;
+        card.innerHTML = `
+          <div style="font-size:10px; font-weight:800; color:${i === lv ? 'var(--accent)' : 'var(--text-muted)'};">Lv.${i}</div>
+          <div class="house-thumb">${src ? `<img src="${src}" alt="${meta.name}" />` : '<span style="font-size:26px;">🏡</span>'}</div>
+          <div style="font-size:11px; font-weight:800;">${meta.name}</div>
+        `;
+        grid.appendChild(card);
+      }
+
+      const btn = document.getElementById('btnUpgradeHouse');
+      if (lv >= 4) {
+        btn.disabled = true;
+        btn.textContent = '✨ 最大レベル（Lv.4）達成済み';
+      } else {
+        btn.disabled = false;
+        btn.textContent = `🔨 ${HOUSE_META[lv].cost}コインで Lv.${lv + 1} に増築する`;
+      }
+    }
+
+    function upgradeHouse() {
+      const lv = state.houseLevel;
+      if (lv >= 4) return;
+      const cost = HOUSE_META[lv].cost;
+      if (state.coins < cost) {
+        showToast(`コインが足りません（${cost}🪙必要です）`);
+        return;
+      }
+      state.coins -= cost;
+      state.houseLevel = lv + 1;
+      const next = HOUSE_META[state.houseLevel];
+      state.logs.unshift({
+        title: `おうち増築：Lv.${state.houseLevel}`,
+        detail: `${next.name} (-${cost}🪙)`,
+        time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
+      });
+      syncAllUI();
+      const src = assets.houses[state.houseLevel];
+      openModal('HOUSE UPGRADE!', `Lv.${state.houseLevel} ${next.name}`, 'おうちが立派に増築されました！ホームで眺めてみましょう。', src ? `<img src="${src}" />` : '<span style="font-size:40px;">🏡</span>');
+    }
+
+    function pullGacha() {
+      if (state.coins < 50) {
+        showToast('コインが足りません（50🪙必要です）');
+        return;
+      }
+      const btn = document.getElementById('btnPullGacha');
+      const cap = document.getElementById('gachaCapsule');
+      btn.disabled = true;
+      cap.classList.add('shaking');
+      state.coins -= 50;
+      syncAllUI();
+
+      setTimeout(() => {
+        cap.classList.remove('shaking');
+        btn.disabled = false;
+        const won = PROPS_META[Math.floor(Math.random() * PROPS_META.length)];
+        const isNew = !state.unlockedProps.includes(won.id);
+        if (isNew) {
+          state.unlockedProps.push(won.id);
+          if (!state.placedProps.includes(won.id)) state.placedProps.push(won.id);
+        } else {
+          state.coins += 15;
+        }
+        state.logs.unshift({
+          title: `ガチャ：${won.name}`,
+          detail: isNew ? 'NEW! 村に自動配置しました' : '重複ボーナス +15🪙',
+          time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
+        });
+        syncAllUI();
+        const src = assets.props[won.id];
+        openModal(
+          isNew ? 'NEW ITEM!' : '重複ボーナス +15🪙',
+          won.name,
+          isNew ? 'さっそく村に配置しました！「もようがえ」で位置調整やON/OFFができます。' : 'すでに持っているアイテムのため、15コインを還元しました。',
+          src ? `<img src="${src}" />` : '<span style="font-size:40px;">🎁</span>'
+        );
+      }, 650);
+    }
+
+    /* =========================================================================
+       9. DECORATE TAB
+       ========================================================================= */
+    function renderDecorateTab() {
+      document.getElementById('unlockedBadge').textContent = `所持 ${state.unlockedProps.length} / ${PROPS_META.length}`;
+      const grid = document.getElementById('decoratePropGrid');
+      grid.innerHTML = '';
+
+      PROPS_META.forEach(p => {
+        const owned = state.unlockedProps.includes(p.id);
+        const placed = state.placedProps.includes(p.id);
+        const src = assets.props[p.id];
+        const card = document.createElement('div');
+        card.className = 'prop-card';
+        card.innerHTML = `
+          <div class="prop-thumb">${src ? `<img src="${src}" class="${owned ? '' : 'locked'}" />` : '<span>🌿</span>'}</div>
+          <div style="font-size:11px; font-weight:800;">${p.name}</div>
+          ${owned
+            ? `<button class="toggle-pill ${placed ? 'on' : ''}" style="width:100%;">${placed ? '表示中 (ON)' : 'しまう (OFF)'}</button>`
+            : `<span style="font-size:10px; color:var(--text-muted);">ガチャで入手</span>`
+          }
+        `;
+        if (owned) {
+          card.querySelector('button').onclick = () => {
+            if (placed) state.placedProps = state.placedProps.filter(id => id !== p.id);
+            else state.placedProps.push(p.id);
+            syncAllUI();
+          };
+        }
+        grid.appendChild(card);
+      });
+
+      const sel = document.getElementById('adjustSelect');
+      const prev = sel.value || 'house';
+      sel.innerHTML = `<option value="house">🏡 おうち（現在 Lv.${state.houseLevel}）</option>`;
+      state.placedProps.forEach(id => {
+        const p = PROPS_META.find(item => item.id === id);
+        if (p) sel.innerHTML += `<option value="${p.id}">✨ ${p.name}</option>`;
+      });
+      sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'house';
+      syncSliders();
+    }
+
+    function syncSliders() {
+      const key = document.getElementById('adjustSelect').value || 'house';
+      const def = key === 'house' ? HOUSE_META[state.houseLevel] : PROPS_META.find(p => p.id === key);
+      if (!def) return;
+      const pos = getPos(key, { x: def.x, y: def.y, w: def.w });
+      document.getElementById('rangeX').value = pos.x;
+      document.getElementById('rangeY').value = pos.y;
+      document.getElementById('rangeW').value = pos.w;
+      document.getElementById('lblX').textContent = `${pos.x}%`;
+      document.getElementById('lblY').textContent = `${pos.y}%`;
+      document.getElementById('lblW').textContent = `${pos.w}%`;
+    }
+
+    function applySlider() {
+      const key = document.getElementById('adjustSelect').value || 'house';
+      const x = parseFloat(document.getElementById('rangeX').value);
+      const y = parseFloat(document.getElementById('rangeY').value);
+      const w = parseFloat(document.getElementById('rangeW').value);
+      state.customPos[key] = { x, y, w };
+      document.getElementById('lblX').textContent = `${x}%`;
+      document.getElementById('lblY').textContent = `${y}%`;
+      document.getElementById('lblW').textContent = `${w}%`;
+      renderStage();
+      saveState();
+    }
+
+    function resetPositions() {
+      state.customPos = {};
+      syncAllUI();
+      showToast('配置を初期位置に戻しました');
+    }
+
+    /* =========================================================================
+       10. RECORDS, SETTINGS & DEBUG
+       ========================================================================= */
+    function renderRecordsTab() {
+      // Extracted thumbnails
+      const gal = document.getElementById('assetThumbGallery');
+      const items = [];
+      if (assets.island) items.push({ label: 'ベース島', src: assets.island });
+      for (let i = 1; i <= 4; i++) if (assets.houses[i]) items.push({ label: `Lv.${i}`, src: assets.houses[i] });
+      PROPS_META.forEach(p => { if (assets.props[p.id]) items.push({ label: p.name, src: assets.props[p.id] }); });
+
+      gal.innerHTML = items.map(it => `
+        <div class="thumb-item">
+          <img src="${it.src}" alt="${it.label}" />
+          <span>${it.label}</span>
+        </div>
+      `).join('');
+
+      // Session logs
+      const list = document.getElementById('sessionLogList');
+      if (!state.logs.length) {
+        list.innerHTML = '<div style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">まだログがありません</div>';
+      } else {
+        list.innerHTML = state.logs.slice(0, 20).map(l => `
+          <div class="log-row">
+            <div>
+              <div style="font-size:12px; font-weight:800;">${l.title}</div>
+              <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">${l.detail}</div>
+            </div>
+            <span style="font-size:10px; font-weight:700; color:#9AA3AB;">${l.time}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function setBackdropTheme(theme) {
+      state.backdropTheme = theme;
+      syncAllUI();
+    }
+
+    function toggleOutline() {
+      state.showOutline = !state.showOutline;
+      syncAllUI();
+    }
+
+    function toggleKey() {
+      state.showKey = !state.showKey;
+      syncAllUI();
+    }
+
+    function setHouseLevel(lv) {
+      state.houseLevel = lv;
+      syncAllUI();
+      showToast(`おうちを Lv.${lv} に切り替えました`);
+    }
+
+    function addCoins(amount) {
+      state.coins += amount;
+      syncAllUI();
+      showToast(`🪙 +${amount}コインを追加しました`);
+    }
+
+    function unlockAllProps() {
+      PROPS_META.forEach(p => {
+        if (!state.unlockedProps.includes(p.id)) state.unlockedProps.push(p.id);
+        if (!state.placedProps.includes(p.id)) state.placedProps.push(p.id);
+      });
+      syncAllUI();
+      showToast('🎁 全8種の小物をアンロック＆配置しました！');
+    }
+
+    function resetAllData() {
+      state = defaultState();
+      resetTimer();
+      syncAllUI();
+      showToast('ゲームデータを初期化しました');
+    }
+
+    /* =========================================================================
+       11. NAVIGATION, MODAL, TOAST & INIT
+       ========================================================================= */
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${tab}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('mainScroll').scrollTop = 0;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._id);
+      t._id = setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    function openModal(badge, title, desc, visualHtml) {
+      document.getElementById('modalBadge').textContent = badge;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('modalVisual').innerHTML = visualHtml;
+      document.getElementById('resultModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('resultModal').classList.remove('open');
+    }
+
+    // Drag & Drop on stage
+    const stageEl = document.getElementById('stageCard');
+    stageEl.addEventListener('dragover', e => { e.preventDefault(); stageEl.classList.add('drag-over'); });
+    stageEl.addEventListener('dragleave', () => stageEl.classList.remove('drag-over'));
+    stageEl.addEventListener('drop', e => {
+      e.preventDefault();
+      stageEl.classList.remove('drag-over');
+      if (e.dataTransfer && e.dataTransfer.files.length) handleMultiUpload(e.dataTransfer.files);
+    });
+
+    window.onload = async function () {
+      const [sIsland, sHouses, sProps] = await Promise.all([dbGet('island'), dbGet('houses'), dbGet('props')]);
+      if (sIsland) await processSheet('island', sIsland);
+      if (sHouses) await processSheet('houses', sHouses);
+      if (sProps)  await processSheet('props', sProps);
+      updateTimerView();
+      syncAllUI();
+    };
+  </script>
+</body>
+</html>
