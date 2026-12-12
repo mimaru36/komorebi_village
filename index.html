@@ -6,7 +6,7 @@
   <title>こもれび村 (Komorebi Village)</title>
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & RESET (100% Pure Vanilla CSS)
+       1. DESIGN TOKENS & RESET (100% Pure Vanilla CSS, Zero External Deps)
        ========================================================================= */
     :root {
       --outer-bg: #C6D1BA;
@@ -22,6 +22,7 @@
       --gold-bg: #FEF5DA;
       --gold-text: #B4711C;
       --green-accent: #77B75B;
+      --danger: #C94B3C;
     }
 
     *, *::before, *::after {
@@ -49,6 +50,13 @@
 
     button, input, select {
       font-family: inherit;
+    }
+
+    /* Inline SVG Icon Alignment */
+    .ic {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
     }
 
     /* =========================================================================
@@ -89,6 +97,12 @@
       z-index: 20;
     }
 
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .top-title {
       margin: 0;
       font-size: 18px;
@@ -122,7 +136,7 @@
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     /* Scrollable Main Area */
@@ -133,7 +147,6 @@
       -webkit-overflow-scrolling: touch;
       background: var(--surface);
     }
-
     .main-scroll::-webkit-scrollbar { width: 0; height: 0; }
 
     .tab-panel { display: none; padding-bottom: 24px; }
@@ -189,30 +202,13 @@
     .nav-btn.active .nav-dot { opacity: 1; transform: scale(1); }
 
     /* =========================================================================
-       3. TIME-OF-DAY BACKDROP & FLOATING ISOMETRIC ISLAND STAGE
+       3. TIME-OF-DAY BACKDROP & POP-OUT ISOMETRIC ISLAND STAGE
        ========================================================================= */
     .stage-card {
       background: #FFFFFF;
       padding: 18px 14px 12px;
       position: relative;
       user-select: none;
-    }
-
-    .stage-card.drag-over::after {
-      content: "ここに3枚のPNG素材をドロップ！";
-      position: absolute;
-      inset: 8px;
-      border-radius: 22px;
-      border: 2.5px dashed var(--accent);
-      background: rgba(255, 255, 255, 0.92);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--accent);
-      z-index: 60;
-      pointer-events: none;
     }
 
     /* Rounded Rectangle Backdrop Panel BEHIND the middle of the island */
@@ -242,7 +238,6 @@
       background: linear-gradient(180deg, #35394D 0%, #464B60 100%);
     }
 
-    /* Sky Celestial Elements (Sun / Moon / Stars) */
     .sky-celestial {
       position: absolute;
       inset: 0;
@@ -255,7 +250,6 @@
       0%, 100% { opacity: 0.25; transform: scale(0.85); }
       50% { opacity: 0.95; transform: scale(1.15); }
     }
-
     .sky-star {
       transform-box: fill-box;
       transform-origin: center;
@@ -264,12 +258,11 @@
     .sky-star.s2 { animation-delay: -0.9s; animation-duration: 3.4s; }
     .sky-star.s3 { animation-delay: -1.7s; animation-duration: 2.3s; }
 
-    /* Drifting Stylized Flat Rounded-Bar Clouds (Left -> Right) */
+    /* Drifting Stylized Flat Rounded-Bar Clouds (Left -> Right, Seamless) */
     @keyframes cloudDrift {
       0%   { transform: translateX(-130px); }
       100% { transform: translateX(430px); }
     }
-
     .cloud-svg {
       position: absolute;
       left: 0;
@@ -277,7 +270,6 @@
       will-change: transform;
       animation: cloudDrift linear infinite;
     }
-
     .cloud-a { top: 16px; width: 96px; animation-duration: 32s; animation-delay: -5s; }
     .cloud-b { top: 54px; width: 72px; animation-duration: 44s; animation-delay: -22s; }
     .cloud-c { top: 92px; width: 84px; animation-duration: 52s; animation-delay: -36s; }
@@ -287,14 +279,12 @@
     .backdrop-rect.tod-evening .cloud-path { fill: rgba(255, 224, 200, 0.56); }
     .backdrop-rect.tod-night   .cloud-path { fill: rgba(220, 230, 255, 0.14); }
 
-    /* Corner Time-of-Day Pill (Tappable to cycle) & Labels */
-    .tod-badge-btn {
+    /* Stage Corner Floating Pills */
+    .stage-pill-btn {
       position: absolute;
-      top: 10px;
-      right: 16px;
       z-index: 25;
       border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--text-main);
       font-size: 11px;
       font-weight: 800;
@@ -303,35 +293,21 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-      transition: transform 0.14s ease;
+      transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease;
     }
+    .stage-pill-btn:active { transform: scale(0.95); }
 
-    .tod-badge-btn:active { transform: scale(0.95); }
-
-    /* Season Pill Button (Tappable to cycle Auto 3h / Spring / Summer / Autumn / Winter) */
-    .season-badge-btn {
-      position: absolute;
-      top: 44px;
-      right: 16px;
-      z-index: 25;
-      border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--text-main);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-      transition: transform 0.14s ease;
+    .edit-mode-btn { top: 10px; left: 16px; z-index: 26; }
+    .edit-mode-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(242, 125, 82, 0.32);
     }
-
-    .season-badge-btn:active { transform: scale(0.95); }
+    .tod-badge-btn { top: 10px; right: 16px; }
+    .season-badge-btn { top: 44px; right: 16px; padding: 4px 11px; }
 
     /* Seasonal Falling Particle SVG Overlay */
     .season-particles-svg {
@@ -350,68 +326,22 @@
       85%  { opacity: 0.85; }
       100% { transform: translate(28px, 240px) rotate(220deg); opacity: 0; }
     }
-
     @keyframes snowFall {
       0%   { transform: translate(0px, -14px); opacity: 0; }
       15%  { opacity: 0.95; }
       85%  { opacity: 0.9; }
       100% { transform: translate(-14px, 245px); opacity: 0; }
     }
-
     @keyframes summerSparkle {
       0%, 100% { transform: scale(0.4); opacity: 0.15; }
       50%      { transform: scale(1.15); opacity: 0.9; }
     }
+    .season-petal { transform-box: fill-box; transform-origin: center; animation: petalFall 6.5s linear infinite; }
+    .season-snow { animation: snowFall 7.2s linear infinite; }
+    .season-sparkle { transform-box: fill-box; transform-origin: center; animation: summerSparkle 3.2s ease-in-out infinite; }
 
-    .season-petal {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: petalFall 6.5s linear infinite;
-    }
-
-    .season-snow {
-      animation: snowFall 7.2s linear infinite;
-    }
-
-    .season-sparkle {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: summerSparkle 3.2s ease-in-out infinite;
-    }
-
-    /* Top-Left Edit Mode Toggle Button */
-    .edit-mode-btn {
-      position: absolute;
-      top: 10px;
-      left: 16px;
-      z-index: 26;
-      border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--text-main);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-      transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease;
-    }
-
-    .edit-mode-btn:active { transform: scale(0.95); }
-    .edit-mode-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(242, 125, 82, 0.32);
-    }
-
-    .stage-card.edit-mode {
-      padding-bottom: 10px;
-    }
-
+    /* Edit Mode States */
+    .stage-card.edit-mode { padding-bottom: 10px; }
     .stage-card.edit-mode .island-viewport {
       touch-action: none;
       outline: 2px dashed rgba(242, 125, 82, 0.55);
@@ -426,7 +356,7 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 28;
-      background: rgba(37, 48, 58, 0.86);
+      background: rgba(37, 48, 58, 0.88);
       color: #FFFFFF;
       font-size: 10px;
       font-weight: 800;
@@ -435,21 +365,16 @@
       white-space: nowrap;
       pointer-events: none;
     }
-
     .stage-card.edit-mode .edit-hint-pill { display: block; }
     .stage-card.edit-mode .stage-label-bottom { opacity: 0.25; }
 
-    /* Draggable & Selected Visual Feedback */
     .stage-card.edit-mode .iso-sprite,
     .stage-card.edit-mode .house-wrapper {
       touch-action: none;
       cursor: grab;
     }
-
     .stage-card.edit-mode .iso-sprite:active,
-    .stage-card.edit-mode .house-wrapper:active {
-      cursor: grabbing;
-    }
+    .stage-card.edit-mode .house-wrapper:active { cursor: grabbing; }
 
     .edit-selected {
       outline: 2.5px solid var(--accent) !important;
@@ -485,27 +410,25 @@
       border-radius: 50%;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
       cursor: grab;
       touch-action: none;
       z-index: 45;
       transition: transform 0.12s ease, box-shadow 0.15s ease;
     }
-
     .stage-card.edit-mode .house-handle { display: flex; }
 
     .house-handle.key-handle {
-      background: rgba(254, 245, 218, 0.92);
+      background: rgba(254, 245, 218, 0.94);
       border: 2px solid #E2A933;
+      color: #B4711C;
       box-shadow: 0 0 10px rgba(248, 210, 100, 0.75);
     }
-
     .house-handle.smoke-handle {
-      background: rgba(255, 255, 255, 0.85);
-      border: 2px dashed #8B97A4;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px dashed #7D8B99;
+      color: #5C6B78;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
-
     .house-handle.selected {
       border-color: var(--accent);
       border-style: solid;
@@ -513,7 +436,7 @@
       transform: translate(-50%, -50%) scale(1.12);
     }
 
-    /* Water Shimmer SVG Overlay */
+    /* Water Shimmer Overlay */
     .water-shimmer-svg {
       position: absolute;
       inset: 0;
@@ -522,191 +445,13 @@
       pointer-events: none;
       z-index: 4;
     }
-
     @keyframes waterPulse {
       0%, 100% { opacity: 0.25; transform: translateY(0px); }
       50% { opacity: 0.8; transform: translateY(2px); }
     }
-
-    .water-glint {
-      animation: waterPulse 2.4s ease-in-out infinite;
-    }
+    .water-glint { animation: waterPulse 2.4s ease-in-out infinite; }
     .water-glint.g2 { animation-delay: -0.8s; animation-duration: 2.9s; }
     .water-glint.g3 { animation-delay: -1.6s; animation-duration: 2.1s; }
-
-    /* Compact Live Edit Dock (Below Stage) */
-    .live-edit-dock {
-      display: none;
-      margin: 0 14px 12px;
-      padding: 12px 14px;
-      background: var(--surface-soft);
-      border: 1.5px solid #E5E9E2;
-      border-radius: 22px;
-      box-shadow: 0 8px 20px rgba(37, 48, 58, 0.06);
-    }
-
-    .live-edit-dock.active { display: block; }
-
-    .dock-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .dock-target-pills {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-      scrollbar-width: none;
-    }
-    .dock-target-pills::-webkit-scrollbar { display: none; }
-
-    .dock-pill {
-      flex-shrink: 0;
-      border: 1px solid var(--border-soft);
-      background: #FFFFFF;
-      color: var(--text-main);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .dock-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .dock-scale-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .dock-step-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--border-soft);
-      background: #FFFFFF;
-      color: var(--text-main);
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .dock-controls-grid {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .dpad-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 30px);
-      grid-template-rows: repeat(3, 28px);
-      gap: 3px;
-      flex-shrink: 0;
-    }
-
-    .dpad-btn {
-      border: 1px solid var(--border-soft);
-      background: #FFFFFF;
-      color: var(--text-main);
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-    }
-    .dpad-btn:active { background: var(--accent-soft); color: var(--accent-dark); }
-
-    .dock-actions-wrap {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .dock-act-btn {
-      border: 1px solid var(--border-soft);
-      background: #FFFFFF;
-      color: var(--text-main);
-      border-radius: 10px;
-      padding: 7px 6px;
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-    .dock-act-btn:active { background: var(--accent-soft); }
-    .dock-act-btn.danger { color: #C94B3C; }
-
-    .dock-tray-label {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .dock-item-tray {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .dock-item-tray::-webkit-scrollbar { display: none; }
-
-    .tray-chip {
-      flex-shrink: 0;
-      width: 64px;
-      background: #FFFFFF;
-      border: 1.5px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 6px 4px;
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-    .tray-chip.placed {
-      border-color: var(--green-accent);
-      background: #F3FAF0;
-    }
-    .tray-chip img {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-    }
-    .tray-chip span {
-      font-size: 9px;
-      font-weight: 800;
-      color: var(--text-main);
-      width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
 
     .stage-label-bottom {
       position: absolute;
@@ -719,7 +464,6 @@
       gap: 2px;
       pointer-events: none;
     }
-
     .stage-badge-lv {
       background: #3A3F52;
       color: #FFFFFF;
@@ -729,7 +473,6 @@
       border-radius: 5px;
       letter-spacing: 0.06em;
     }
-
     .stage-badge-title {
       font-size: 13px;
       font-weight: 900;
@@ -738,21 +481,6 @@
       line-height: 1.1;
     }
 
-    .tap-mode-banner {
-      display: none;
-      margin: 0 14px 8px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      border: 1.5px solid var(--accent);
-      color: var(--accent-dark);
-      font-size: 11px;
-      font-weight: 800;
-      text-align: center;
-    }
-
-    .tap-mode-banner.active { display: block; }
-
     /* Pop-Out Isometric Island Viewport */
     .island-viewport {
       position: relative;
@@ -760,12 +488,10 @@
       width: 100%;
       aspect-ratio: 4 / 3;
     }
-
     .island-sticker-wrap {
       position: absolute;
       inset: 0;
     }
-
     .island-sticker-wrap.has-outline {
       filter:
         drop-shadow(2.5px 0 0 #FFFFFF)
@@ -800,7 +526,6 @@
       pointer-events: auto;
       cursor: pointer;
     }
-
     .iso-sprite img {
       display: block;
       width: 100%;
@@ -808,7 +533,7 @@
       pointer-events: none;
     }
 
-    /* House Wrapper: Holds House PNG + House-Relative SVG Overlay (NEVER misaligns!) */
+    /* House Wrapper: Holds House PNG + House-Relative SVG Overlay */
     .house-wrapper {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -816,14 +541,12 @@
       pointer-events: auto;
       cursor: pointer;
     }
-
     .house-wrapper.tap-placing {
       cursor: crosshair;
       outline: 2px dashed var(--accent);
       outline-offset: 4px;
       border-radius: 10px;
     }
-
     .house-wrapper img,
     .house-wrapper .fallback-house-svg {
       display: block;
@@ -832,7 +555,6 @@
       pointer-events: none;
     }
 
-    /* House-Local SVG Overlay (exact 0..100% coordinate space of the house box) */
     .house-svg-overlay {
       position: absolute;
       inset: 0;
@@ -850,7 +572,6 @@
       68%  { transform: translate(4px, -18px) scale(1.22); opacity: 0.5; }
       100% { transform: translate(6.5px, -30px) scale(1.55); opacity: 0; }
     }
-
     .smoke-circle {
       fill: rgba(215, 222, 230, 0.42);
       stroke: none;
@@ -868,7 +589,7 @@
     .house-svg-overlay.timer-running .smoke-3 { animation-delay: -1.2s; }
     .house-svg-overlay.timer-running .smoke-4 { animation-delay: -1.8s; }
 
-    /* Golden-yellow Roof Wind-Up Key Rotation (scaleX 3D-like spin) */
+    /* Golden-yellow Roof Wind-Up Key Rotation */
     @keyframes keySpin {
       0%   { transform: scaleX(1); }
       25%  { transform: scaleX(0.14); }
@@ -876,16 +597,12 @@
       75%  { transform: scaleX(-0.14); }
       100% { transform: scaleX(1); }
     }
-
     .key-head-spin {
       transform-box: fill-box;
       transform-origin: center;
       animation: keySpin 4.8s linear infinite;
     }
-
-    .house-svg-overlay.timer-running .key-head-spin {
-      animation-duration: 1.3s;
-    }
+    .house-svg-overlay.timer-running .key-head-spin { animation-duration: 1.3s; }
 
     /* Stage Tooltip */
     .stage-tooltip {
@@ -904,11 +621,195 @@
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
-
     .stage-tooltip.show { opacity: 1; transform: translateY(0); }
 
     /* =========================================================================
-       4. SHARED CARDS, BUTTONS, CHIPS & FORMS
+       4. LIVE TOUCH EDIT DOCK
+       ========================================================================= */
+    .live-edit-dock {
+      display: none;
+      margin: 0 14px 12px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1.5px solid #E5E9E2;
+      border-radius: 22px;
+      box-shadow: 0 8px 20px rgba(37, 48, 58, 0.06);
+    }
+    .live-edit-dock.active { display: block; }
+
+    .dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dock-target-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .dock-target-pills::-webkit-scrollbar { display: none; }
+
+    .dock-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dock-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .dock-scale-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dock-step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dock-controls-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 30px);
+      grid-template-rows: repeat(3, 28px);
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .dpad-btn {
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .dpad-btn:active { background: var(--accent-soft); color: var(--accent-dark); }
+
+    .dock-actions-wrap {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .dock-act-btn {
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .dock-act-btn:active { background: var(--accent-soft); }
+    .dock-act-btn.danger { color: var(--danger); }
+
+    .dock-tray-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dock-item-tray {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .dock-item-tray::-webkit-scrollbar { display: none; }
+
+    .tray-chip {
+      flex-shrink: 0;
+      width: 66px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .tray-chip.placed { border-color: var(--green-accent); background: #F3FAF0; }
+    .tray-chip img { width: 34px; height: 34px; object-fit: contain; }
+    .tray-chip span {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--text-main);
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tap-mode-banner {
+      display: none;
+      margin: 0 14px 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .tap-mode-banner.active { display: block; }
+
+    /* =========================================================================
+       5. SHARED CARDS, BUTTONS, CHIPS & FORMS
        ========================================================================= */
     .home-body {
       padding: 6px 18px 20px;
@@ -916,20 +817,6 @@
       flex-direction: column;
       gap: 14px;
     }
-
-    .import-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--accent-soft);
-      border: 1.5px dashed #F4B396;
-      border-radius: 16px;
-      padding: 10px 14px;
-      cursor: pointer;
-    }
-
-    .import-banner.hidden { display: none; }
 
     .metrics-grid {
       display: grid;
@@ -943,20 +830,24 @@
       padding: 14px;
       border: 1px solid var(--border-soft);
     }
+    .metric-card.tint { background: var(--surface-tint); border-color: #E2ECEE; }
 
-    .metric-card.tint {
-      background: var(--surface-tint);
-      border-color: #E2ECEE;
+    .metric-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
-
-    .metric-label { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
     .metric-value { font-size: 22px; font-weight: 800; color: var(--text-main); line-height: 1.15; }
     .metric-sub   { font-size: 10px; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
 
-    .action-row {
+    .action-row-2 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .pill-btn {
@@ -964,19 +855,17 @@
       background: var(--surface-soft);
       color: var(--text-main);
       border-radius: 999px;
-      padding: 11px 6px;
-      font-size: 11px;
+      padding: 12px 10px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 6px;
       transition: transform 0.14s ease;
     }
-
     .pill-btn:active { transform: scale(0.96); }
-
     .pill-btn.primary {
       background: var(--accent);
       border-color: var(--accent);
@@ -990,14 +879,17 @@
       background: var(--accent);
       color: #FFFFFF;
       border-radius: 999px;
-      padding: 13px 16px;
+      padding: 12px 16px;
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       box-shadow: 0 6px 16px rgba(242, 125, 82, 0.25);
       transition: transform 0.14s ease, background 0.14s ease;
     }
-
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-primary:active { transform: scale(0.97); }
     .btn-primary:disabled { opacity: 0.45; box-shadow: none; cursor: not-allowed; }
@@ -1011,8 +903,11 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
-
     .btn-soft.active-accent {
       background: var(--accent-soft);
       border-color: var(--accent);
@@ -1026,7 +921,6 @@
       padding: 16px;
       margin-bottom: 14px;
     }
-
     .card-box.tint { background: var(--surface-tint); border-color: #E2ECEE; }
     .card-box.gold { background: var(--gold-bg); border-color: #F4E0AE; }
 
@@ -1034,11 +928,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
-    .section-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--text-main); }
-    .section-sub   { margin: 0 0 10px; font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .section-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-sub {
+      margin: 0 0 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
 
     .running-card {
       background: #3A3F52;
@@ -1050,8 +958,51 @@
       justify-content: space-between;
       cursor: pointer;
     }
-
     .running-card.show { display: flex; }
+
+    /* Home Saving Quick Grid */
+    .saving-quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .saving-chip {
+      background: #FFFFFF;
+      border: 1px solid #EFE0B8;
+      border-radius: 16px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .saving-chip:active { transform: scale(0.96); border-color: var(--accent); }
+
+    .saving-chip-ic {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--gold-bg);
+      color: var(--gold-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .saving-total-pill {
+      background: #FFFFFF;
+      color: var(--gold-text);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #EFE0B8;
+    }
 
     .chip-row {
       display: flex;
@@ -1071,9 +1022,11 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
-      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
-
     .chip-btn.active {
       background: var(--text-main);
       border-color: var(--text-main);
@@ -1081,7 +1034,7 @@
     }
 
     /* =========================================================================
-       5. TIMER, GACHA, DECORATE & RECORDS SPECIFIC
+       6. TIMER, GACHA, DECORATE & SETTINGS/ASSETS
        ========================================================================= */
     .timer-ring-wrap {
       position: relative;
@@ -1092,7 +1045,6 @@
       align-items: center;
       justify-content: center;
     }
-
     .timer-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
     .timer-center {
       position: absolute;
@@ -1102,7 +1054,6 @@
       align-items: center;
       justify-content: center;
     }
-
     .timer-clock { font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
     .timer-meta  { font-size: 11px; font-weight: 700; color: var(--accent); margin-top: 4px; }
 
@@ -1124,7 +1075,6 @@
       align-items: center;
       gap: 6px;
     }
-
     .house-card.current { border-color: var(--accent); background: var(--accent-soft); }
 
     .house-thumb, .prop-thumb {
@@ -1137,23 +1087,20 @@
       justify-content: center;
       padding: 6px;
     }
-
     .house-thumb img, .prop-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .prop-thumb img.locked { opacity: 0.25; filter: grayscale(1); }
 
     .gacha-capsule {
-      width: 70px;
-      height: 70px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       background: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
       margin: 0 auto 10px;
       box-shadow: 0 6px 14px rgba(180, 113, 28, 0.12);
     }
-
     @keyframes shakeCapsule {
       0%, 100% { transform: rotate(0deg) scale(1); }
       25% { transform: rotate(-14deg) scale(1.06); }
@@ -1184,6 +1131,7 @@
       color: var(--text-main);
       outline: none;
     }
+    .text-input:focus { border-color: var(--accent); }
 
     .toggle-row {
       display: flex;
@@ -1210,6 +1158,26 @@
     }
     .toggle-pill.on { background: var(--accent); color: #FFFFFF; }
 
+    /* Dedicated Dropzone inside Settings & Assets Tab */
+    .asset-dropzone {
+      border: 2px dashed #C7D4D8;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: center;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .asset-dropzone.drag-over {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     .asset-slot {
       background: #FFFFFF;
       border: 1px solid var(--border-soft);
@@ -1220,6 +1188,12 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 8px;
+    }
+    .asset-slot-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
 
     .upload-label {
@@ -1240,7 +1214,6 @@
       gap: 8px;
       margin-top: 10px;
     }
-
     .thumb-item {
       background: #FFFFFF;
       border: 1px solid var(--border-soft);
@@ -1248,7 +1221,6 @@
       padding: 6px 4px;
       text-align: center;
     }
-
     .thumb-item img {
       width: 42px;
       height: 42px;
@@ -1256,7 +1228,6 @@
       display: block;
       margin: 0 auto 4px;
     }
-
     .thumb-item span {
       display: block;
       font-size: 9px;
@@ -1277,6 +1248,23 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 8px;
+    }
+    .log-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .log-ic-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     /* Toast & Modal */
@@ -1346,10 +1334,22 @@
          TOP BAR
          ======================================================================= -->
     <header class="top-bar">
-      <h1 class="top-title">こもれび村</h1>
+      <div class="top-brand">
+        <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M3 11L12 4L21 11V20C21 20.55 20.55 21 20 21H4C3.45 21 3 20.55 3 20V11Z" fill="#FFF1EB" stroke="#F27D52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 21V14H15V21" stroke="#F27D52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1 class="top-title">こもれび村</h1>
+      </div>
       <div class="top-badges">
         <span id="topLvPill" class="pill-lv">LV.1</span>
-        <span class="pill-coin">🪙 <span class="coin-val">200</span></span>
+        <span class="pill-coin">
+          <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.5" fill="#F8D264" stroke="#C98A1F" stroke-width="2"/>
+            <circle cx="12" cy="12" r="5" fill="none" stroke="#FFF4C2" stroke-width="1.6"/>
+          </svg>
+          <span class="coin-val">200</span>
+        </span>
       </div>
     </header>
 
@@ -1359,19 +1359,18 @@
     <main id="mainScroll" class="main-scroll">
 
       <!-- =====================================================================
-           SHARED STAGE (Visible on Home & Decorate tabs for live adjustment!)
+           SHARED STAGE (Visible on Home & Decorate tabs — Clean, No Upload UI!)
            ===================================================================== -->
       <div id="stageHost">
         <div id="stageCard" class="stage-card">
-          <button id="editModeBtn" class="edit-mode-btn" onclick="toggleEditMode()">✏️ へんしゅう</button>
-          <button id="todBadgeBtn" class="tod-badge-btn" onclick="cycleTimeOfDay()" title="タップで時間帯プレビュー切替">🌙 夜</button>
-          <button id="seasonBadgeBtn" class="season-badge-btn" onclick="cycleSeasonMode()" title="タップで季節プレビュー切替">🌸 春 (自動)</button>
+          <button id="editModeBtn" class="stage-pill-btn edit-mode-btn" onclick="toggleEditMode()"></button>
+          <button id="todBadgeBtn" class="stage-pill-btn tod-badge-btn" onclick="cycleTimeOfDay()" title="タップで時間帯プレビュー切替"></button>
+          <button id="seasonBadgeBtn" class="stage-pill-btn season-badge-btn" onclick="cycleSeasonMode()" title="タップで季節プレビュー切替"></button>
           <div id="stageTooltip" class="stage-tooltip"></div>
           <div class="edit-hint-pill">タップで選択・ドラッグで移動（2本指で拡縮）</div>
 
           <!-- Horizontal Rounded Rectangle Backdrop Panel -->
           <div id="backdropRect" class="backdrop-rect tod-day">
-            <!-- Celestial SVG (Sun / Moon / Stars) -->
             <svg id="skyCelestialSvg" class="sky-celestial" viewBox="0 0 380 180" preserveAspectRatio="xMidYMid slice"></svg>
 
             <!-- Stylized Flat Rounded-Bar Clouds Drifting Left -> Right -->
@@ -1404,7 +1403,6 @@
                 <ellipse cx="122" cy="152" rx="10" ry="5" fill="#E6DEC8"/>
               </svg>
 
-              <!-- Loaded Base Island PNG -->
               <img id="islandBaseImg" class="island-base-img" style="display:none;" alt="こもれび村の島" />
 
               <!-- Subtle Animated Water Shimmer Overlay -->
@@ -1415,12 +1413,12 @@
                 <ellipse class="water-glint" cx="246" cy="212" rx="8" ry="3" fill="#FFFFFF" opacity="0.4"/>
               </svg>
 
-              <!-- Props + House Layer (House has its own relative SVG overlay inside!) -->
+              <!-- Props + House Layer -->
               <div id="spritesLayer" class="sprites-layer"></div>
-
-              <!-- Seasonal Particle SVG Overlay (Sakura / Sparkles / Maple Leaves / Snow) -->
-              <svg id="seasonParticlesSvg" class="season-particles-svg" viewBox="0 0 400 300" fill="none"></svg>
             </div>
+
+            <!-- Seasonal Particle SVG Overlay (Outside sticker outline so particles have no white border) -->
+            <svg id="seasonParticlesSvg" class="season-particles-svg" viewBox="0 0 400 300" fill="none"></svg>
           </div>
 
           <div class="stage-label-bottom">
@@ -1429,27 +1427,17 @@
           </div>
         </div>
 
-        <!-- Compact Live Touch-Edit Dock (Below Stage) -->
-        <div id="liveEditDock" class="live-edit-dock">
-          <div class="dock-header">
-            <div id="dockSelectedTitle" style="font-size:12px; font-weight:800; color:var(--text-main);">🏡 おうち Lv.1</div>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="copyLayoutToAllSeasons()">全季節へコピー</button>
-              <button class="btn-primary" style="width:auto; padding:6px 14px; font-size:11px;" onclick="toggleEditMode(false)">✓ かんりょう</button>
-            </div>
-          </div>
-
-          <div class="stage-label-bottom">
-            <span id="stageLvBadge" class="stage-badge-lv">LV.1</span>
-            <span class="stage-badge-title">VILLAGE</span>
-          </div>
-        </div>
-
         <!-- Compact Live Touch-Edit Dock (Shown directly below stage while editing) -->
         <div id="liveEditDock" class="live-edit-dock">
           <div class="dock-header">
-            <div id="dockSelectedTitle" style="font-size:12px; font-weight:800; color:var(--text-main);">🏡 おうち Lv.1</div>
-            <button class="btn-primary" style="width:auto; padding:6px 14px; font-size:11px;" onclick="toggleEditMode(false)">✓ かんりょう</button>
+            <div id="dockSelectedTitle" style="font-size:12px; font-weight:800; color:var(--text-main); display:inline-flex; align-items:center; gap:5px;">おうち Lv.1</div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="copyLayoutToAllSeasons()">全季節へコピー</button>
+              <button class="btn-primary" style="width:auto; padding:6px 14px; font-size:11px;" onclick="toggleEditMode(false)">
+                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>かんりょう</span>
+              </button>
+            </div>
           </div>
 
           <!-- Quick Target Switcher Pills -->
@@ -1458,9 +1446,13 @@
           <!-- Real-Time Size Control -->
           <div class="dock-scale-row">
             <span style="font-size:10px; font-weight:800; color:var(--text-muted); flex-shrink:0;">大きさ</span>
-            <button class="dock-step-btn" onclick="stepSelectedScale(-1)">−</button>
+            <button class="dock-step-btn" onclick="stepSelectedScale(-1)" aria-label="縮小">
+              <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
             <input id="dockScaleRange" type="range" min="10" max="40" step="0.5" oninput="applyDockScale(this.value)" />
-            <button class="dock-step-btn" onclick="stepSelectedScale(1)">＋</button>
+            <button class="dock-step-btn" onclick="stepSelectedScale(1)" aria-label="拡大">
+              <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
             <span id="dockScaleVal" style="font-size:11px; font-weight:800; min-width:38px; text-align:right;">20%</span>
           </div>
 
@@ -1468,13 +1460,23 @@
           <div class="dock-controls-grid">
             <div class="dpad-grid">
               <div></div>
-              <button class="dpad-btn" onclick="nudgeSelected(0, -0.5)" title="上へ">↑</button>
+              <button class="dpad-btn" onclick="nudgeSelected(0, -0.5)" title="上へ">
+                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              </button>
               <div></div>
-              <button class="dpad-btn" onclick="nudgeSelected(-0.5, 0)" title="左へ">←</button>
-              <button class="dpad-btn" style="font-size:9px; color:var(--text-muted);" onclick="resetSelectedObject()" title="初期位置へ">↺</button>
-              <button class="dpad-btn" onclick="nudgeSelected(0.5, 0)" title="右へ">→</button>
+              <button class="dpad-btn" onclick="nudgeSelected(-0.5, 0)" title="左へ">
+                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button class="dpad-btn" onclick="resetSelectedObject()" title="初期位置へ">
+                <svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+              </button>
+              <button class="dpad-btn" onclick="nudgeSelected(0.5, 0)" title="右へ">
+                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
               <div></div>
-              <button class="dpad-btn" onclick="nudgeSelected(0, 0.5)" title="下へ">↓</button>
+              <button class="dpad-btn" onclick="nudgeSelected(0, 0.5)" title="下へ">
+                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
               <div></div>
             </div>
 
@@ -1483,36 +1485,29 @@
 
           <!-- Horizontal Scrollable Unlocked Item Tray -->
           <div class="dock-tray-label">
-            <span>🌿 もちものトレイ（タップで配置 / しまう）</span>
+            <span>もちものトレイ（タップで配置 / しまう）</span>
             <span id="dockTrayCount">0種</span>
           </div>
           <div id="dockItemTray" class="dock-item-tray"></div>
         </div>
 
         <div id="tapModeBanner" class="tap-mode-banner">
-          🎯 おうちの屋根をタップすると、その位置にねじが移動します！
+          おうちの屋根をタップすると、その位置にねじが移動します
         </div>
       </div>
 
       <!-- =====================================================================
-           TAB 1: ホーム (HOME)
+           TAB 1: ホーム (VILLAGE VIEW + SAVING RECORD SECTION — NO UPLOAD UI)
            ===================================================================== -->
       <section id="tab-home" class="tab-panel active">
         <div class="home-body">
-          <!-- Compact Batch Import Banner (Auto-hides when seasonal sheets are loaded) -->
-          <label id="homeImportBanner" class="import-banner">
-            <div>
-              <div style="font-size:12px; font-weight:800; color:var(--accent-dark);">📂 四季の素材まとめて読み込む（自動判別）</div>
-              <div style="font-size:10px; font-weight:700; color:#9E6244; margin-top:2px;">3287〜3296.png（島4種・小物4種・おうち2種）を自動透過＆切り出し</div>
-            </div>
-            <span style="font-size:16px; color:var(--accent-dark);">➔</span>
-            <input type="file" multiple accept="image/*" class="hidden-input" onchange="handleMultiUpload(this.files); this.value='';" />
-          </label>
-
-          <!-- Quick Running Timer Status -->
+          <!-- Running Timer Status Card (Only visible when timer is running) -->
           <div id="homeRunningCard" class="running-card" onclick="switchTab('timer')">
             <div>
-              <div style="font-size:10px; font-weight:700; opacity:0.8;">🔑 ネジ巻き集中タイマー稼働中</div>
+              <div style="font-size:10px; font-weight:700; opacity:0.85; display:flex; align-items:center; gap:5px;">
+                <svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F8D264" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg>
+                <span>ネジ巻き集中タイマー稼働中</span>
+              </div>
               <div id="homeRunningCat" style="font-size:13px; font-weight:800; margin-top:2px;">仕事</div>
             </div>
             <div id="homeRunningClock" style="font-size:22px; font-weight:800; font-variant-numeric:tabular-nums;">25:00</div>
@@ -1521,32 +1516,108 @@
           <!-- 2-Column Summary Widgets -->
           <div class="metrics-grid">
             <div class="metric-card tint">
-              <div class="metric-label">⏱ 今日の作業時間</div>
+              <div class="metric-label">
+                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M9 2h6"></path></svg>
+                <span>今日の作業時間</span>
+              </div>
               <div class="metric-value"><span id="homeTodayMin">0</span><span style="font-size:12px; font-weight:700;"> 分</span></div>
               <div class="metric-sub">累計 <span id="homeTotalMin">0</span>分</div>
             </div>
             <div class="metric-card">
-              <div class="metric-label">🏡 村レベル・所有</div>
+              <div class="metric-label">
+                <svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>村レベル・所有</span>
+              </div>
               <div class="metric-value">Lv.<span id="homeLvNum">1</span></div>
               <div class="metric-sub">小物 <span id="homeOwnedCount">0</span> / 9 種</div>
             </div>
           </div>
 
-          <!-- 3 Quick Action Pills -->
-          <div class="action-row">
-            <button class="pill-btn primary" onclick="switchTab('timer')">⏱ 作業スタート</button>
-            <button class="pill-btn" onclick="switchTab('gacha')">🎁 ガチャを回す</button>
-            <button class="pill-btn" onclick="switchTab('records')">🪙 節約を記録</button>
+          <!-- Dedicated Saving Record Section on Home Screen -->
+          <div class="card-box gold" style="margin-bottom:0;">
+            <div class="section-head">
+              <h2 class="section-title" style="color:var(--gold-text);">
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9.5" fill="#F8D264" stroke="#B4711C" stroke-width="2"/>
+                  <circle cx="12" cy="12" r="5" fill="none" stroke="#FFF4C2" stroke-width="1.5"/>
+                </svg>
+                <span>節約を記録する</span>
+              </h2>
+              <span class="saving-total-pill">累計 ¥<span id="homeTotalSavedYen">0</span></span>
+            </div>
+            <p class="section-sub" style="color:#8F6B2E;">我慢したおやつやカフェ代を記録（100円 = 10コイン）</p>
+
+            <!-- One-Tap Quick Saving Buttons with Custom SVG Icons -->
+            <div class="saving-quick-grid">
+              <button class="saving-chip" onclick="recordQuickSaving('カフェ我慢', 500)">
+                <span class="saving-chip-ic">
+                  <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" y1="2" x2="6" y2="4"></line><line x1="10" y1="2" x2="10" y2="4"></line><line x1="14" y1="2" x2="14" y2="4"></line></svg>
+                </span>
+                <div>
+                  <div style="font-size:11px; font-weight:800; color:var(--text-main);">カフェ我慢</div>
+                  <div style="font-size:10px; font-weight:700; color:var(--accent-dark);">¥500 / +50</div>
+                </div>
+              </button>
+              <button class="saving-chip" onclick="recordQuickSaving('自炊した', 300)">
+                <span class="saving-chip-ic">
+                  <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
+                </span>
+                <div>
+                  <div style="font-size:11px; font-weight:800; color:var(--text-main);">自炊した</div>
+                  <div style="font-size:10px; font-weight:700; color:var(--accent-dark);">¥300 / +30</div>
+                </div>
+              </button>
+              <button class="saving-chip" onclick="recordQuickSaving('お菓子我慢', 200)">
+                <span class="saving-chip-ic">
+                  <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path><path d="M8.5 8.5v.01"></path><path d="M16 15.5v.01"></path><path d="M12 12v.01"></path><path d="M11 17v.01"></path><path d="M7 14v.01"></path></svg>
+                </span>
+                <div>
+                  <div style="font-size:11px; font-weight:800; color:var(--text-main);">お菓子我慢</div>
+                  <div style="font-size:10px; font-weight:700; color:var(--accent-dark);">¥200 / +20</div>
+                </div>
+              </button>
+              <button class="saving-chip" onclick="recordQuickSaving('マイボトル', 150)">
+                <span class="saving-chip-ic">
+                  <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"></path><path d="M12 2v4"></path><rect x="7" y="6" width="10" height="16" rx="3"></rect><line x1="7" y1="11" x2="17" y2="11"></line></svg>
+                </span>
+                <div>
+                  <div style="font-size:11px; font-weight:800; color:var(--text-main);">マイボトル</div>
+                  <div style="font-size:10px; font-weight:700; color:var(--accent-dark);">¥150 / +15</div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Custom Amount & Memo Form -->
+            <div style="display:flex; gap:8px; margin-bottom:8px;">
+              <input id="savingMemo" class="text-input" type="text" placeholder="メモ（例：お弁当を作った）" style="flex:1.4;" />
+              <input id="savingYen" class="text-input" type="number" min="10" step="50" placeholder="金額 (円)" style="flex:0.85;" />
+            </div>
+            <button class="btn-primary" onclick="recordSaving()">節約を記録してコインを受け取る</button>
+          </div>
+
+          <!-- 2 Quick Navigation Pills -->
+          <div class="action-row-2">
+            <button class="pill-btn primary" onclick="switchTab('timer')">
+              <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M9 2h6"></path></svg>
+              <span>作業スタート</span>
+            </button>
+            <button class="pill-btn" onclick="switchTab('gacha')">
+              <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+              <span>ガチャを回す</span>
+            </button>
           </div>
         </div>
       </section>
 
       <!-- =====================================================================
-           TAB 2: タイマー (TIMER)
+           TAB 2: タイマー (WIND-UP FOCUS TIMER)
            ===================================================================== -->
       <section id="tab-timer" class="tab-panel pad-panel">
         <div class="section-head">
-          <h2 class="section-title">🔑 ネジ巻き集中タイマー</h2>
+          <h2 class="section-title">
+            <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg>
+            <span>ネジ巻き集中タイマー</span>
+          </h2>
           <span id="timerStatusBadge" style="font-size:11px; font-weight:800; color:var(--accent);">待機中</span>
         </div>
 
@@ -1558,7 +1629,7 @@
             </svg>
             <div class="timer-center">
               <div id="timerClock" class="timer-clock">25:00</div>
-              <div id="timerRewardHint" class="timer-meta">完了で +50🪙</div>
+              <div id="timerRewardHint" class="timer-meta">完了で +50コイン</div>
             </div>
           </div>
 
@@ -1570,7 +1641,7 @@
 
         <p class="section-sub">時間プリセット</p>
         <div class="chip-row" id="presetGroup">
-          <button class="chip-btn" onclick="setPreset(10, this)">10秒テスト</button>
+          <button class="chip-btn" onclick="setPreset(10, this)">10秒</button>
           <button class="chip-btn" onclick="setPreset(900, this)">15分</button>
           <button class="chip-btn active" onclick="setPreset(1500, this)">25分</button>
           <button class="chip-btn" onclick="setPreset(2700, this)">45分</button>
@@ -1579,40 +1650,47 @@
 
         <p class="section-sub">カテゴリ</p>
         <div class="chip-row" id="categoryGroup">
-          <button class="chip-btn" onclick="setCategory('勉強', this)">✏️ 勉強</button>
-          <button class="chip-btn active" onclick="setCategory('仕事', this)">💻 仕事</button>
-          <button class="chip-btn" onclick="setCategory('創作', this)">🎨 創作</button>
-          <button class="chip-btn" onclick="setCategory('家事', this)">🧹 家事</button>
+          <button class="chip-btn" onclick="setCategory('勉強', this)">勉強</button>
+          <button class="chip-btn active" onclick="setCategory('仕事', this)">仕事</button>
+          <button class="chip-btn" onclick="setCategory('創作', this)">創作</button>
+          <button class="chip-btn" onclick="setCategory('家事', this)">家事</button>
         </div>
       </section>
 
       <!-- =====================================================================
-           TAB 3: ガチャ (GACHA & UPGRADE)
+           TAB 3: ガチャ＆増築 (GACHA & HOUSE UPGRADE)
            ===================================================================== -->
       <section id="tab-gacha" class="tab-panel pad-panel">
-        <!-- Village Item Gacha (100 Coins) -->
         <div class="card-box gold" style="text-align:center;">
-          <div id="gachaCapsule" class="gacha-capsule">🎁</div>
-          <h2 class="section-title" style="margin-bottom:4px;">村の小物ガチャ</h2>
-          <p class="section-sub" style="color:#8F6B2E;">四季で姿が変わるアイソメ小物 全9種（季節限定モチーフ含む）！</p>
-          <button id="btnPullGacha" class="btn-primary" onclick="pullGacha()">🪙 100コインでガチャを回す</button>
+          <div id="gachaCapsule" class="gacha-capsule">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="14" fill="#FFF8E6" stroke="#D99B2B" stroke-width="2.2"/>
+              <path d="M4.5 18H31.5" stroke="#D99B2B" stroke-width="2.2"/>
+              <path d="M4.5 18C4.5 10.5 10.5 4.5 18 4.5C25.5 4.5 31.5 10.5 31.5 18H4.5Z" fill="#F27D52"/>
+              <circle cx="18" cy="18" r="4" fill="#FFFFFF" stroke="#D99B2B" stroke-width="2"/>
+            </svg>
+          </div>
+          <h2 class="section-title" style="justify-content:center; margin-bottom:4px;">村の小物ガチャ</h2>
+          <p class="section-sub" style="color:#8F6B2E;">四季で姿が変わるアイソメ小物 全9種（季節限定モチーフ含む）</p>
+          <button id="btnPullGacha" class="btn-primary" onclick="pullGacha()">100コインでガチャを回す</button>
         </div>
 
-        <!-- House Upgrade Card -->
         <div class="card-box">
           <div class="section-head">
-            <h2 class="section-title">🏡 おうち増築カード</h2>
+            <h2 class="section-title">
+              <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+              <span>おうち増築カード</span>
+            </h2>
             <span id="upgradeLvText" style="font-size:12px; font-weight:800; color:var(--accent);">現在 Lv.1</span>
           </div>
           <div id="houseUpgradeGrid" class="house-grid"></div>
-          <button id="btnUpgradeHouse" class="btn-primary" onclick="upgradeHouse()">🔨 150コインで Lv.2 に増築する</button>
+          <button id="btnUpgradeHouse" class="btn-primary" onclick="upgradeHouse()">150コインで Lv.2 に増築する</button>
         </div>
 
-        <!-- 8 Props Collection Grid -->
         <div class="card-box">
           <div class="section-head">
-            <h2 class="section-title">📚 小物コレクション</h2>
-            <span id="gachaCollectionBadge" style="font-size:11px; font-weight:800; color:var(--text-muted);">0 / 8</span>
+            <h2 class="section-title">小物コレクション</h2>
+            <span id="gachaCollectionBadge" style="font-size:11px; font-weight:800; color:var(--text-muted);">0 / 9</span>
           </div>
           <div id="gachaCollectionGrid" class="prop-grid" style="margin-bottom:0;"></div>
         </div>
@@ -1622,26 +1700,29 @@
            TAB 4: もようがえ (DECORATE & PER-LEVEL FINE-TUNE)
            ===================================================================== -->
       <section id="tab-decorate" class="tab-panel pad-panel">
-        <button class="btn-primary" style="margin-bottom:12px;" onclick="toggleEditMode(true)">✏️ プレビューを直接タッチして編集する</button>
+        <button class="btn-primary" style="margin-bottom:12px;" onclick="toggleEditMode(true)">
+          <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          <span>プレビューを直接タッチして編集する</span>
+        </button>
 
         <!-- Per-Season Layout Switcher -->
         <div class="card-box" style="padding:12px 14px;">
           <div class="section-head" style="margin-bottom:8px;">
-            <h2 class="section-title" style="font-size:13px;">🌸 季節ごとの配置を編集</h2>
-            <button class="btn-soft" style="padding:4px 10px; font-size:10px;" onclick="copyLayoutToAllSeasons()">この配置を全季節へコピー</button>
+            <h2 class="section-title" style="font-size:13px;">季節ごとの配置を編集</h2>
+            <button class="btn-soft" style="padding:4px 10px; font-size:10px;" onclick="copyLayoutToAllSeasons()">全季節へコピー</button>
           </div>
           <div class="chip-row" id="decorateSeasonTabs" style="margin-bottom:0;">
-            <button class="chip-btn active" data-season="spring" onclick="setSeasonMode('spring')">🌸 春</button>
-            <button class="chip-btn" data-season="summer" onclick="setSeasonMode('summer')">🌻 夏</button>
-            <button class="chip-btn" data-season="autumn" onclick="setSeasonMode('autumn')">🍁 秋</button>
-            <button class="chip-btn" data-season="winter" onclick="setSeasonMode('winter')">❄️ 冬</button>
+            <button class="chip-btn active" data-season="spring" onclick="setSeasonMode('spring')">春</button>
+            <button class="chip-btn" data-season="summer" onclick="setSeasonMode('summer')">夏</button>
+            <button class="chip-btn" data-season="autumn" onclick="setSeasonMode('autumn')">秋</button>
+            <button class="chip-btn" data-season="winter" onclick="setSeasonMode('winter')">冬</button>
           </div>
         </div>
 
         <!-- Per-Level House, Wind-Up Key & Smoke Adjuster -->
         <div class="card-box tint">
           <div class="section-head">
-            <h2 class="section-title">🔑 おうち・ねじ・煙の調整（レベル別）</h2>
+            <h2 class="section-title">おうち・ねじ・煙の調整（レベル別）</h2>
             <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="resetCurrentLevelConfig()">このLvを初期化</button>
           </div>
 
@@ -1653,12 +1734,11 @@
           </div>
 
           <div style="display:flex; gap:8px; margin-bottom:12px;">
-            <button id="btnTapPlaceKey" class="btn-soft" style="flex:1;" onclick="toggleTapPlaceKey()">🎯 タップでねじ配置：OFF</button>
+            <button id="btnTapPlaceKey" class="btn-soft" style="flex:1;" onclick="toggleTapPlaceKey()">タップでねじ配置：OFF</button>
             <button id="btnToggleKey" class="toggle-pill on" onclick="toggleKeyVisibility()">ねじ表示 ON</button>
           </div>
 
-          <!-- Key Sliders -->
-          <div style="font-size:11px; font-weight:800; color:var(--accent-dark); margin-bottom:6px;">🔑 ねじの位置・大きさ（おうち内 %）</div>
+          <div style="font-size:11px; font-weight:800; color:var(--accent-dark); margin-bottom:6px;">ねじの位置・大きさ（おうち内 %）</div>
           <div class="slider-group">
             <div class="slider-head"><span>ねじ 横 (X)</span><span id="lblKeyX">58%</span></div>
             <input id="rangeKeyX" type="range" min="0" max="100" step="1" oninput="applyLevelSliders()" />
@@ -1672,8 +1752,7 @@
             <input id="rangeKeyScale" type="range" min="0.5" max="1.8" step="0.05" oninput="applyLevelSliders()" />
           </div>
 
-          <!-- Smoke Sliders -->
-          <div style="font-size:11px; font-weight:800; color:var(--text-main); margin:12px 0 6px;">💨 煙の位置（おうち内 %）</div>
+          <div style="font-size:11px; font-weight:800; color:var(--text-main); margin:12px 0 6px;">煙の位置（おうち内 %）</div>
           <div class="slider-group">
             <div class="slider-head"><span>煙 横 (X)</span><span id="lblSmokeX">40%</span></div>
             <input id="rangeSmokeX" type="range" min="0" max="100" step="1" oninput="applyLevelSliders()" />
@@ -1683,8 +1762,7 @@
             <input id="rangeSmokeY" type="range" min="-15" max="80" step="1" oninput="applyLevelSliders()" />
           </div>
 
-          <!-- House Position Sliders -->
-          <div style="font-size:11px; font-weight:800; color:var(--text-main); margin:12px 0 6px;">🏡 おうちの位置・大きさ（島全体 %）</div>
+          <div style="font-size:11px; font-weight:800; color:var(--text-main); margin:12px 0 6px;">おうちの位置・大きさ（島全体 %）</div>
           <div class="slider-group">
             <div class="slider-head"><span>おうち 横 (X)</span><span id="lblHouseX">47%</span></div>
             <input id="rangeHouseX" type="range" min="15" max="85" step="0.5" oninput="applyLevelSliders()" />
@@ -1702,13 +1780,13 @@
         <!-- Props Visibility & Position -->
         <div class="card-box">
           <div class="section-head">
-            <h2 class="section-title">🌿 小物の配置 ON/OFF（<span id="decorateSeasonLabel">春</span>）</h2>
+            <h2 class="section-title">小物の配置 ON/OFF（<span id="decorateSeasonLabel">春</span>）</h2>
             <span id="unlockedBadge" style="font-size:11px; font-weight:800; color:var(--text-muted);">所持 0 / 9</span>
           </div>
           <div id="decoratePropGrid" class="prop-grid"></div>
 
           <div class="section-head" style="margin-top:8px;">
-            <h3 class="section-title" style="font-size:13px;">🎛️ 小物の位置・サイズ調整</h3>
+            <h3 class="section-title" style="font-size:13px;">小物の位置・サイズ微調整</h3>
             <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="resetPropPositions()">小物を初期位置へ</button>
           </div>
           <select id="propAdjustSelect" class="select-input" style="margin-bottom:10px;" onchange="syncPropSliders()"></select>
@@ -1728,36 +1806,36 @@
       </section>
 
       <!-- =====================================================================
-           TAB 5: 記録＆素材 (LOGS & ASSETS)
+           TAB 5: 設定 (SETTINGS & ACTIVITY LOGS ONLY — ASSETS LOADED FROM GITHUB)
            ===================================================================== -->
-      <section id="tab-records" class="tab-panel pad-panel">
-        <!-- Season Cycle & Time-of-Day Theme Selector -->
+      <section id="tab-settings" class="tab-panel pad-panel">
+        <!-- Real-Time Season & Time-of-Day Theme Selector -->
         <div class="card-box">
           <div class="section-head" style="margin-bottom:6px;">
-            <h2 class="section-title">🌸 四季サイクル（3時間で一巡）</h2>
-            <span id="seasonRemainLabel" style="font-size:10px; font-weight:800; color:var(--accent);">45分ごとに切替</span>
+            <h2 class="section-title">季節設定（リアルタイム連動）</h2>
+            <span id="seasonRemainLabel" style="font-size:10px; font-weight:800; color:var(--accent);">現在の月に連動</span>
           </div>
           <div class="chip-row" id="seasonSelector" style="margin-bottom:12px;">
-            <button class="chip-btn active" data-season="auto" onclick="setSeasonMode('auto')">自動(3h)</button>
-            <button class="chip-btn" data-season="spring" onclick="setSeasonMode('spring')">🌸 春</button>
-            <button class="chip-btn" data-season="summer" onclick="setSeasonMode('summer')">🌻 夏</button>
-            <button class="chip-btn" data-season="autumn" onclick="setSeasonMode('autumn')">🍁 秋</button>
-            <button class="chip-btn" data-season="winter" onclick="setSeasonMode('winter')">❄️ 冬</button>
+            <button class="chip-btn active" data-season="auto" onclick="setSeasonMode('auto')">自動(現在)</button>
+            <button class="chip-btn" data-season="spring" onclick="setSeasonMode('spring')">春</button>
+            <button class="chip-btn" data-season="summer" onclick="setSeasonMode('summer')">夏</button>
+            <button class="chip-btn" data-season="autumn" onclick="setSeasonMode('autumn')">秋</button>
+            <button class="chip-btn" data-season="winter" onclick="setSeasonMode('winter')">冬</button>
           </div>
 
-          <h2 class="section-title" style="margin-bottom:8px;">🌤️ 時間帯テーマ & 表示設定</h2>
+          <h2 class="section-title" style="margin-bottom:8px;">時間帯テーマ・表示設定</h2>
           <div class="chip-row" id="todSelector" style="margin-bottom:10px;">
             <button class="chip-btn active" data-tod="auto" onclick="setTimeOfDayMode('auto')">自動</button>
-            <button class="chip-btn" data-tod="morning" onclick="setTimeOfDayMode('morning')">🌅 朝</button>
-            <button class="chip-btn" data-tod="day" onclick="setTimeOfDayMode('day')">☀️ 昼</button>
-            <button class="chip-btn" data-tod="evening" onclick="setTimeOfDayMode('evening')">🌇 夕方</button>
-            <button class="chip-btn" data-tod="night" onclick="setTimeOfDayMode('night')">🌙 夜</button>
+            <button class="chip-btn" data-tod="morning" onclick="setTimeOfDayMode('morning')">朝</button>
+            <button class="chip-btn" data-tod="day" onclick="setTimeOfDayMode('day')">昼</button>
+            <button class="chip-btn" data-tod="evening" onclick="setTimeOfDayMode('evening')">夕方</button>
+            <button class="chip-btn" data-tod="night" onclick="setTimeOfDayMode('night')">夜</button>
           </div>
           <div class="toggle-row" style="margin-bottom:10px;">
-            <span>🔑 屋根の回転ねじを表示</span>
+            <span>屋根の回転ねじを表示</span>
             <button id="btnToggleKeyRec" class="toggle-pill on" onclick="toggleKeyVisibility()">ON</button>
           </div>
-          <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">🏡 おうちレベル切替（プレビュー用）</div>
+          <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">おうちレベル切替（プレビュー用）</div>
           <div class="chip-row" id="recLevelSwitcher" style="margin-bottom:0;">
             <button class="chip-btn" data-lv="1" onclick="setHouseLevelQuick(1)">Lv.1</button>
             <button class="chip-btn" data-lv="2" onclick="setHouseLevelQuick(2)">Lv.2</button>
@@ -1766,92 +1844,19 @@
           </div>
         </div>
 
-        <!-- Saving Log (節約ログ -> コイン変換) -->
-        <div class="card-box gold">
-          <h2 class="section-title" style="margin-bottom:4px;">🪙 節約ログ（100円 = 10🪙）</h2>
-          <p class="section-sub" style="color:#8F6B2E;">我慢したおやつやカフェ代を記録して村のコインに！</p>
-          <div style="display:flex; gap:8px; margin-bottom:8px;">
-            <input id="savingMemo" class="text-input" type="text" placeholder="例：カフェラテ我慢" style="flex:1.4;" />
-            <input id="savingYen" class="text-input" type="number" min="10" step="50" placeholder="円" style="flex:0.8;" />
-          </div>
-          <button class="btn-primary" onclick="recordSaving()">節約を記録してコインをもらう</button>
-        </div>
-
-        <!-- Visual Asset Manager -->
-        <div class="card-box tint">
-          <div class="section-head">
-            <h2 class="section-title">🖼️ 四季の素材マネージャー</h2>
-            <button class="btn-soft" style="padding:5px 10px; font-size:10px;" onclick="clearAssets()">素材クリア</button>
-          </div>
-          <p class="section-sub">3287〜3296.png をまとめて選ぶと自動で季節・種別を判別して透過＆切り出しします。</p>
-
-          <label class="btn-primary" style="display:block; text-align:center; margin-bottom:12px; cursor:pointer;">
-            📂 全素材まとめて読み込む（自動判別）
-            <input type="file" multiple accept="image/*" class="hidden-input" onchange="handleMultiUpload(this.files); this.value='';" />
-          </label>
-
-          <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">🏝️ 季節のベース島（3287〜3290）</div>
-          <div class="asset-slot">
-            <div><div style="font-size:12px; font-weight:800;">🌸 春の島</div><div id="statusIsland_spring" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
-            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('island_spring', this)" /></label>
-          </div>
-          <div class="asset-slot">
-            <div><div style="font-size:12px; font-weight:800;">🌻 夏の島</div><div id="statusIsland_summer" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
-            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('island_summer', this)" /></label>
-          </div>
-          <div class="asset-slot">
-            <div><div style="font-size:12px; font-weight:800;">🍁 秋の島</div><div id="statusIsland_autumn" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
-            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('island_autumn', this)" /></label>
-          </div>
-          <div class="asset-slot">
-            <div><div style="font-size:12px; font-weight:800;">❄️ 冬の島</div><div id="statusIsland_winter" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
-            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('island_winter', this)" /></label>
-          </div>
-
-          <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin:10px 0 6px;">🏡 おうちシート 2×2（3295・3296）</div>
-          <div class="asset-slot">
-            <div><div style="font-size:12px; font-weight:800;">🏡 通常おうち（春夏秋）</div><div id="statusHouses_normal" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
-            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('houses_normal', this)" /></label>
-          </div>
-          <div class="asset-slot">
-            <div><div style="font-size:12px; font-weight:800;">❄️ 雪のおうち（冬）</div><div id="statusHouses_winter" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
-            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('houses_winter', this)" /></label>
-          </div>
-
-          <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin:10px 0 6px;">🌿 季節の小物シート（3291〜3294）</div>
-          <div class="asset-slot">
-            <div><div style="font-size:12px; font-weight:800;">🌸 春の小物（3291）</div><div id="statusProps_spring" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
-            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('props_spring', this)" /></label>
-          </div>
-          <div class="asset-slot">
-            <div><div style="font-size:12px; font-weight:800;">🌻 夏の小物（3292）</div><div id="statusProps_summer" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
-            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('props_summer', this)" /></label>
-          </div>
-          <div class="asset-slot">
-            <div><div style="font-size:12px; font-weight:800;">🍁 秋の小物（3293）</div><div id="statusProps_autumn" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
-            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('props_autumn', this)" /></label>
-          </div>
-          <div class="asset-slot">
-            <div><div style="font-size:12px; font-weight:800;">❄️ 冬の小物（3294）</div><div id="statusProps_winter" style="font-size:10px; font-weight:700; color:var(--text-muted);">未読み込み</div></div>
-            <label class="upload-label">選択<input type="file" accept="image/*" class="hidden-input" onchange="handleSingleUpload('props_winter', this)" /></label>
-          </div>
-
-          <div id="assetThumbGallery" class="thumb-gallery"></div>
-        </div>
-
-        <!-- Test & Debug Tools -->
+        <!-- Test & Data Management -->
         <div class="card-box">
-          <h2 class="section-title" style="margin-bottom:8px;">🧪 テスト＆データ管理</h2>
+          <h2 class="section-title" style="margin-bottom:8px;">テスト・データ管理</h2>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <button class="btn-soft" onclick="addCoins(500)">🪙 +500コイン</button>
-            <button class="btn-soft" onclick="unlockAllProps()">🎁 全小物アンロック</button>
-            <button class="btn-soft" style="grid-column:1 / -1; color:#C94B3C;" onclick="resetAllData()">🗑 すべてのデータを初期化</button>
+            <button class="btn-soft" onclick="addCoins(500)">+500コイン追加</button>
+            <button class="btn-soft" onclick="unlockAllProps()">全小物アンロック</button>
+            <button class="btn-soft" style="grid-column:1 / -1; color:var(--danger);" onclick="resetAllData()">すべてのデータを初期化</button>
           </div>
         </div>
 
         <!-- Activity Logs -->
         <div class="card-box">
-          <h2 class="section-title" style="margin-bottom:10px;">📝 最近の活動ログ</h2>
+          <h2 class="section-title" style="margin-bottom:10px;">最近の活動ログ</h2>
           <div id="sessionLogList"></div>
         </div>
       </section>
@@ -1859,7 +1864,7 @@
     </main>
 
     <!-- =======================================================================
-         BOTTOM NAVIGATION (5 TABS)
+         BOTTOM NAVIGATION (5 TABS — CUSTOM SVG ICONS ONLY)
          ======================================================================= -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
@@ -1882,9 +1887,9 @@
         <span>もようがえ</span>
         <span class="nav-dot"></span>
       </button>
-      <button class="nav-btn" data-tab="records" onclick="switchTab('records')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-        <span>記録＆素材</span>
+      <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>設定</span>
         <span class="nav-dot"></span>
       </button>
     </nav>
@@ -1898,27 +1903,52 @@
         <div id="modalBadge" style="display:inline-block; background:var(--gold-bg); color:var(--gold-text); font-size:10px; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:8px;"></div>
         <h3 id="modalTitle" style="margin:0 0 6px; font-size:18px; font-weight:800;"></h3>
         <p id="modalDesc" style="margin:0 0 18px; font-size:12px; color:var(--text-muted); line-height:1.5;"></p>
-        <button class="btn-primary" onclick="closeModal()">やったね！</button>
+        <button class="btn-primary" onclick="closeModal()">とじる</button>
       </div>
     </div>
   </div>
 
   <script>
     /* =========================================================================
-       1. CONSTANTS, DEFAULTS & METADATA (4-SEASON 3-HOUR CYCLE!)
+       0. CUSTOM SVG ICON LIBRARY (ZERO EMOJIS!)
        ========================================================================= */
-    const STORAGE_KEY = 'komorebi_village_v4';
-    const IDB_NAME = 'KomorebiVillageSeasonalDB_v4';
-    const IDB_STORE = 'cropped';
+    function svgIcon(name, size = 14, color = 'currentColor') {
+      const attrs = `class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`;
+      switch (name) {
+        case 'edit':    return `<svg ${attrs}><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`;
+        case 'check':   return `<svg ${attrs}><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        case 'house':   return `<svg ${attrs}><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>`;
+        case 'key':     return `<svg ${attrs}><circle cx="7.5" cy="15.5" r="4.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg>`;
+        case 'smoke':   return `<svg ${attrs}><path d="M17.5 19H9a5 5 0 0 1 0-10h.5A5.5 5.5 0 0 1 20 11a4 4 0 0 1-2.5 8Z"></path></svg>`;
+        case 'leaf':    return `<svg ${attrs}><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>`;
+        case 'coin':    return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#F8D264" stroke="#B4711C" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#FFF4C2" stroke-width="1.5"/></svg>`;
+        case 'timer':   return `<svg ${attrs}><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M9 2h6"></path></svg>`;
+        case 'gift':    return `<svg ${attrs}><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>`;
+        case 'morning': return `<svg ${attrs}><path d="M12 2v4"></path><path d="m4.93 10.93 1.41 1.41"></path><path d="M2 18h2"></path><path d="M20 18h2"></path><path d="m19.07 10.93-1.41 1.41"></path><path d="M22 22H2"></path><path d="M16 18a4 4 0 0 0-8 0"></path></svg>`;
+        case 'day':     return `<svg ${attrs}><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`;
+        case 'evening': return `<svg ${attrs}><path d="M12 10V2"></path><path d="m4.93 10.93 1.41 1.41"></path><path d="M2 18h2"></path><path d="M20 18h2"></path><path d="m19.07 10.93-1.41 1.41"></path><path d="M22 22H2"></path><path d="M16 18a4 4 0 0 0-8 0"></path></svg>`;
+        case 'night':   return `<svg ${attrs}><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`;
+        case 'spring':  return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7" r="3.4" fill="#F4A5BA"/><circle cx="16.8" cy="10.6" r="3.4" fill="#F4A5BA"/><circle cx="14.9" cy="16.2" r="3.4" fill="#F4A5BA"/><circle cx="9.1" cy="16.2" r="3.4" fill="#F4A5BA"/><circle cx="7.2" cy="10.6" r="3.4" fill="#F4A5BA"/><circle cx="12" cy="12.2" r="2.2" fill="#FFF3B8"/></svg>`;
+        case 'summer':  return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#F7C948"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="#E5A229" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+        case 'autumn':  return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><path d="M12 3L14.5 9L20 8L16 13.5L19 17.5L13 16.5V21H11V16.5L5 17.5L8 13.5L4 8L9.5 9L12 3Z" fill="#E38246"/></svg>`;
+        case 'winter':  return `<svg ${attrs}><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"></line><line x1="19.1" y1="4.9" x2="4.9" y2="19.1"></line></svg>`;
+        case 'flip':    return `<svg ${attrs}><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>`;
+        case 'reset':   return `<svg ${attrs}><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>`;
+        default:        return `<svg ${attrs}><circle cx="12" cy="12" r="8"></circle></svg>`;
+      }
+    }
 
-    // 3 hours for full 4-season cycle = 45 minutes per season
-    const SEASON_DURATION_MS = 45 * 60 * 1000;
+    /* =========================================================================
+       1. CONSTANTS, DEFAULTS & METADATA (REAL-TIME 4 SEASONS)
+       ========================================================================= */
+    const STORAGE_KEY = 'komorebi_village_v5';
+
     const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
     const SEASON_META = {
-      spring: { label: '春', icon: '🌸', title: 'SPRING', color: '#E88DA4' },
-      summer: { label: '夏', icon: '🌻', title: 'SUMMER', color: '#77B75B' },
-      autumn: { label: '秋', icon: '🍁', title: 'AUTUMN', color: '#D98245' },
-      winter: { label: '冬', icon: '❄️', title: 'WINTER', color: '#6AAED6' }
+      spring: { label: '春', title: 'SPRING', color: '#E88DA4' },
+      summer: { label: '夏', title: 'SUMMER', color: '#77B75B' },
+      autumn: { label: '秋', title: 'AUTUMN', color: '#D98245' },
+      winter: { label: '冬', title: 'WINTER', color: '#6AAED6' }
     };
 
     const DEFAULT_LEVEL_CONFIG = {
@@ -1940,7 +1970,7 @@
       { id: 'seasonal',   name: '季節の飾り',       x: 34, y: 46, w: 13, z: 33, seasonNames: { spring: '春の小花プランター', summer: 'ひまわり柵', autumn: '秋のかぼちゃ', winter: '雪の白い柵(角)' } }
     ];
 
-    // Exact normalized bounding boxes [rx, ry, rw, rh] for 3291 (Spring), 3292 (Summer), 3293 (Autumn), 3294 (Winter)
+    // Normalized bounding boxes [rx, ry, rw, rh] for 3291..3294 seasonal prop sheets
     const SEASON_PROP_BOXES = {
       spring: {
         birdtree:   [0.02, 0.04, 0.24, 0.48],
@@ -2016,25 +2046,26 @@
         houseLevel: 1,
         todayMin: 0,
         totalMin: 0,
+        totalSavedYen: 0,
         category: '仕事',
-        todMode: 'auto', // auto | morning | day | evening | night
-        seasonMode: 'auto', // auto (3h cycle) | spring | summer | autumn | winter
+        todMode: 'auto',
+        seasonMode: 'auto',
         showKey: true,
         unlockedProps: [],
         seasonLayouts: defaultSeasonLayouts(),
         levelConfig: cloneDefaults(),
         logs: [
-          { title: 'こもれび村へようこそ！', detail: '初期コイン +200🪙', time: 'はじめ' }
+          { type: 'house', title: 'こもれび村へようこそ', detail: '初期コイン +200', time: 'はじめ' }
         ]
       };
     }
 
     let state = loadState();
     let activeTab = 'home';
-    let previewLevel = null; // non-null when editing a specific level in Decorate tab
+    let previewLevel = null;
     let tapPlaceKeyMode = false;
     let editMode = false;
-    let selectedTarget = { type: 'house' }; // { type: 'house' | 'key' | 'smoke' | 'prop', id?: string }
+    let selectedTarget = { type: 'house' };
     let dragCtx = null;
     let pinchCtx = null;
     let timerPreset = 1500;
@@ -2078,16 +2109,16 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    // Active Season Helpers (3-hour automatic cycle = 45 min per season)
+    /* =========================================================================
+       2. SEASON & ASSET LOOKUP HELPERS (REAL-TIME CALENDAR)
+       ========================================================================= */
     function resolveSeason() {
       if (state.seasonMode !== 'auto' && SEASONS.includes(state.seasonMode)) return state.seasonMode;
-      const idx = Math.floor(Date.now() / SEASON_DURATION_MS) % 4;
-      return SEASONS[idx];
-    }
-
-    function getSeasonRemainingMin() {
-      const elapsed = Date.now() % SEASON_DURATION_MS;
-      return Math.max(1, Math.ceil((SEASON_DURATION_MS - elapsed) / 60000));
+      const month = new Date().getMonth() + 1; // 1..12
+      if (month >= 3 && month <= 5) return 'spring';
+      if (month >= 6 && month <= 8) return 'summer';
+      if (month >= 9 && month <= 11) return 'autumn';
+      return 'winter';
     }
 
     function getCurrentLayout() {
@@ -2116,143 +2147,9 @@
       const s = season || resolveSeason();
       return assets.islands[s] || assets.islands.spring || assets.islands.summer || assets.islands.autumn || assets.islands.winter || null;
     }
-    // Analyze filename & pixel layout to auto-detect all 10 seasonal PNG sheets!
-    function analyzeSheetType(fileName, srcObj) {
-      const lower = (fileName || '').toLowerCase();
-      // Exact match for user's exported filenames (3287..3296)
-      if (lower.includes('3287')) return 'island_spring';
-      if (lower.includes('3288')) return 'island_summer';
-      if (lower.includes('3289')) return 'island_autumn';
-      if (lower.includes('3290')) return 'island_winter';
-      if (lower.includes('3291')) return 'props_spring';
-      if (lower.includes('3292')) return 'props_summer';
-      if (lower.includes('3293')) return 'props_autumn';
-      if (lower.includes('3294')) return 'props_winter';
-      if (lower.includes('3295')) return 'houses_normal';
-      if (lower.includes('3296')) return 'houses_winter';
-
-      // Semantic keyword matching for GitHub / renamed files
-      const seasonHint = lower.includes('spring') || lower.includes('春') ? 'spring'
-        : (lower.includes('summer') || lower.includes('夏') ? 'summer'
-        : (lower.includes('autumn') || lower.includes('fall') || lower.includes('秋') ? 'autumn'
-        : (lower.includes('winter') || lower.includes('snow') || lower.includes('冬') ? 'winter' : null)));
-
-      if (lower.includes('island') || lower.includes('島')) return `island_${seasonHint || 'spring'}`;
-      if (lower.includes('house') || lower.includes('家')) return seasonHint === 'winter' ? 'houses_winter' : 'houses_normal';
-      if (lower.includes('prop') || lower.includes('小物')) return `props_${seasonHint || 'spring'}`;
-
-      // Fallback heuristic based on aspect ratio
-      const ratio = srcObj.width / Math.max(1, srcObj.height);
-      if (ratio > 1.55) return `props_${seasonHint || 'spring'}`;
-      if (ratio < 1.15) return seasonHint === 'winter' ? 'houses_winter' : 'houses_normal';
-      return `island_${seasonHint || 'spring'}`;
-    }
-
-    async function processSheet(type, img, persist = true) {
-      const srcObj = removeWhiteBgToCanvas(img);
-      const { width, height } = srcObj;
-
-      if (type.startsWith('island_')) {
-        const season = type.split('_')[1];
-        assets.islands[season] = tightCropRegion(srcObj, 0, 0, width, height);
-        if (persist) await dbSet(`island_${season}`, assets.islands[season]);
-        const st = document.getElementById(`statusIsland_${season}`);
-        if (st) st.textContent = '✅ 透過＆自動トリミング済み';
-      } else if (type === 'houses_normal' || type === 'houses_winter') {
-        const key = type === 'houses_winter' ? 'winter' : 'normal';
-        // 2x2 Quadrant Grid: TL=Lv.1, TR=Lv.2, BL=Lv.3, BR=Lv.4
-        const hw = width / 2;
-        const hh = height / 2;
-        assets.houses[key][1] = tightCropRegion(srcObj, 0,  0,  hw, hh);
-        assets.houses[key][2] = tightCropRegion(srcObj, hw, 0,  hw, hh);
-        assets.houses[key][3] = tightCropRegion(srcObj, 0,  hh, hw, hh);
-        assets.houses[key][4] = tightCropRegion(srcObj, hw, hh, hw, hh);
-        if (persist) await dbSet(`houses_${key}`, assets.houses[key]);
-        const st = document.getElementById(`statusHouses_${key}`);
-        if (st) st.textContent = '✅ Lv.1〜4 (2×2) 自動切り出し済み';
-      } else if (type.startsWith('props_')) {
-        const season = type.split('_')[1];
-        const boxes = SEASON_PROP_BOXES[season] || SEASON_PROP_BOXES.spring;
-        assets.props[season] = {};
-        for (const meta of PROPS_META) {
-          const b = boxes[meta.id];
-          if (b) {
-            assets.props[season][meta.id] = tightCropRegion(srcObj, width * b[0], height * b[1], width * b[2], height * b[3]);
-          }
-        }
-        if (persist) await dbSet(`props_${season}`, assets.props[season]);
-        const st = document.getElementById(`statusProps_${season}`);
-        if (st) st.textContent = '✅ 全9種 自動切り出し済み';
-      }
-    }
-
-    async function handleMultiUpload(fileList) {
-      const files = Array.from(fileList || []);
-      if (!files.length) return;
-      showToast(`PNG素材（${files.length}枚）を自動解析＆切り出し中...`);
-      for (const file of files) {
-        const dataUrl = await new Promise(res => {
-          const r = new FileReader();
-          r.onload = e => res(e.target.result);
-          r.readAsDataURL(file);
-        });
-        const img = await loadImg(dataUrl);
-        if (!img) continue;
-        const srcObj = removeWhiteBgToCanvas(img);
-        const type = analyzeSheetType(file.name, srcObj);
-        await processSheet(type, img, true);
-      }
-      syncAllUI();
-      showToast('✨ 四季PNG素材の読み込みが完了しました！');
-    }
-
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    }
 
     /* =========================================================================
-       2. INDEXEDDB PERSISTENCE FOR CROPPED PNG DATA URLS
-       ========================================================================= */
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(IDB_NAME, 1);
-        req.onupgradeneeded = () => {
-          if (!req.result.objectStoreNames.contains(IDB_STORE)) {
-            req.result.createObjectStore(IDB_STORE);
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function dbGet(key) {
-      try {
-        const db = await openDB();
-        return await new Promise(res => {
-          const r = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(key);
-          r.onsuccess = () => res(r.result || null);
-          r.onerror = () => res(null);
-        });
-      } catch (e) { return null; }
-    }
-
-    async function dbSet(key, val) {
-      try {
-        const db = await openDB();
-        db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(val, key);
-      } catch (e) {}
-    }
-
-    async function dbClear() {
-      try {
-        const db = await openDB();
-        db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).clear();
-      } catch (e) {}
-    }
-
-    /* =========================================================================
-       3. WHITE BACKGROUND REMOVAL + PIXEL-PROJECTION AUTO-CROPPING
+       3. WHITE BACKGROUND REMOVAL (BFS) & TIGHT AUTO-CROPPING (GITHUB ASSETS)
        ========================================================================= */
     function loadImg(src) {
       return new Promise(res => {
@@ -2264,7 +2161,6 @@
       });
     }
 
-    // Remove border-connected white background via BFS flood-fill with soft anti-aliased ramp
     function removeWhiteBgToCanvas(img) {
       const w = img.naturalWidth || img.width;
       const h = img.naturalHeight || img.height;
@@ -2331,38 +2227,6 @@
       return { canvas: c, data: d, width: w, height: h };
     }
 
-    // Find contiguous non-empty intervals along a 1D projection array
-    function findProjectionSegments(proj, totalLen, minGapRatio = 0.01, minSizeRatio = 0.02) {
-      const minGap = Math.max(2, Math.floor(totalLen * minGapRatio));
-      const minSize = Math.max(4, Math.floor(totalLen * minSizeRatio));
-      const raw = [];
-      let inSeg = false, start = 0;
-
-      for (let i = 0; i < proj.length; i++) {
-        if (proj[i] > 0) {
-          if (!inSeg) { inSeg = true; start = i; }
-        } else if (inSeg) {
-          raw.push({ start, end: i - 1 });
-          inSeg = false;
-        }
-      }
-      if (inSeg) raw.push({ start, end: proj.length - 1 });
-
-      // Merge tiny gaps (< 1% length)
-      const merged = [];
-      for (const seg of raw) {
-        if (merged.length && seg.start - merged[merged.length - 1].end <= minGap) {
-          merged[merged.length - 1].end = seg.end;
-        } else {
-          merged.push({ ...seg });
-        }
-      }
-
-      // Filter noise specks (< 2% length)
-      return merged.filter(s => (s.end - s.start + 1) >= minSize);
-    }
-
-    // Tight-crop a rectangular region from the transparent canvas with 2px padding
     function tightCropRegion(srcObj, rx, ry, rw, rh) {
       const { canvas, data, width, height } = srcObj;
       const x0 = Math.max(0, Math.floor(rx));
@@ -2398,166 +2262,34 @@
       return out.toDataURL('image/png');
     }
 
-    // Analyze pixel clusters to auto-detect Island (1) vs Houses (1x4) vs Props (2x4)
-    function analyzeSheetType(fileName, srcObj) {
-      const lower = (fileName || '').toLowerCase();
-      if (lower.includes('island') || lower.includes('(2)') || lower.includes('6lgzxj')) return 'island';
-      if (lower.includes('prop') || lower.includes('yncibj')) return 'props';
-      if (lower.includes('house') || lower.includes('(1)')) return 'houses';
-
-      const { data, width, height } = srcObj;
-      const yProj = new Int32Array(height);
-      const xProj = new Int32Array(width);
-      for (let y = 0; y < height; y++) {
-        for (let x = 0; x < width; x++) {
-          if (data[(y * width + x) * 4 + 3] > 20) {
-            yProj[y]++;
-            xProj[x]++;
-          }
-        }
-      }
-      const rowBands = findProjectionSegments(yProj, height, 0.015, 0.08);
-      const colBands = findProjectionSegments(xProj, width, 0.01, 0.03);
-      if (rowBands.length >= 2) return 'props';
-      if (colBands.length >= 3) return 'houses';
-      return 'island';
-    }
-
-    async function processSheet(type, img, persist = true) {
+    function processSheet(type, img) {
       const srcObj = removeWhiteBgToCanvas(img);
-      const { data, width, height } = srcObj;
+      const { width, height } = srcObj;
 
-      if (type === 'island') {
-        assets.island = tightCropRegion(srcObj, 0, 0, width, height);
-        if (persist) await dbSet('island', assets.island);
-        document.getElementById('statusIsland').textContent = '✅ 透過＆自動トリミング済み';
-      } else if (type === 'houses') {
-        // Compute vertical alpha projection across full height
-        const xProj = new Int32Array(width);
-        for (let y = 0; y < height; y++) {
-          const off = y * width;
-          for (let x = 0; x < width; x++) {
-            if (data[(off + x) * 4 + 3] > 20) xProj[x]++;
+      if (type.startsWith('island_')) {
+        const season = type.split('_')[1];
+        assets.islands[season] = tightCropRegion(srcObj, 0, 0, width, height);
+      } else if (type === 'houses_normal' || type === 'houses_winter') {
+        const key = type === 'houses_winter' ? 'winter' : 'normal';
+        const hw = width / 2;
+        const hh = height / 2;
+        assets.houses[key][1] = tightCropRegion(srcObj, 0,  0,  hw, hh);
+        assets.houses[key][2] = tightCropRegion(srcObj, hw, 0,  hw, hh);
+        assets.houses[key][3] = tightCropRegion(srcObj, 0,  hh, hw, hh);
+        assets.houses[key][4] = tightCropRegion(srcObj, hw, hh, hw, hh);
+      } else if (type.startsWith('props_')) {
+        const season = type.split('_')[1];
+        const boxes = SEASON_PROP_BOXES[season] || SEASON_PROP_BOXES.spring;
+        assets.props[season] = {};
+        for (const meta of PROPS_META) {
+          const b = boxes[meta.id];
+          if (b) {
+            assets.props[season][meta.id] = tightCropRegion(srcObj, width * b[0], height * b[1], width * b[2], height * b[3]);
           }
         }
-        let segs = findProjectionSegments(xProj, width, 0.01, 0.02);
-        if (segs.length > 4) {
-          segs = segs.sort((a, b) => (b.end - b.start) - (a.end - a.start)).slice(0, 4).sort((a, b) => a.start - b.start);
-        }
-        if (segs.length === 4) {
-          for (let i = 0; i < 4; i++) {
-            assets.houses[i + 1] = tightCropRegion(srcObj, segs[i].start, 0, segs[i].end - segs[i].start + 1, height);
-          }
-        } else {
-          // Proportional fallback for Lv.1..Lv.4
-          const splits = [0, 0.21, 0.44, 0.71, 1.0];
-          for (let i = 0; i < 4; i++) {
-            assets.houses[i + 1] = tightCropRegion(srcObj, width * splits[i], 0, width * (splits[i + 1] - splits[i]), height);
-          }
-        }
-        if (persist) await dbSet('houses', assets.houses);
-        document.getElementById('statusHouses').textContent = '✅ Lv.1〜4 自動切り出し済み';
-      } else if (type === 'props') {
-        // 1. Horizontal alpha projection to find 2 row bands
-        const yProj = new Int32Array(height);
-        for (let y = 0; y < height; y++) {
-          const off = y * width;
-          for (let x = 0; x < width; x++) {
-            if (data[(off + x) * 4 + 3] > 20) yProj[y]++;
-          }
-        }
-        let rows = findProjectionSegments(yProj, height, 0.015, 0.08);
-        if (rows.length > 2) {
-          rows = rows.sort((a, b) => (b.end - b.start) - (a.end - a.start)).slice(0, 2).sort((a, b) => a.start - b.start);
-        }
-        if (rows.length !== 2) {
-          rows = [{ start: 0, end: Math.floor(height * 0.5) - 1 }, { start: Math.floor(height * 0.5), end: height - 1 }];
-        }
-
-        // 2. Vertical alpha projection within each row band to find 4 prop clusters
-        for (let r = 0; r < 2; r++) {
-          const rb = rows[r];
-          const xProj = new Int32Array(width);
-          for (let y = rb.start; y <= rb.end; y++) {
-            const off = y * width;
-            for (let x = 0; x < width; x++) {
-              if (data[(off + x) * 4 + 3] > 20) xProj[x]++;
-            }
-          }
-          let cols = findProjectionSegments(xProj, width, 0.01, 0.02);
-          if (cols.length > 4) {
-            cols = cols.sort((a, b) => (b.end - b.start) - (a.end - a.start)).slice(0, 4).sort((a, b) => a.start - b.start);
-          }
-          if (cols.length !== 4) {
-            cols = [0, 1, 2, 3].map(c => ({ start: Math.floor(width * c * 0.25), end: Math.floor(width * (c + 1) * 0.25) - 1 }));
-          }
-          for (let c = 0; c < 4; c++) {
-            const meta = PROPS_META[r * 4 + c];
-            assets.props[meta.id] = tightCropRegion(srcObj, cols[c].start, rb.start, cols[c].end - cols[c].start + 1, rb.end - rb.start + 1);
-          }
-        }
-        if (persist) await dbSet('props', assets.props);
-        document.getElementById('statusProps').textContent = '✅ 全8種 自動切り出し済み';
       }
     }
 
-    async function handleMultiUpload(fileList) {
-      const files = Array.from(fileList || []);
-      if (!files.length) return;
-      showToast('PNG素材を自動解析＆切り出し中...');
-      for (const file of files) {
-        const dataUrl = await new Promise(res => {
-          const r = new FileReader();
-          r.onload = e => res(e.target.result);
-          r.readAsDataURL(file);
-        });
-        const img = await loadImg(dataUrl);
-        if (!img) continue;
-        const srcObj = removeWhiteBgToCanvas(img);
-        const type = analyzeSheetType(file.name, srcObj);
-        await processSheet(type, img, true);
-      }
-      syncAllUI();
-      showToast('✨ PNG素材の読み込みが完了しました！');
-    }
-
-    function handleSingleUpload(type, input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = async e => {
-        const img = await loadImg(e.target.result);
-        if (img) {
-          await processSheet(type, img, true);
-          syncAllUI();
-          showToast('✨ 素材を切り出し＆保存しました！');
-        }
-      };
-      r.readAsDataURL(file);
-      input.value = '';
-    }
-
-    async function clearAssets() {
-      await dbClear();
-      assets.islands = { spring: null, summer: null, autumn: null, winter: null };
-      assets.houses = {
-        normal: { 1: null, 2: null, 3: null, 4: null },
-        winter: { 1: null, 2: null, 3: null, 4: null }
-      };
-      assets.props = { spring: {}, summer: {}, autumn: {}, winter: {} };
-      SEASONS.forEach(s => {
-        const si = document.getElementById(`statusIsland_${s}`);
-        if (si) si.textContent = '未読み込み';
-        const sp = document.getElementById(`statusProps_${s}`);
-        if (sp) sp.textContent = '未読み込み';
-      });
-      document.getElementById('statusHouses_normal').textContent = '未読み込み';
-      document.getElementById('statusHouses_winter').textContent = '未読み込み';
-      syncAllUI();
-      showToast('保存済みのPNG素材をクリアしました');
-    }
-
-    // Try loading local files on GitHub Pages if IndexedDB is empty
     async function tryAutoFetchLocalAssets() {
       const candidates = {
         island_spring: ['./images/3287.png', './3287.png', './images/island_spring.png'],
@@ -2572,23 +2304,19 @@
         houses_winter: ['./images/3296.png', './3296.png', './images/houses_winter.png']
       };
 
-      for (const [type, urls] of Object.entries(candidates)) {
-        const already = type.startsWith('island_') ? !!assets.islands[type.split('_')[1]]
-          : (type.startsWith('houses_') ? !!assets.houses[type.split('_')[1]][1]
-          : !!assets.props[type.split('_')[1]]?.flowerbed);
-        if (already) continue;
+      await Promise.all(Object.entries(candidates).map(async ([type, urls]) => {
         for (const url of urls) {
           const img = await loadImg(url);
           if (img) {
-            await processSheet(type, img, true);
+            processSheet(type, img);
             break;
           }
         }
-      }
+      }));
     }
 
     /* =========================================================================
-       4. TIME-OF-DAY BACKGROUND SYSTEM
+       4. TIME-OF-DAY & SEASON EFFECTS
        ========================================================================= */
     function resolveTimeOfDay() {
       if (state.todMode !== 'auto') return state.todMode;
@@ -2605,8 +2333,9 @@
       rect.className = `backdrop-rect tod-${tod}`;
 
       const badge = document.getElementById('todBadgeBtn');
-      const labels = { morning: '🌅 朝', day: '☀️ 昼', evening: '🌇 夕方', night: '🌙 夜' };
-      badge.textContent = state.todMode === 'auto' ? `${labels[tod]} (自動)` : labels[tod];
+      const labels = { morning: '朝', day: '昼', evening: '夕方', night: '夜' };
+      const txt = state.todMode === 'auto' ? `${labels[tod]} (自動)` : labels[tod];
+      badge.innerHTML = `${svgIcon(tod, 13, '#F27D52')}<span>${txt}</span>`;
 
       const cel = document.getElementById('skyCelestialSvg');
       if (tod === 'morning') {
@@ -2655,7 +2384,7 @@
       const order = ['auto', 'spring', 'summer', 'autumn', 'winter'];
       const next = order[(order.indexOf(state.seasonMode) + 1) % order.length];
       setSeasonMode(next);
-      const names = { auto: '自動（3時間で四季が一巡）', spring: '🌸 春', summer: '🌻 夏', autumn: '🍁 秋', winter: '❄️ 冬' };
+      const names = { auto: '自動（リアルタイムの季節）', spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
       showToast(`季節モード：${names[next]}`);
     }
 
@@ -2668,16 +2397,14 @@
         }
       });
       saveState();
-      showToast(`✨ ${SEASON_META[srcSeason].label}の配置を春夏秋冬すべてにコピーしました！`);
+      showToast(`${SEASON_META[srcSeason].label}の配置を全季節へコピーしました`);
     }
 
     function renderSeasonEffects(season) {
       const meta = SEASON_META[season];
       const badge = document.getElementById('seasonBadgeBtn');
-      const rem = getSeasonRemainingMin();
-      badge.textContent = state.seasonMode === 'auto'
-        ? `${meta.icon} ${meta.label} (あと${rem}分)`
-        : `${meta.icon} ${meta.label}`;
+      const labelTxt = state.seasonMode === 'auto' ? `${meta.label} (自動)` : meta.label;
+      badge.innerHTML = `${svgIcon(season, 13, meta.color)}<span>${labelTxt}</span>`;
 
       const stTitle = document.getElementById('stageSeasonTitle');
       stTitle.textContent = meta.title;
@@ -2685,9 +2412,10 @@
 
       const remEl = document.getElementById('seasonRemainLabel');
       if (remEl) {
+        const month = new Date().getMonth() + 1;
         remEl.textContent = state.seasonMode === 'auto'
-          ? `現在 ${meta.icon}${meta.label}・次の季節まであと${rem}分`
-          : `手動プレビュー中（${meta.icon}${meta.label}）`;
+          ? `リアルタイム連動中（${month}月・${meta.label}）`
+          : `手動プレビュー中（${meta.label}）`;
       }
 
       document.querySelectorAll('#seasonSelector .chip-btn').forEach(b => {
@@ -2697,9 +2425,8 @@
         b.classList.toggle('active', b.dataset.season === season);
       });
       const decLbl = document.getElementById('decorateSeasonLabel');
-      if (decLbl) decLbl.textContent = `${meta.icon} ${meta.label}`;
+      if (decLbl) decLbl.textContent = meta.label;
 
-      // Seasonal SVG Particles
       const svg = document.getElementById('seasonParticlesSvg');
       if (!svg) return;
       if (season === 'spring') {
@@ -2726,7 +2453,7 @@
     }
 
     /* =========================================================================
-       5. STAGE RENDERING (HOUSE-RELATIVE SVG OVERLAY!)
+       6. STAGE RENDERING (HOUSE-RELATIVE SVG OVERLAY)
        ========================================================================= */
     function getActiveDisplayLevel() {
       return (activeTab === 'decorate' && previewLevel) ? previewLevel : state.houseLevel;
@@ -2743,7 +2470,6 @@
       renderTimeOfDay();
       renderSeasonEffects(season);
 
-      // Base island PNG (per-season) or fallback SVG
       const baseImg = document.getElementById('islandBaseImg');
       const fallbackSvg = document.getElementById('fallbackIslandSvg');
       const islandSrc = getIslandImage(season);
@@ -2775,8 +2501,8 @@
         el.style.zIndex = pos.z != null ? pos.z : meta.z;
         const flipStyle = pos.flipX ? 'transform: scaleX(-1);' : '';
         el.innerHTML = `
-          ${isSel ? `<div class="edit-selection-tag">✨ ${dispName}</div>` : ''}
-          ${src ? `<img src="${src}" alt="${dispName}" style="${flipStyle}" />` : `<div style="background:rgba(255,255,255,0.9); border-radius:10px; padding:4px; text-align:center; font-size:18px; ${flipStyle}">🌿</div>`}
+          ${isSel ? `<div class="edit-selection-tag">${dispName}</div>` : ''}
+          ${src ? `<img src="${src}" alt="${dispName}" style="${flipStyle}" />` : `<div style="background:rgba(255,255,255,0.92); border-radius:10px; padding:6px; display:flex; align-items:center; justify-content:center; ${flipStyle}">${svgIcon('leaf', 18, '#77B75B')}</div>`}
         `;
         el.onpointerdown = e => {
           if (!editMode) return;
@@ -2786,12 +2512,12 @@
         };
         el.onclick = () => {
           if (editMode) return;
-          showStageTip(`✨ ${dispName}`);
+          showStageTip(dispName);
         };
         layer.appendChild(el);
       });
 
-      // 2. Render House Wrapper + House-Relative SVG Overlay (Wind-Up Key + Smoke)
+      // 2. Render House Wrapper + House-Relative SVG Overlay
       const lv = getActiveDisplayLevel();
       const cfg = state.levelConfig[lv];
       const houseSrc = getHouseImage(lv, season);
@@ -2805,7 +2531,7 @@
       houseWrap.style.top = `${cfg.y}%`;
       houseWrap.style.width = `${cfg.scale}%`;
 
-      const selTagHtml = isHouseSel ? `<div class="edit-selection-tag">🏡 おうち Lv.${lv}</div>` : '';
+      const selTagHtml = isHouseSel ? `<div class="edit-selection-tag">おうち Lv.${lv}</div>` : '';
       if (houseSrc) {
         houseWrap.innerHTML = `${selTagHtml}<img src="${houseSrc}" alt="${cfg.name}" />`;
       } else {
@@ -2822,14 +2548,12 @@
         `;
       }
 
-      // House-local SVG overlay (viewBox 0 0 100 100 maps directly to house wrapper 0..100%)
       const svgNS = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(svgNS, 'svg');
       svg.setAttribute('class', `house-svg-overlay ${timerRunning ? 'timer-running' : ''}`);
       svg.setAttribute('viewBox', '0 0 100 100');
       svg.setAttribute('preserveAspectRatio', 'none');
 
-      // Lineless faint light-gray chimney smoke
       const smScale = cfg.smokeScale || 1.0;
       const smokeHtml = `
         <g transform="translate(${cfg.smokeX}, ${cfg.smokeY}) scale(${smScale})">
@@ -2840,7 +2564,6 @@
         </g>
       `;
 
-      // Golden-yellow flat-vector wind-up key
       const keyHtml = state.showKey ? `
         <g transform="translate(${cfg.keyX}, ${cfg.keyY}) scale(${cfg.keyScale})">
           <rect x="-2.2" y="0" width="4.4" height="9" rx="1.8" fill="#E2A933"></rect>
@@ -2856,14 +2579,14 @@
       svg.innerHTML = smokeHtml + keyHtml;
       houseWrap.appendChild(svg);
 
-      // Draggable Handles for Key & Smoke (visible in Edit Mode)
+      // Draggable Handles for Key & Smoke (Edit Mode)
       if (editMode) {
         if (state.showKey) {
           const kHandle = document.createElement('div');
           kHandle.className = `house-handle key-handle ${isKeySel ? 'selected' : ''}`;
           kHandle.style.left = `${cfg.keyX}%`;
           kHandle.style.top = `${cfg.keyY}%`;
-          kHandle.innerHTML = `${isKeySel ? `<div class="edit-selection-tag">🔑 ねじ (Lv.${lv})</div>` : ''}🔑`;
+          kHandle.innerHTML = `${isKeySel ? `<div class="edit-selection-tag">ねじ (Lv.${lv})</div>` : ''}${svgIcon('key', 13, '#B4711C')}`;
           kHandle.onpointerdown = e => {
             e.stopPropagation();
             selectEditTarget({ type: 'key' });
@@ -2876,7 +2599,7 @@
         sHandle.className = `house-handle smoke-handle ${isSmokeSel ? 'selected' : ''}`;
         sHandle.style.left = `${cfg.smokeX}%`;
         sHandle.style.top = `${cfg.smokeY}%`;
-        sHandle.innerHTML = `${isSmokeSel ? `<div class="edit-selection-tag">💨 煙 (Lv.${lv})</div>` : ''}💨`;
+        sHandle.innerHTML = `${isSmokeSel ? `<div class="edit-selection-tag">煙 (Lv.${lv})</div>` : ''}${svgIcon('smoke', 13, '#5C6B78')}`;
         sHandle.onpointerdown = e => {
           e.stopPropagation();
           selectEditTarget({ type: 'smoke' });
@@ -2892,7 +2615,6 @@
         startStageDrag(e, { type: 'house' });
       };
 
-      // Tap-to-place wind-up key directly on house roof!
       houseWrap.onclick = e => {
         if (editMode) return;
         if (tapPlaceKeyMode) {
@@ -2904,30 +2626,29 @@
           syncLevelSliders();
           renderStage();
           saveState();
-          showToast(`🔑 Lv.${lv} のねじを (${kx}%, ${ky}%) に配置しました`);
+          showToast(`Lv.${lv} のねじを (${kx}%, ${ky}%) に配置しました`);
         } else {
-          showStageTip(`🏡 Lv.${lv} ${cfg.name}`);
+          showStageTip(`Lv.${lv} ${cfg.name}`);
         }
       };
 
       layer.appendChild(houseWrap);
 
-      // Update stage badges & import banner
       document.getElementById('stageLvBadge').textContent = `LV.${lv}`;
-      const hasAnyAssets = !!getIslandImage(season) && !!getHouseImage(1, season) && !!getPropImage('flowerbed', season);
-      document.getElementById('homeImportBanner').classList.toggle('hidden', hasAnyAssets);
       document.getElementById('tapModeBanner').classList.toggle('active', tapPlaceKeyMode && activeTab === 'decorate' && !editMode);
 
       document.getElementById('stageCard').classList.toggle('edit-mode', editMode);
       const editBtn = document.getElementById('editModeBtn');
       editBtn.classList.toggle('active', editMode);
-      editBtn.textContent = editMode ? '✓ かんりょう' : '✏️ へんしゅう';
+      editBtn.innerHTML = editMode
+        ? `${svgIcon('check', 13, '#FFFFFF')}<span>かんりょう</span>`
+        : `${svgIcon('edit', 13, 'currentColor')}<span>へんしゅう</span>`;
       document.getElementById('liveEditDock').classList.toggle('active', editMode);
       if (editMode) renderEditDock();
     }
 
     /* =========================================================================
-       5B. DIRECT TOUCH EDIT MODE (DRAG, PINCH-TO-ZOOM & LIVE DOCK)
+       7. DIRECT TOUCH EDIT MODE (DRAG, PINCH-TO-ZOOM & LIVE DOCK)
        ========================================================================= */
     function toggleEditMode(force) {
       editMode = typeof force === 'boolean' ? force : !editMode;
@@ -3182,40 +2903,37 @@
     function renderEditDock() {
       const lv = getActiveDisplayLevel();
       const season = resolveSeason();
-      const sMeta = SEASON_META[season];
       const layout = getCurrentLayout();
       const titleEl = document.getElementById('dockSelectedTitle');
-      if (selectedTarget.type === 'house') titleEl.textContent = `${sMeta.icon} おうち Lv.${lv}`;
-      else if (selectedTarget.type === 'key') titleEl.textContent = `🔑 ねじ (Lv.${lv})`;
-      else if (selectedTarget.type === 'smoke') titleEl.textContent = `💨 煙 (Lv.${lv})`;
+      if (selectedTarget.type === 'house') titleEl.innerHTML = `${svgIcon('house', 14, '#F27D52')}<span>おうち Lv.${lv}</span>`;
+      else if (selectedTarget.type === 'key') titleEl.innerHTML = `${svgIcon('key', 14, '#B4711C')}<span>ねじ (Lv.${lv})</span>`;
+      else if (selectedTarget.type === 'smoke') titleEl.innerHTML = `${svgIcon('smoke', 14, '#5C6B78')}<span>煙 (Lv.${lv})</span>`;
       else {
         const meta = PROPS_META.find(p => p.id === selectedTarget.id);
-        titleEl.textContent = `${sMeta.icon} ${meta ? getPropDisplayName(meta, season) : '小物'}`;
+        titleEl.innerHTML = `${svgIcon('leaf', 14, '#77B75B')}<span>${meta ? getPropDisplayName(meta, season) : '小物'}</span>`;
       }
 
-      // Target Switcher Pills
       const pillsEl = document.getElementById('dockTargetPills');
       const pills = [
-        { label: `🏡 おうち`, target: { type: 'house' }, active: selectedTarget.type === 'house' },
-        { label: `🔑 ねじ`, target: { type: 'key' }, active: selectedTarget.type === 'key' },
-        { label: `💨 煙`, target: { type: 'smoke' }, active: selectedTarget.type === 'smoke' }
+        { icon: 'house', label: 'おうち', target: { type: 'house' }, active: selectedTarget.type === 'house' },
+        { icon: 'key',   label: 'ねじ',   target: { type: 'key' },   active: selectedTarget.type === 'key' },
+        { icon: 'smoke', label: '煙',     target: { type: 'smoke' }, active: selectedTarget.type === 'smoke' }
       ];
       layout.placedProps.forEach(id => {
         const meta = PROPS_META.find(p => p.id === id);
         if (meta) {
-          pills.push({ label: `✨ ${getPropDisplayName(meta, season)}`, target: { type: 'prop', id }, active: selectedTarget.type === 'prop' && selectedTarget.id === id });
+          pills.push({ icon: 'leaf', label: getPropDisplayName(meta, season), target: { type: 'prop', id }, active: selectedTarget.type === 'prop' && selectedTarget.id === id });
         }
       });
       pillsEl.innerHTML = '';
       pills.forEach(p => {
         const b = document.createElement('button');
         b.className = `dock-pill ${p.active ? 'active' : ''}`;
-        b.textContent = p.label;
+        b.innerHTML = `${svgIcon(p.icon, 12, p.active ? '#FFFFFF' : 'currentColor')}<span>${p.label}</span>`;
         b.onclick = () => selectEditTarget(p.target);
         pillsEl.appendChild(b);
       });
 
-      // Scale slider
       const info = getSelectedScaleInfo();
       const range = document.getElementById('dockScaleRange');
       range.min = info.min;
@@ -3224,28 +2942,26 @@
       range.value = info.val;
       document.getElementById('dockScaleVal').textContent = info.label;
 
-      // Context actions
       const actWrap = document.getElementById('dockActionsWrap');
       if (selectedTarget.type === 'prop') {
         actWrap.innerHTML = `
           <button class="dock-act-btn" onclick="adjustSelectedPropLayer(4)">手前へ (z+)</button>
           <button class="dock-act-btn" onclick="adjustSelectedPropLayer(-4)">奥へ (z-)</button>
-          <button class="dock-act-btn" onclick="flipSelectedProp()">↔ 反転</button>
+          <button class="dock-act-btn" onclick="flipSelectedProp()">${svgIcon('flip', 11)}<span>反転</span></button>
           <button class="dock-act-btn danger" onclick="hideSelectedProp()">しまう</button>
         `;
       } else {
         actWrap.innerHTML = `
-          <button class="dock-act-btn" style="grid-column:1 / -1;" onclick="resetSelectedObject()">↺ 初期位置に戻す</button>
-          <button class="dock-act-btn" style="grid-column:1 / -1;" onclick="toggleKeyVisibility()">🔑 ねじ表示：${state.showKey ? 'ON' : 'OFF'}</button>
+          <button class="dock-act-btn" style="grid-column:1 / -1;" onclick="resetSelectedObject()">${svgIcon('reset', 11)}<span>初期位置に戻す</span></button>
+          <button class="dock-act-btn" style="grid-column:1 / -1;" onclick="toggleKeyVisibility()">${svgIcon('key', 11)}<span>ねじ表示：${state.showKey ? 'ON' : 'OFF'}</span></button>
         `;
       }
 
-      // Unlocked Item Tray
       document.getElementById('dockTrayCount').textContent = `${state.unlockedProps.length}種`;
       const trayEl = document.getElementById('dockItemTray');
       trayEl.innerHTML = '';
       if (!state.unlockedProps.length) {
-        trayEl.innerHTML = `<div style="font-size:10px; color:var(--text-muted); padding:6px 2px;">まだ小物がありません（ガチャやテスト解放で追加できます）</div>`;
+        trayEl.innerHTML = `<div style="font-size:10px; color:var(--text-muted); padding:6px 2px;">まだ小物がありません（ガチャで追加できます）</div>`;
       } else {
         state.unlockedProps.forEach(id => {
           const meta = PROPS_META.find(p => p.id === id);
@@ -3256,7 +2972,7 @@
           const chip = document.createElement('div');
           chip.className = `tray-chip ${placed ? 'placed' : ''}`;
           chip.innerHTML = `
-            ${src ? `<img src="${src}" alt="${dispName}" />` : '<span style="font-size:20px;">🌿</span>'}
+            ${src ? `<img src="${src}" alt="${dispName}" />` : `<div style="height:34px; display:flex; align-items:center;">${svgIcon('leaf', 20, '#77B75B')}</div>`}
             <span>${dispName}</span>
           `;
           chip.onclick = () => {
@@ -3278,7 +2994,7 @@
       state.houseLevel = lv;
       if (previewLevel) previewLevel = lv;
       syncAllUI();
-      showToast(`🏡 おうちを Lv.${lv} に切り替えました`);
+      showToast(`おうちを Lv.${lv} に切り替えました`);
     }
 
     function showStageTip(text) {
@@ -3290,7 +3006,7 @@
     }
 
     /* =========================================================================
-       6. SYNC ALL UI
+       8. SYNC ALL UI
        ========================================================================= */
     function syncAllUI() {
       document.getElementById('topLvPill').textContent = `LV.${state.houseLevel}`;
@@ -3299,6 +3015,7 @@
       document.getElementById('homeTotalMin').textContent = state.totalMin;
       document.getElementById('homeLvNum').textContent = state.houseLevel;
       document.getElementById('homeOwnedCount').textContent = state.unlockedProps.length;
+      document.getElementById('homeTotalSavedYen').textContent = (state.totalSavedYen || 0).toLocaleString();
 
       const runCard = document.getElementById('homeRunningCard');
       runCard.classList.toggle('show', timerRunning);
@@ -3321,12 +3038,12 @@
       renderStage();
       renderGachaTab();
       renderDecorateTab();
-      renderRecordsTab();
+      renderSettingsTab();
       saveState();
     }
 
     /* =========================================================================
-       7. TIMER SYSTEM (WIND-UP FOCUS TIMER)
+       9. TIMER SYSTEM
        ========================================================================= */
     function formatMMSS(sec) {
       const s = Math.max(0, Math.floor(sec));
@@ -3351,7 +3068,7 @@
 
       const rw = calcTimerReward(timerPreset);
       const hintEl = document.getElementById('timerRewardHint');
-      if (hintEl) hintEl.textContent = `完了で +${rw.coins}🪙`;
+      if (hintEl) hintEl.textContent = `完了で +${rw.coins}コイン`;
 
       const ringEl = document.getElementById('timerRing');
       if (ringEl) {
@@ -3361,7 +3078,7 @@
 
       const statusEl = document.getElementById('timerStatusBadge');
       const toggleBtn = document.getElementById('btnTimerToggle');
-      if (statusEl) statusEl.textContent = timerRunning ? '⚙️ ネジ回転中' : (timerRemain < timerPreset ? '一時停止中' : '待機中');
+      if (statusEl) statusEl.textContent = timerRunning ? 'ネジ回転中' : (timerRemain < timerPreset ? '一時停止中' : '待機中');
       if (toggleBtn) toggleBtn.textContent = timerRunning ? '一時停止' : (timerRemain < timerPreset ? '再開する' : 'スタート');
 
       const runCard = document.getElementById('homeRunningCard');
@@ -3430,23 +3147,53 @@
       state.todayMin += rw.mins;
       state.totalMin += rw.mins;
       state.logs.unshift({
+        type: 'timer',
         title: `作業：${state.category}（${rw.mins}分）`,
-        detail: `ごほうび +${rw.coins}🪙`,
+        detail: `ごほうび +${rw.coins}コイン`,
         time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
       });
 
       updateTimerView();
       syncAllUI();
       openModal(
-        'TIMER COMPLETE!',
-        `${state.category}（${rw.mins}分）達成！`,
-        `おつかれさまでした！ごほうびとして +${rw.coins}🪙 を受け取りました。`,
-        '<span style="font-size:46px;">🔑</span>'
+        'TIMER COMPLETE',
+        `${state.category}（${rw.mins}分）達成`,
+        `おつかれさまでした。ごほうびとして +${rw.coins}コインを受け取りました。`,
+        svgIcon('key', 44, '#F27D52')
       );
     }
 
     /* =========================================================================
-       8. GACHA & HOUSE UPGRADE
+       10. SAVING LOG (ON HOME SCREEN)
+       ========================================================================= */
+    function recordQuickSaving(memo, yen) {
+      const reward = Math.max(5, Math.round(yen / 10));
+      state.coins += reward;
+      state.totalSavedYen = (state.totalSavedYen || 0) + yen;
+      state.logs.unshift({
+        type: 'coin',
+        title: `節約：${memo}（¥${yen.toLocaleString()}）`,
+        detail: `ごほうび +${reward}コイン`,
+        time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
+      });
+      syncAllUI();
+      showToast(`節約を記録しました（+${reward}コイン）`);
+    }
+
+    function recordSaving() {
+      const memo = document.getElementById('savingMemo').value.trim() || 'プチ節約';
+      const yen = parseInt(document.getElementById('savingYen').value, 10);
+      if (!yen || yen <= 0) {
+        showToast('節約した金額（円）を入力してください');
+        return;
+      }
+      document.getElementById('savingMemo').value = '';
+      document.getElementById('savingYen').value = '';
+      recordQuickSaving(memo, yen);
+    }
+
+    /* =========================================================================
+       11. GACHA & HOUSE UPGRADE
        ========================================================================= */
     function renderGachaTab() {
       const lv = state.houseLevel;
@@ -3462,19 +3209,19 @@
         const card = document.createElement('div');
         card.className = `house-card ${i === lv ? 'current' : ''}`;
         card.innerHTML = `
-          <div class="house-thumb">${src ? `<img src="${src}" alt="Lv.${i}" />` : '<span style="font-size:26px;">🏡</span>'}</div>
+          <div class="house-thumb">${src ? `<img src="${src}" alt="Lv.${i}" />` : svgIcon('house', 28, '#F27D52')}</div>
           <div style="font-size:11px; font-weight:800;">Lv.${i} ${meta.name}</div>
-          <div style="font-size:10px; font-weight:700; color:${i <= lv ? 'var(--accent)' : 'var(--text-muted)'};">${i === lv ? '現在のおうち' : (i < lv ? '達成済み' : `必要 ${state.levelConfig[i - 1].cost}🪙`)}</div>
+          <div style="font-size:10px; font-weight:700; color:${i <= lv ? 'var(--accent)' : 'var(--text-muted)'};">${i === lv ? '現在のおうち' : (i < lv ? '達成済み' : `必要 ${state.levelConfig[i - 1].cost}コイン`)}</div>
         `;
         houseGrid.appendChild(card);
       }
 
       const upBtn = document.getElementById('btnUpgradeHouse');
       if (lv >= 4) {
-        upBtn.textContent = '✨ 最大レベル（Lv.4）達成済み！';
+        upBtn.textContent = '最大レベル（Lv.4）達成済み';
         upBtn.disabled = true;
       } else {
-        upBtn.textContent = `🔨 ${cfg.cost}コインで Lv.${lv + 1} に増築する`;
+        upBtn.textContent = `${cfg.cost}コインで Lv.${lv + 1} に増築する`;
         upBtn.disabled = state.coins < cfg.cost;
       }
 
@@ -3488,7 +3235,7 @@
         const card = document.createElement('div');
         card.className = 'prop-card';
         card.innerHTML = `
-          <div class="prop-thumb">${src ? `<img src="${src}" class="${owned ? '' : 'locked'}" alt="${dispName}" />` : '<span>🌿</span>'}</div>
+          <div class="prop-thumb">${src ? `<img src="${src}" class="${owned ? '' : 'locked'}" alt="${dispName}" />` : svgIcon('leaf', 24, owned ? '#77B75B' : '#B5BEC6')}</div>
           <div style="font-size:11px; font-weight:800;">${dispName}</div>
           <div style="font-size:10px; font-weight:700; color:${owned ? 'var(--green-accent)' : 'var(--text-muted)'};">${owned ? '所持済み' : '未所持'}</div>
         `;
@@ -3498,7 +3245,7 @@
 
     function pullGacha() {
       if (state.coins < 100) {
-        showToast('コインが足りません（100🪙必要です）');
+        showToast('コインが足りません（100コイン必要です）');
         return;
       }
       const btn = document.getElementById('btnPullGacha');
@@ -3521,7 +3268,6 @@
 
         if (isNew) {
           state.unlockedProps.push(won.id);
-          // Place in all 4 seasons initially so user can customize per season!
           SEASONS.forEach(s => {
             if (!state.seasonLayouts[s].placedProps.includes(won.id)) {
               state.seasonLayouts[s].placedProps.push(won.id);
@@ -3532,18 +3278,19 @@
         }
 
         state.logs.unshift({
+          type: 'gift',
           title: `ガチャ：${dispName}`,
-          detail: isNew ? 'NEW! 四季それぞれの島に配置されました' : '重複キャッシュバック +50🪙',
+          detail: isNew ? 'NEW 四季それぞれの島に配置されました' : '重複還元 +50コイン',
           time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
         });
         syncAllUI();
 
         const src = getPropImage(won.id, season);
         openModal(
-          isNew ? 'NEW ITEM!' : 'DUPLICATE BONUS',
+          isNew ? 'NEW ITEM' : 'DUPLICATE BONUS',
           dispName,
-          isNew ? '新しい小物を手に入れて島に配置しました！季節ごとに好きな位置へカスタマイズできます。' : 'すでに持っている小物のため、50🪙が戻ってきました！',
-          src ? `<img src="${src}" alt="${dispName}" />` : '<span style="font-size:44px;">🌿</span>'
+          isNew ? '新しい小物を手に入れて島に配置しました。季節ごとに好きな位置へカスタマイズできます。' : 'すでに持っている小物のため、50コインが戻ってきました。',
+          src ? `<img src="${src}" alt="${dispName}" />` : svgIcon('leaf', 44, '#77B75B')
         );
       }, 650);
     }
@@ -3552,30 +3299,31 @@
       if (state.houseLevel >= 4) return;
       const cost = state.levelConfig[state.houseLevel].cost;
       if (state.coins < cost) {
-        showToast(`コインが足りません（${cost}🪙必要です）`);
+        showToast(`コインが足りません（${cost}コイン必要です）`);
         return;
       }
       state.coins -= cost;
       state.houseLevel += 1;
       const newCfg = state.levelConfig[state.houseLevel];
       state.logs.unshift({
+        type: 'house',
         title: `おうち増築：Lv.${state.houseLevel} ${newCfg.name}`,
-        detail: `-${cost}🪙`,
+        detail: `-${cost}コイン`,
         time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
       });
       syncAllUI();
 
       const src = getHouseImage(state.houseLevel, resolveSeason());
       openModal(
-        `HOUSE LV.${state.houseLevel}!`,
+        `HOUSE LV.${state.houseLevel}`,
         newCfg.name,
-        'おうちが立派に増築されました！ホーム画面で新しい姿を見てみましょう。',
-        src ? `<img src="${src}" alt="Lv.${state.houseLevel}" />` : '<span style="font-size:44px;">🏡</span>'
+        'おうちが立派に増築されました。ホーム画面で新しい姿を見てみましょう。',
+        src ? `<img src="${src}" alt="Lv.${state.houseLevel}" />` : svgIcon('house', 44, '#F27D52')
       );
     }
 
     /* =========================================================================
-       9. DECORATE TAB & PER-LEVEL SLIDERS
+       12. DECORATE TAB & PER-LEVEL SLIDERS
        ========================================================================= */
     function selectEditLevel(lv) {
       previewLevel = lv;
@@ -3633,7 +3381,7 @@
     function toggleTapPlaceKey() {
       tapPlaceKeyMode = !tapPlaceKeyMode;
       const btn = document.getElementById('btnTapPlaceKey');
-      btn.textContent = tapPlaceKeyMode ? '🎯 タップでねじ配置：ON' : '🎯 タップでねじ配置：OFF';
+      btn.textContent = tapPlaceKeyMode ? 'タップでねじ配置：ON' : 'タップでねじ配置：OFF';
       btn.classList.toggle('active-accent', tapPlaceKeyMode);
       renderStage();
     }
@@ -3663,7 +3411,7 @@
         const card = document.createElement('div');
         card.className = 'prop-card';
         card.innerHTML = `
-          <div class="prop-thumb">${src ? `<img src="${src}" class="${owned ? '' : 'locked'}" />` : '<span>🌿</span>'}</div>
+          <div class="prop-thumb">${src ? `<img src="${src}" class="${owned ? '' : 'locked'}" />` : svgIcon('leaf', 24, owned ? '#77B75B' : '#B5BEC6')}</div>
           <div style="font-size:11px; font-weight:800;">${dispName}</div>
           ${owned
             ? `<button class="toggle-pill ${placed ? 'on' : ''}" style="width:100%;">${placed ? '表示中 (ON)' : 'しまう (OFF)'}</button>`
@@ -3684,7 +3432,7 @@
       const prev = sel.value;
       sel.innerHTML = '';
       PROPS_META.forEach(p => {
-        sel.innerHTML += `<option value="${p.id}">✨ ${getPropDisplayName(p, season)}</option>`;
+        sel.innerHTML += `<option value="${p.id}">${getPropDisplayName(p, season)}</option>`;
       });
       if (prev && PROPS_META.some(p => p.id === prev)) sel.value = prev;
       syncPropSliders();
@@ -3727,72 +3475,32 @@
       showToast(`${SEASON_META[resolveSeason()].label}の小物を初期位置に戻しました`);
     }
 
-    function resetPropPositions() {
-      state.propPos = {};
-      syncPropSliders();
-      renderStage();
-      saveState();
-      showToast('小物の配置を初期位置に戻しました');
-    }
-
     /* =========================================================================
-       10. RECORDS, SAVING LOG & DEBUG
+       13. SETTINGS & ACTIVITY LOG TAB
        ========================================================================= */
-    function recordSaving() {
-      const memo = document.getElementById('savingMemo').value.trim() || 'プチ節約';
-      const yen = parseInt(document.getElementById('savingYen').value, 10);
-      if (!yen || yen <= 0) { showToast('節約した金額（円）を入力してください'); return; }
-      const reward = Math.max(5, Math.round(yen / 10));
-      state.coins += reward;
-      state.logs.unshift({
-        title: `節約：${memo}（¥${yen.toLocaleString()}）`,
-        detail: `ごほうび +${reward}🪙`,
-        time: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
-      });
-      document.getElementById('savingMemo').value = '';
-      document.getElementById('savingYen').value = '';
-      syncAllUI();
-      showToast(`🪙 節約記録！+${reward}コイン獲得`);
-    }
-
-    function renderRecordsTab() {
-      const season = resolveSeason();
-      const gal = document.getElementById('assetThumbGallery');
-      const items = [];
-      const isl = getIslandImage(season);
-      if (isl) items.push({ label: `${SEASON_META[season].label}の島`, src: isl });
-      for (let i = 1; i <= 4; i++) {
-        const hs = getHouseImage(i, season);
-        if (hs) items.push({ label: `おうちLv.${i}`, src: hs });
-      }
-      PROPS_META.forEach(p => {
-        const ps = getPropImage(p.id, season);
-        if (ps) items.push({ label: getPropDisplayName(p, season), src: ps });
-      });
-
-      gal.innerHTML = items.map(it => `
-        <div class="thumb-item">
-          <img src="${it.src}" alt="${it.label}" />
-          <span>${it.label}</span>
-        </div>
-      `).join('');
-
+    function renderSettingsTab() {
       const list = document.getElementById('sessionLogList');
-      list.innerHTML = state.logs.slice(0, 20).map(l => `
-        <div class="log-row">
-          <div>
-            <div style="font-size:12px; font-weight:800;">${l.title}</div>
-            <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">${l.detail}</div>
+      list.innerHTML = state.logs.slice(0, 20).map(l => {
+        const icName = l.type || 'house';
+        return `
+          <div class="log-row">
+            <div class="log-row-left">
+              <span class="log-ic-badge">${svgIcon(icName, 14, '#5C6B78')}</span>
+              <div style="min-width:0;">
+                <div style="font-size:12px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${l.title}</div>
+                <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">${l.detail}</div>
+              </div>
+            </div>
+            <span style="font-size:10px; font-weight:700; color:#9AA3AB; flex-shrink:0;">${l.time}</span>
           </div>
-          <span style="font-size:10px; font-weight:700; color:#9AA3AB;">${l.time}</span>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function addCoins(amount) {
       state.coins += amount;
       syncAllUI();
-      showToast(`🪙 +${amount}コインを追加しました`);
+      showToast(`+${amount}コインを追加しました`);
     }
 
     function unlockAllProps() {
@@ -3805,22 +3513,7 @@
         });
       });
       syncAllUI();
-      showToast('🎁 全9種の小物をアンロック＆全季節に配置しました！');
-    }
-
-    function addCoins(amount) {
-      state.coins += amount;
-      syncAllUI();
-      showToast(`🪙 +${amount}コインを追加しました`);
-    }
-
-    function unlockAllProps() {
-      PROPS_META.forEach(p => {
-        if (!state.unlockedProps.includes(p.id)) state.unlockedProps.push(p.id);
-        if (!state.placedProps.includes(p.id)) state.placedProps.push(p.id);
-      });
-      syncAllUI();
-      showToast('🎁 全8種の小物をアンロック＆配置しました！');
+      showToast('全9種の小物をアンロックして全季節に配置しました');
     }
 
     function resetAllData() {
@@ -3832,7 +3525,7 @@
     }
 
     /* =========================================================================
-       11. NAVIGATION, MODAL, TOAST & INIT
+       14. NAVIGATION, MODAL, TOAST & INIT
        ========================================================================= */
     function switchTab(tab) {
       activeTab = tab;
@@ -3844,7 +3537,7 @@
         if (tab !== 'home') editMode = false;
         const btn = document.getElementById('btnTapPlaceKey');
         if (btn) {
-          btn.textContent = '🎯 タップでねじ配置：OFF';
+          btn.textContent = 'タップでねじ配置：OFF';
           btn.classList.remove('active-accent');
         }
       }
@@ -3856,7 +3549,7 @@
       document.getElementById('mainScroll').scrollTop = 0;
       if (tab === 'decorate') renderDecorateTab();
       if (tab === 'gacha') renderGachaTab();
-      if (tab === 'records') renderRecordsTab();
+      if (tab === 'settings') renderSettingsTab();
       renderStage();
     }
 
@@ -3880,54 +3573,20 @@
       document.getElementById('resultModal').classList.remove('open');
     }
 
-    // Drag & Drop on stage
-    const stageEl = document.getElementById('stageCard');
-    stageEl.addEventListener('dragover', e => { e.preventDefault(); stageEl.classList.add('drag-over'); });
-    stageEl.addEventListener('dragleave', () => stageEl.classList.remove('drag-over'));
-    stageEl.addEventListener('drop', e => {
-      e.preventDefault();
-      stageEl.classList.remove('drag-over');
-      if (e.dataTransfer && e.dataTransfer.files.length) handleMultiUpload(e.dataTransfer.files);
-    });
-
     window.onload = async function () {
-      const keys = [
-        'island_spring', 'island_summer', 'island_autumn', 'island_winter',
-        'houses_normal', 'houses_winter',
-        'props_spring', 'props_summer', 'props_autumn', 'props_winter'
-      ];
-      const loaded = await Promise.all(keys.map(k => dbGet(k)));
-      keys.forEach((k, idx) => {
-        const val = loaded[idx];
-        if (!val) return;
-        if (k.startsWith('island_')) {
-          const s = k.split('_')[1];
-          assets.islands[s] = val;
-          const st = document.getElementById(`statusIsland_${s}`);
-          if (st) st.textContent = '✅ 透過＆自動トリミング済み';
-        } else if (k.startsWith('houses_')) {
-          const hKey = k.split('_')[1];
-          assets.houses[hKey] = val;
-          const st = document.getElementById(`statusHouses_${hKey}`);
-          if (st) st.textContent = '✅ Lv.1〜4 (2×2) 自動切り出し済み';
-        } else if (k.startsWith('props_')) {
-          const s = k.split('_')[1];
-          assets.props[s] = val;
-          const st = document.getElementById(`statusProps_${s}`);
-          if (st) st.textContent = '✅ 全9種 自動切り出し済み';
-        }
-      });
-
-      await tryAutoFetchLocalAssets();
       updateTimerView();
       syncAllUI();
 
-      // Auto-refresh season (3h cycle) & time-of-day every 30 seconds
+      // Load seasonal PNG assets directly from GitHub repository (./images/ or ./)
+      await tryAutoFetchLocalAssets();
+      syncAllUI();
+
+      // Auto-refresh real-time season & time-of-day every 60 seconds
       setInterval(() => {
         if (state.seasonMode === 'auto' || state.todMode === 'auto') {
           renderStage();
         }
-      }, 30000);
+      }, 60000);
     };
   </script>
 </body>
