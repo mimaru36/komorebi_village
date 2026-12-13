@@ -487,6 +487,25 @@
       z-index: 2;
       width: 100%;
       aspect-ratio: 4 / 3;
+      overflow: visible;
+    }
+    .island-sticker-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+    }
+
+    .island-base-img,
+    .fallback-island-svg {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      transform: translate(-50%, -50%);
+      width: 82%;
+      height: auto;
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 12px 18px rgba(35, 42, 52, 0.14));
     }
     .island-sticker-wrap {
       position: absolute;
@@ -1422,7 +1441,7 @@
 
           <!-- Pop-Out Isometric Island Layer -->
           <div class="island-viewport">
-            <div id="islandStickerWrap" class="island-sticker-wrap has-outline">
+            <div id="islandStickerWrap" class="island-sticker-wrap">
               <!-- Built-in SVG Fallback Island -->
               <svg id="fallbackIslandSvg" class="fallback-island-svg" viewBox="0 0 360 280" fill="none">
                 <polygon points="180,38 326,112 180,186 34,112" fill="#92D36E"/>
@@ -2005,62 +2024,62 @@
     };
 
     const PROPS_META = [
-      { id: 'flowerbed',  name: '花壇',             x: 50, y: 74, w: 18, z: 40 },
-      { id: 'fountain',   name: '噴水',             x: 29, y: 58, w: 14, z: 32 },
-      { id: 'bench',      name: 'ベンチ＆アーバー', x: 24, y: 45, w: 14, z: 28 },
-      { id: 'waterwheel', name: '水車',             x: 57, y: 60, w: 14, z: 35 },
-      { id: 'shrubs',     name: '低木',             x: 73, y: 54, w: 12, z: 30 },
-      { id: 'birdtree',   name: '鳥のいる木',       x: 63, y: 24, w: 17, z: 15 },
-      { id: 'fence',      name: '白い柵',           x: 42, y: 18, w: 14, z: 12 },
-      { id: 'windmill',   name: '風車',             x: 53, y: 12, w: 13, z: 10 },
-      { id: 'seasonal',   name: '季節の飾り',       x: 34, y: 46, w: 13, z: 33, seasonNames: { spring: '春の小花プランター', summer: 'ひまわり柵', autumn: '秋のかぼちゃ', winter: '雪の白い柵(角)' } }
+      { id: 'flowerbed',  name: '花壇',             x: 50, y: 75, w: 18, z: 40 },
+      { id: 'fountain',   name: '噴水',             x: 29, y: 59, w: 14, z: 32 },
+      { id: 'bench',      name: 'ベンチ＆アーバー', x: 24, y: 46, w: 14, z: 28 },
+      { id: 'waterwheel', name: '水車',             x: 57, y: 61, w: 14, z: 35 },
+      { id: 'shrubs',     name: '低木',             x: 73, y: 55, w: 12, z: 30 },
+      { id: 'birdtree',   name: '鳥のいる木',       x: 63, y: 26, w: 17, z: 15 },
+      { id: 'fence',      name: '白い柵',           x: 42, y: 20, w: 14, z: 12 },
+      { id: 'windmill',   name: '風車',             x: 53, y: 17, w: 13, z: 10 },
+      { id: 'seasonal',   name: '季節の飾り',       x: 34, y: 47, w: 13, z: 33, seasonNames: { spring: '春の小花プランター', summer: 'ひまわり柵', autumn: '秋のかぼちゃ', winter: '雪の白い柵(角)' } }
     ];
 
-    // Normalized bounding boxes [rx, ry, rw, rh] for 3291..3294 seasonal prop sheets
+    // Normalized bounding boxes [rx, ry, rw, rh] carefully aligned to 3291..3294 seasonal prop sheets
     const SEASON_PROP_BOXES = {
       spring: {
-        birdtree:   [0.02, 0.04, 0.24, 0.48],
-        windmill:   [0.27, 0.09, 0.16, 0.39],
-        waterwheel: [0.43, 0.13, 0.17, 0.34],
-        fountain:   [0.60, 0.11, 0.18, 0.36],
-        bench:      [0.79, 0.09, 0.19, 0.39],
-        flowerbed:  [0.51, 0.47, 0.27, 0.33],
-        shrubs:     [0.78, 0.47, 0.10, 0.17],
+        birdtree:   [0.02, 0.04, 0.24, 0.47],
+        windmill:   [0.27, 0.09, 0.16, 0.38],
+        waterwheel: [0.44, 0.13, 0.16, 0.33],
+        fountain:   [0.61, 0.12, 0.17, 0.34],
+        bench:      [0.79, 0.10, 0.19, 0.37],
+        flowerbed:  [0.52, 0.48, 0.25, 0.31],
+        shrubs:     [0.79, 0.48, 0.09, 0.16],
         fence:      [0.04, 0.80, 0.19, 0.14],
         seasonal:   [0.25, 0.57, 0.14, 0.20]
       },
       summer: {
         birdtree:   [0.03, 0.05, 0.22, 0.49],
         windmill:   [0.26, 0.13, 0.14, 0.34],
-        waterwheel: [0.41, 0.14, 0.17, 0.33],
-        fountain:   [0.58, 0.13, 0.19, 0.34],
+        waterwheel: [0.42, 0.14, 0.16, 0.32],
+        fountain:   [0.59, 0.13, 0.18, 0.34],
         bench:      [0.78, 0.10, 0.20, 0.38],
-        flowerbed:  [0.19, 0.46, 0.32, 0.28],
-        shrubs:     [0.46, 0.76, 0.10, 0.18],
-        fence:      [0.65, 0.69, 0.16, 0.26],
-        seasonal:   [0.04, 0.57, 0.20, 0.38]
+        flowerbed:  [0.31, 0.47, 0.20, 0.24],
+        shrubs:     [0.46, 0.77, 0.09, 0.16],
+        fence:      [0.65, 0.70, 0.16, 0.24],
+        seasonal:   [0.04, 0.58, 0.19, 0.36]
       },
       autumn: {
-        birdtree:   [0.02, 0.05, 0.23, 0.57],
-        windmill:   [0.25, 0.06, 0.16, 0.37],
-        waterwheel: [0.41, 0.07, 0.18, 0.36],
-        fountain:   [0.59, 0.07, 0.19, 0.36],
-        bench:      [0.78, 0.06, 0.20, 0.40],
-        flowerbed:  [0.31, 0.60, 0.28, 0.35],
-        shrubs:     [0.58, 0.60, 0.10, 0.18],
-        fence:      [0.78, 0.44, 0.20, 0.29],
-        seasonal:   [0.40, 0.44, 0.11, 0.15]
+        birdtree:   [0.02, 0.05, 0.23, 0.56],
+        windmill:   [0.25, 0.06, 0.16, 0.36],
+        waterwheel: [0.42, 0.07, 0.17, 0.35],
+        fountain:   [0.60, 0.07, 0.18, 0.35],
+        bench:      [0.79, 0.06, 0.19, 0.39],
+        flowerbed:  [0.31, 0.61, 0.27, 0.33],
+        shrubs:     [0.58, 0.61, 0.10, 0.17],
+        fence:      [0.78, 0.45, 0.20, 0.27],
+        seasonal:   [0.40, 0.45, 0.11, 0.14]
       },
       winter: {
-        birdtree:   [0.04, 0.05, 0.21, 0.47],
+        birdtree:   [0.04, 0.05, 0.21, 0.46],
         windmill:   [0.29, 0.07, 0.18, 0.42],
         waterwheel: [0.52, 0.09, 0.18, 0.38],
         fountain:   [0.75, 0.08, 0.21, 0.39],
         bench:      [0.04, 0.54, 0.21, 0.42],
         flowerbed:  [0.26, 0.56, 0.30, 0.38],
-        shrubs:     [0.57, 0.54, 0.14, 0.21],
+        shrubs:     [0.58, 0.54, 0.13, 0.20],
         fence:      [0.82, 0.72, 0.16, 0.24],
-        seasonal:   [0.83, 0.53, 0.15, 0.22]
+        seasonal:   [0.83, 0.53, 0.15, 0.21]
       }
     };
 
@@ -2238,7 +2257,9 @@
       function isBgWhite(i) {
         const r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
         if (a < 15) return true;
-        return r >= 247 && g >= 247 && b >= 247;
+        const maxC = Math.max(r, g, b);
+        const minC = Math.min(r, g, b);
+        return r >= 250 && g >= 250 && b >= 250 && (maxC - minC) <= 4;
       }
 
       for (let x = 0; x < w; x++) {
@@ -2274,8 +2295,8 @@
             const maxC = Math.max(d[i], d[i + 1], d[i + 2]);
             const minC = Math.min(d[i], d[i + 1], d[i + 2]);
             const lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
-            if (lum > 232 && (maxC - minC) < 12) {
-              d[i + 3] = Math.round(d[i + 3] * Math.max(0, (250 - lum) / 18));
+            if (lum > 240 && (maxC - minC) <= 6) {
+              d[i + 3] = Math.round(d[i + 3] * Math.max(0, (252 - lum) / 12));
             }
           }
         }
@@ -2285,18 +2306,70 @@
       return { canvas: c, data: d, width: w, height: h };
     }
 
-    function tightCropRegion(srcObj, rx, ry, rw, rh) {
+    function tightCropRegion(srcObj, rx, ry, rw, rh, cleanEdgeStrays = false) {
       const { canvas, data, width, height } = srcObj;
       const x0 = Math.max(0, Math.floor(rx));
       const y0 = Math.max(0, Math.floor(ry));
       const x1 = Math.min(width - 1, Math.ceil(rx + rw));
       const y1 = Math.min(height - 1, Math.ceil(ry + rh));
+      const regW = Math.max(1, x1 - x0 + 1);
+      const regH = Math.max(1, y1 - y0 + 1);
 
-      let minX = x1, maxX = x0, minY = y1, maxY = y0, found = false;
-      for (let y = y0; y <= y1; y++) {
-        const rowOff = y * width;
-        for (let x = x0; x <= x1; x++) {
-          if (data[(rowOff + x) * 4 + 3] > 20) {
+      // Copy region to temporary canvas so we can optionally remove stray fragments touching the crop border
+      const temp = document.createElement('canvas');
+      temp.width = regW;
+      temp.height = regH;
+      const tCtx = temp.getContext('2d', { willReadFrequently: true });
+      tCtx.drawImage(canvas, x0, y0, regW, regH, 0, 0, regW, regH);
+      const tImg = tCtx.getImageData(0, 0, regW, regH);
+      const td = tImg.data;
+
+      if (cleanEdgeStrays) {
+        const compId = new Int32Array(regW * regH);
+        const q = new Int32Array(regW * regH);
+        let curId = 0;
+        const comps = [];
+        for (let y = 0; y < regH; y++) {
+          for (let x = 0; x < regW; x++) {
+            const idx = y * regW + x;
+            if (compId[idx] !== 0 || td[idx * 4 + 3] <= 20) continue;
+            curId++;
+            let h = 0, t = 0, count = 0, touchesBorder = false;
+            compId[idx] = curId;
+            q[t++] = idx;
+            while (h < t) {
+              const p = q[h++];
+              const px = p % regW;
+              const py = (p - px) / regW;
+              count++;
+              if (px === 0 || px === regW - 1 || py === 0 || py === regH - 1) touchesBorder = true;
+              if (px > 0 && compId[p - 1] === 0 && td[(p - 1) * 4 + 3] > 20) { compId[p - 1] = curId; q[t++] = p - 1; }
+              if (px < regW - 1 && compId[p + 1] === 0 && td[(p + 1) * 4 + 3] > 20) { compId[p + 1] = curId; q[t++] = p + 1; }
+              if (py > 0 && compId[p - regW] === 0 && td[(p - regW) * 4 + 3] > 20) { compId[p - regW] = curId; q[t++] = p - regW; }
+              if (py < regH - 1 && compId[p + regW] === 0 && td[(p + regW) * 4 + 3] > 20) { compId[p + regW] = curId; q[t++] = p + regW; }
+            }
+            comps.push({ id: curId, count, touchesBorder });
+          }
+        }
+        const maxCount = comps.reduce((m, c) => Math.max(m, c.count), 0);
+        const removeIds = new Set();
+        comps.forEach(c => {
+          // Remove small neighbor fragments clipped at the crop boundary
+          if (c.touchesBorder && c.count < maxCount * 0.22) removeIds.add(c.id);
+        });
+        if (removeIds.size > 0) {
+          for (let i = 0; i < compId.length; i++) {
+            if (removeIds.has(compId[i])) td[i * 4 + 3] = 0;
+          }
+          tCtx.putImageData(tImg, 0, 0);
+        }
+      }
+
+      let minX = regW - 1, maxX = 0, minY = regH - 1, maxY = 0, found = false;
+      for (let y = 0; y < regH; y++) {
+        const rowOff = y * regW;
+        for (let x = 0; x < regW; x++) {
+          if (td[(rowOff + x) * 4 + 3] > 20) {
             if (x < minX) minX = x;
             if (x > maxX) maxX = x;
             if (y < minY) minY = y;
@@ -2306,17 +2379,17 @@
         }
       }
 
-      if (!found) return canvas.toDataURL('image/png');
+      if (!found) return temp.toDataURL('image/png');
       const pad = 2;
       const tx = Math.max(0, minX - pad);
       const ty = Math.max(0, minY - pad);
-      const tw = Math.min(width - tx, maxX - minX + 1 + pad * 2);
-      const th = Math.min(height - ty, maxY - minY + 1 + pad * 2);
+      const tw = Math.min(regW - tx, maxX - minX + 1 + pad * 2);
+      const th = Math.min(regH - ty, maxY - minY + 1 + pad * 2);
 
       const out = document.createElement('canvas');
       out.width = tw;
       out.height = th;
-      out.getContext('2d').drawImage(canvas, tx, ty, tw, th, 0, 0, tw, th);
+      out.getContext('2d').drawImage(temp, tx, ty, tw, th, 0, 0, tw, th);
       return out.toDataURL('image/png');
     }
 
@@ -2326,15 +2399,15 @@
 
       if (type.startsWith('island_')) {
         const season = type.split('_')[1];
-        assets.islands[season] = tightCropRegion(srcObj, 0, 0, width, height);
+        assets.islands[season] = tightCropRegion(srcObj, 0, 0, width, height, false);
       } else if (type === 'houses_normal' || type === 'houses_winter') {
         const key = type === 'houses_winter' ? 'winter' : 'normal';
         const hw = width / 2;
         const hh = height / 2;
-        assets.houses[key][1] = tightCropRegion(srcObj, 0,  0,  hw, hh);
-        assets.houses[key][2] = tightCropRegion(srcObj, hw, 0,  hw, hh);
-        assets.houses[key][3] = tightCropRegion(srcObj, 0,  hh, hw, hh);
-        assets.houses[key][4] = tightCropRegion(srcObj, hw, hh, hw, hh);
+        assets.houses[key][1] = tightCropRegion(srcObj, 0,  0,  hw, hh, false);
+        assets.houses[key][2] = tightCropRegion(srcObj, hw, 0,  hw, hh, false);
+        assets.houses[key][3] = tightCropRegion(srcObj, 0,  hh, hw, hh, false);
+        assets.houses[key][4] = tightCropRegion(srcObj, hw, hh, hw, hh, false);
       } else if (type.startsWith('props_')) {
         const season = type.split('_')[1];
         const boxes = SEASON_PROP_BOXES[season] || SEASON_PROP_BOXES.spring;
@@ -2342,7 +2415,7 @@
         for (const meta of PROPS_META) {
           const b = boxes[meta.id];
           if (b) {
-            assets.props[season][meta.id] = tightCropRegion(srcObj, width * b[0], height * b[1], width * b[2], height * b[3]);
+            assets.props[season][meta.id] = tightCropRegion(srcObj, width * b[0], height * b[1], width * b[2], height * b[3], true);
           }
         }
       }
