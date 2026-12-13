@@ -1267,6 +1267,41 @@
       flex-shrink: 0;
     }
 
+    /* Asset Load Diagnostic Grid (Settings Tab) */
+    .asset-status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .asset-status-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .status-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .status-pill.ok {
+      background: #E9F7E4;
+      color: #3E7D2C;
+    }
+    .status-pill.ng {
+      background: #FDECEB;
+      color: var(--danger);
+    }
+
     /* Toast & Modal */
     .toast {
       position: absolute;
@@ -1854,8 +1889,19 @@
           </div>
         </div>
 
+        <!-- Asset Load Status (GitHub Diagnostic) -->
+        <div class="card-box tint">
+          <div class="section-head" style="margin-bottom:6px;">
+            <h2 class="section-title">画像読み込み状態（確認用）</h2>
+            <button class="btn-soft" style="padding:4px 10px; font-size:10px;" onclick="reloadGitHubAssets()">再読み込み</button>
+          </div>
+          <p class="section-sub" style="margin-bottom:8px;">GitHub上の <code>images/</code> または同じ階層から自動検出します</p>
+          <div id="assetStatusGrid" class="asset-status-grid"></div>
+          <div id="assetDiagThumbs" class="thumb-gallery"></div>
+        </div>
+
         <!-- Activity Logs -->
-        <div class="card-box">
+        <div class="card-box" style="margin-bottom:0;">
           <h2 class="section-title" style="margin-bottom:10px;">最近の活動ログ</h2>
           <div id="sessionLogList"></div>
         </div>
@@ -2027,6 +2073,12 @@
       props: { spring: {}, summer: {}, autumn: {}, winter: {} }
     };
 
+    const assetLoadStatus = {
+      island_spring: null, island_summer: null, island_autumn: null, island_winter: null,
+      props_spring: null,  props_summer: null,  props_autumn: null,  props_winter: null,
+      houses_normal: null, houses_winter: null
+    };
+
     function cloneDefaults() {
       return JSON.parse(JSON.stringify(DEFAULT_LEVEL_CONFIG));
     }
@@ -2154,7 +2206,6 @@
     function loadImg(src) {
       return new Promise(res => {
         const img = new Image();
-        img.crossOrigin = 'anonymous';
         img.onload = () => res(img);
         img.onerror = () => res(null);
         img.src = src;
@@ -2162,8 +2213,15 @@
     }
 
     function removeWhiteBgToCanvas(img) {
-      const w = img.naturalWidth || img.width;
-      const h = img.naturalHeight || img.height;
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      // Resize oversized images to keep BFS fast and memory-safe on mobile
+      const maxDim = 1400;
+      if (w > maxDim || h > maxDim) {
+        const ratio = Math.min(maxDim / w, maxDim / h);
+        w = Math.max(1, Math.round(w * ratio));
+        h = Math.max(1, Math.round(h * ratio));
+      }
       const c = document.createElement('canvas');
       c.width = w;
       c.height = h;
@@ -2176,13 +2234,11 @@
       const queue = new Int32Array(w * h);
       let head = 0, tail = 0;
 
+      // Strict pure-white check so winter snow highlights are preserved
       function isBgWhite(i) {
         const r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
         if (a < 15) return true;
-        const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
-        const minC = r < g ? (r < b ? r : b) : (g < b ? g : b);
-        const lum = (r + g + b) / 3;
-        return lum >= 242 && (maxC - minC) < 18;
+        return r >= 247 && g >= 247 && b >= 247;
       }
 
       for (let x = 0; x < w; x++) {
@@ -2215,9 +2271,11 @@
           const i = p * 4;
           if (d[i + 3] === 0) continue;
           if (d[(p - 1) * 4 + 3] === 0 || d[(p + 1) * 4 + 3] === 0 || d[(p - w) * 4 + 3] === 0 || d[(p + w) * 4 + 3] === 0) {
+            const maxC = Math.max(d[i], d[i + 1], d[i + 2]);
+            const minC = Math.min(d[i], d[i + 1], d[i + 2]);
             const lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
-            if (lum > 218) {
-              d[i + 3] = Math.round(d[i + 3] * Math.max(0, (246 - lum) / 28));
+            if (lum > 232 && (maxC - minC) < 12) {
+              d[i + 3] = Math.round(d[i + 3] * Math.max(0, (250 - lum) / 18));
             }
           }
         }
@@ -2291,28 +2349,52 @@
     }
 
     async function tryAutoFetchLocalAssets() {
-      const candidates = {
-        island_spring: ['./images/3287.png', './3287.png', './images/island_spring.png'],
-        island_summer: ['./images/3288.png', './3288.png', './images/island_summer.png'],
-        island_autumn: ['./images/3289.png', './3289.png', './images/island_autumn.png'],
-        island_winter: ['./images/3290.png', './3290.png', './images/island_winter.png'],
-        props_spring:  ['./images/3291.png', './3291.png', './images/props_spring.png'],
-        props_summer:  ['./images/3292.png', './3292.png', './images/props_summer.png'],
-        props_autumn:  ['./images/3293.png', './3293.png', './images/props_autumn.png'],
-        props_winter:  ['./images/3294.png', './3294.png', './images/props_winter.png'],
-        houses_normal: ['./images/3295.png', './3295.png', './images/houses_normal.png'],
-        houses_winter: ['./images/3296.png', './3296.png', './images/houses_winter.png']
+      const baseNames = {
+        island_spring: ['island_spring', '3287'],
+        island_summer: ['island_summer', '3288'],
+        island_autumn: ['island_autumn', '3289'],
+        island_winter: ['island_winter', '3290'],
+        props_spring:  ['props_spring',  '3291'],
+        props_summer:  ['props_summer',  '3292'],
+        props_autumn:  ['props_autumn',  '3293'],
+        props_winter:  ['props_winter',  '3294'],
+        houses_normal: ['houses_normal', '3295'],
+        houses_winter: ['houses_winter', '3296']
       };
+      const dirs = ['./images/', './'];
+      const exts = ['.png', '.webp', '.jpg', '.jpeg', '.PNG'];
 
-      await Promise.all(Object.entries(candidates).map(async ([type, urls]) => {
+      await Promise.all(Object.entries(baseNames).map(async ([type, names]) => {
+        assetLoadStatus[type] = null;
+        const urls = [];
+        for (const dir of dirs) {
+          for (const name of names) {
+            for (const ext of exts) {
+              urls.push(`${dir}${name}${ext}`);
+            }
+          }
+        }
         for (const url of urls) {
           const img = await loadImg(url);
           if (img) {
-            processSheet(type, img);
-            break;
+            try {
+              processSheet(type, img);
+              assetLoadStatus[type] = url.replace(/^\.\//, '');
+              break;
+            } catch (err) {
+              console.warn(`Asset process error (${type} @ ${url}):`, err);
+            }
           }
         }
       }));
+    }
+
+    async function reloadGitHubAssets() {
+      showToast('画像を再読み込みしています...');
+      await tryAutoFetchLocalAssets();
+      syncAllUI();
+      const loadedCount = Object.values(assetLoadStatus).filter(Boolean).length;
+      showToast(`${loadedCount} / 10 枚の画像を読み込みました`);
     }
 
     /* =========================================================================
@@ -2480,6 +2562,20 @@
       } else {
         baseImg.style.display = 'none';
         fallbackSvg.style.display = 'block';
+        const fallbackPalettes = {
+          spring: ['#97D975', '#A8E28A', '#7CC05A', '#6AAE4A'],
+          summer: ['#7EC85A', '#92D66E', '#64AE44', '#549A37'],
+          autumn: ['#DFB459', '#EAC36B', '#C49540', '#AE8033'],
+          winter: ['#EAF5FC', '#F5FAFE', '#CFE6F5', '#BBD9EE']
+        };
+        const pal = fallbackPalettes[season] || fallbackPalettes.spring;
+        const polys = fallbackSvg.querySelectorAll('polygon');
+        if (polys.length >= 6) {
+          polys[0].setAttribute('fill', pal[0]);
+          polys[1].setAttribute('fill', pal[1]);
+          polys[4].setAttribute('fill', pal[2]);
+          polys[5].setAttribute('fill', pal[3]);
+        }
       }
 
       const layer = document.getElementById('spritesLayer');
@@ -3479,6 +3575,48 @@
        13. SETTINGS & ACTIVITY LOG TAB
        ========================================================================= */
     function renderSettingsTab() {
+      // Asset Load Diagnostic Status
+      const statusLabels = [
+        ['island_spring', '春の島'],
+        ['island_summer', '夏の島'],
+        ['island_autumn', '秋の島'],
+        ['island_winter', '冬の島'],
+        ['props_spring',  '春の小物'],
+        ['props_summer',  '夏の小物'],
+        ['props_autumn',  '秋の小物'],
+        ['props_winter',  '冬の小物'],
+        ['houses_normal', '通常おうち'],
+        ['houses_winter', '冬おうち']
+      ];
+      const statusGrid = document.getElementById('assetStatusGrid');
+      if (statusGrid) {
+        statusGrid.innerHTML = statusLabels.map(([key, label]) => {
+          const loadedPath = assetLoadStatus[key];
+          return `
+            <div class="asset-status-item" title="${loadedPath || '未検出'}">
+              <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${label}</span>
+              <span class="status-pill ${loadedPath ? 'ok' : 'ng'}">${loadedPath ? 'OK' : '未検出'}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Show cropped thumbnails of current season props to verify slicing
+      const thumbEl = document.getElementById('assetDiagThumbs');
+      if (thumbEl) {
+        const s = resolveSeason();
+        const items = PROPS_META.map(p => ({
+          name: getPropDisplayName(p, s),
+          src: assets.props[s]?.[p.id] || null
+        })).filter(it => it.src);
+        thumbEl.innerHTML = items.map(it => `
+          <div class="thumb-item">
+            <img src="${it.src}" alt="${it.name}" />
+            <span>${it.name}</span>
+          </div>
+        `).join('');
+      }
+
       const list = document.getElementById('sessionLogList');
       list.innerHTML = state.logs.slice(0, 20).map(l => {
         const icName = l.type || 'house';
