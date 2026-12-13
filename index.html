@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>こもれび村 (Komorebi Village)</title>
+  <meta name="theme-color" content="#FFFDFB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Loomi" />
+  <title>Loomi</title>
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="./images/icon.png" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="./images/icon.png" />
+  <link id="dynamicManifest" rel="manifest" href="" />
   <style>
     /* =========================================================================
        1. DESIGN TOKENS & RESET (Soft Pastel Editorial UI Kit Palette)
@@ -106,17 +113,32 @@
 
     .top-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.03em;
       color: var(--navy);
     }
 
     .top-badges {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
+
+    .pill-install {
+      border: none;
+      background: var(--surface-soft);
+      color: var(--navy);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.16s ease;
+    }
+    .pill-install:active { transform: scale(0.92); background: var(--accent-soft); }
 
     .pill-lv {
       background: var(--navy);
@@ -210,7 +232,6 @@
       user-select: none;
     }
 
-    /* Island-top minimal Rank & EXP progress header */
     .stage-rank-header {
       display: flex;
       align-items: center;
@@ -309,7 +330,6 @@
       background: linear-gradient(180deg, #272E45 0%, #3E4561 100%);
     }
 
-    /* Subtle current time quietly placed inside the backdrop */
     .stage-quiet-clock {
       position: absolute;
       top: 12px;
@@ -327,32 +347,6 @@
     .backdrop-rect.tod-morning .stage-quiet-clock {
       color: rgba(38, 45, 66, 0.36);
       text-shadow: none;
-    }
-
-    .backdrop-rect {
-      position: absolute;
-      width: 92%;
-      height: 54%;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      border-radius: 24px;
-      overflow: hidden;
-      z-index: 1;
-      transition: background 0.5s ease;
-    }
-
-    .backdrop-rect.tod-morning {
-      background: linear-gradient(180deg, #A9D6F5 0%, #E8F1DF 60%, #FCE5CD 100%);
-    }
-    .backdrop-rect.tod-day {
-      background: linear-gradient(180deg, #7CC3F2 0%, #BFE4FA 100%);
-    }
-    .backdrop-rect.tod-evening {
-      background: linear-gradient(180deg, #5F6896 0%, #D98175 55%, #F7C186 100%);
-    }
-    .backdrop-rect.tod-night {
-      background: linear-gradient(180deg, #35394D 0%, #464B60 100%);
     }
 
     .sky-celestial {
@@ -417,17 +411,6 @@
       color: #FFFFFF;
       box-shadow: 0 4px 12px rgba(38, 45, 66, 0.2);
     }
-    .stage-pill-btn:active { transform: scale(0.95); }
-
-    .edit-mode-btn { top: 10px; left: 16px; z-index: 26; }
-    .edit-mode-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(242, 125, 82, 0.32);
-    }
-    .tod-badge-btn { top: 10px; right: 16px; }
-    .season-badge-btn { top: 44px; right: 16px; padding: 4px 11px; }
 
     .season-particles-svg {
       position: absolute;
@@ -484,7 +467,6 @@
       pointer-events: none;
     }
     .stage-card.edit-mode .edit-hint-pill { display: block; }
-    .stage-card.edit-mode .stage-label-bottom { opacity: 0.25; }
 
     .stage-card.edit-mode .iso-sprite,
     .stage-card.edit-mode .house-wrapper {
@@ -1019,39 +1001,8 @@
       padding: 4px 11px;
       border-radius: 999px;
       border: none;
-    }
-
-    .budget-summary-box {
-      background: #FFFFFF;
-      border: none;
-      border-radius: 18px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-
-    .budget-bar-track, .exp-bar-track {
-      width: 100%;
-      height: 7px;
-      background: #F2E4DC;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-
-    .budget-bar-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.3s ease, background-color 0.25s ease;
-    }
-    .budget-bar-fill.warn { background: #E9A854; }
-    .budget-bar-fill.over { background: var(--danger); }
-
-    .exp-bar-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.35s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .grocery-list {
@@ -1146,7 +1097,7 @@
       background: #FFFFFF;
       border: none;
       border-radius: 20px;
-      padding: 11px 12px;
+      padding: 12px 13px;
       text-align: left;
       cursor: pointer;
       display: flex;
@@ -1156,9 +1107,13 @@
       transition: transform 0.14s ease;
     }
     .chore-btn:active { transform: scale(0.96); }
+    .chore-text {
+      min-width: 0;
+      white-space: nowrap;
+    }
     .chore-ic {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: var(--navy);
       color: #FFFFFF;
@@ -1450,6 +1405,26 @@
       color: var(--gold-text);
     }
 
+    .pwa-install-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pwa-icon-preview {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(105, 68, 62, 0.12);
+    }
+    .pwa-icon-preview img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
     .toast {
       position: absolute;
       top: 14px;
@@ -1516,12 +1491,15 @@
     <header class="top-bar">
       <div class="top-brand">
         <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path d="M3 11L12 4L21 11V20C21 20.55 20.55 21 20 21H4C3.45 21 3 20.55 3 20V11Z" fill="#FFF1EB" stroke="#F27D52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M9 21V14H15V21" stroke="#F27D52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 11L12 4L21 11V20C21 20.55 20.55 21 20 21H4C3.45 21 3 20.55 3 20V11Z" fill="#FFF1EB" stroke="#E8836B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 21V14H15V21" stroke="#E8836B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <h1 class="top-title">こもれび村</h1>
+        <h1 class="top-title">Loomi</h1>
       </div>
       <div class="top-badges">
+        <button id="topInstallBtn" class="pill-install" onclick="triggerPwaInstall()" title="ホーム画面に追加（ダウンロード）" aria-label="ホーム画面に追加">
+          <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </button>
         <span id="topLvPill" class="pill-lv">LV.1</span>
         <span class="pill-coin">
           <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none">
@@ -1543,7 +1521,7 @@
         <div id="stageCard" class="stage-card">
           <!-- Island Top: Minimal Rank Number + Progress Bar + Edit Button -->
           <div class="stage-rank-header">
-            <div class="stage-rank-group" aria-label="村ランクと経験値">
+            <div class="stage-rank-group" aria-label="ランクと経験値">
               <span id="homeRankNum" class="stage-rank-num">1</span>
               <div class="stage-rank-bar-wrap">
                 <div class="stage-rank-bar-track">
@@ -1590,7 +1568,7 @@
                   <ellipse cx="122" cy="152" rx="10" ry="5" fill="#E6DEC8"/>
                 </svg>
 
-                <img id="islandBaseImg" class="island-base-img" style="display:none;" alt="こもれび村の島" />
+                <img id="islandBaseImg" class="island-base-img" style="display:none;" alt="Loomiの島" />
 
                 <svg class="water-shimmer-svg" viewBox="0 0 400 300" fill="none">
                   <rect class="water-glint" x="252" y="128" width="4" height="16" rx="2" fill="#FFFFFF" opacity="0.55"/>
@@ -1686,35 +1664,6 @@
             <div id="homeRunningClock" style="font-size:22px; font-weight:800; font-variant-numeric:tabular-nums;">25:00</div>
           </div>
 
-          <!-- 今日の食費（値段入力画面・2,000円以下で経験値獲得） -->
-          <div class="card-box gold" style="margin-bottom:0;">
-            <div class="section-head">
-              <h2 class="section-title" style="color:var(--gold-text);">
-                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B4711C" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                  <line x1="3" y1="6" x2="21" y2="6"></line>
-                  <path d="M16 10a4 4 0 0 1-8 0"></path>
-                </svg>
-                <span>今日の食費（2,000円以下）</span>
-              </h2>
-              <span class="saving-total-pill">達成 <span id="homeBudgetDays">0</span>回</span>
-            </div>
-            <p class="section-sub" style="color:#8F6B2E;">買い物の値段を入力して合計2,000円以下で確定すると経験値（EXP）がたまります</p>
-
-            <div class="budget-summary-box">
-              <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px;">
-                <div>
-                  <span style="font-size:10px; font-weight:800; color:var(--text-muted);">今日の食費合計</span>
-                  <div style="font-size:20px; font-weight:800; color:var(--text-main); line-height:1.2;">
-                    ¥<span id="groceryTotalYen">0</span>
-                    <span style="font-size:11px; font-weight:700; color:var(--text-muted);"> / ¥2,000</span>
-                  </div>
-                </div>
-                <span id="groceryBudgetStatus" class="status-pill ok">あと ¥2,000</span>
-              </div>
-              <div class="budget-bar-track">
-                <div id="groceryBudgetBar" class="budget-bar-fill" style="width:0%;"></div>
-              </div>
           <!-- 今日の食費（シンプルな金額入力＋プラスボタン） -->
           <div class="card-box gold" style="margin-bottom:0;">
             <div class="section-head" style="margin-bottom:10px;">
@@ -1747,23 +1696,22 @@
 
           <!-- 家事でガチャポイントをためる -->
           <div class="card-box tint" style="margin-bottom:0;">
-            <div class="section-head">
+            <div class="section-head" style="margin-bottom:10px;">
               <h2 class="section-title">
                 <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
                 </svg>
-                <span>家事でガチャポイントをためる</span>
+                <span>家事ポイント</span>
               </h2>
-              <span class="saving-total-pill" style="border-color:#DCE7EA; color:var(--text-main);">今日 <span id="homeChoresCount">0</span>回</span>
+              <span class="saving-total-pill">今日 <span id="homeChoresCount">0</span>回</span>
             </div>
-            <p class="section-sub">掃除 ＞ 洗濯 ＞ 買い物 ＞ 料理 の順でポイントが多くたまります</p>
             <div class="chore-grid">
               <button class="chore-btn" onclick="recordChore('clean')">
                 <span class="chore-ic">
                   <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 4.5 5 5"></path><path d="M5 19l8-8"></path><path d="M3 21l3-1 5-5-2-2-5 5-1 3z"></path><path d="M18 3l3 3"></path></svg>
                 </span>
-                <div>
-                  <div style="font-size:12px; font-weight:800; color:var(--text-main);">掃除</div>
+                <div class="chore-text">
+                  <div style="font-size:13px; font-weight:800; color:var(--text-main);">掃除</div>
                   <div style="font-size:11px; font-weight:800; color:var(--accent);">+50 P</div>
                 </div>
               </button>
@@ -1771,8 +1719,8 @@
                 <span class="chore-ic ic-2">
                   <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path></svg>
                 </span>
-                <div>
-                  <div style="font-size:12px; font-weight:800; color:var(--text-main);">洗濯</div>
+                <div class="chore-text">
+                  <div style="font-size:13px; font-weight:800; color:var(--text-main);">洗濯</div>
                   <div style="font-size:11px; font-weight:800; color:var(--accent);">+40 P</div>
                 </div>
               </button>
@@ -1780,8 +1728,8 @@
                 <span class="chore-ic ic-3">
                   <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                 </span>
-                <div>
-                  <div style="font-size:12px; font-weight:800; color:var(--text-main);">買い物</div>
+                <div class="chore-text">
+                  <div style="font-size:13px; font-weight:800; color:var(--text-main);">買い物</div>
                   <div style="font-size:11px; font-weight:800; color:var(--accent);">+30 P</div>
                 </div>
               </button>
@@ -1789,8 +1737,8 @@
                 <span class="chore-ic ic-4">
                   <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
                 </span>
-                <div>
-                  <div style="font-size:12px; font-weight:800; color:var(--text-main);">料理</div>
+                <div class="chore-text">
+                  <div style="font-size:13px; font-weight:800; color:var(--text-main);">料理</div>
                   <div style="font-size:11px; font-weight:800; color:var(--accent);">+20 P</div>
                 </div>
               </button>
@@ -1824,7 +1772,7 @@
           <div class="timer-ring-wrap">
             <svg class="timer-ring-svg" viewBox="0 0 180 180">
               <circle cx="90" cy="90" r="78" fill="none" stroke="#FFFFFF" stroke-width="11"></circle>
-              <circle id="timerRing" cx="90" cy="90" r="78" fill="none" stroke="#F27D52" stroke-width="11" stroke-linecap="round" stroke-dasharray="490.09" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.5s linear;"></circle>
+              <circle id="timerRing" cx="90" cy="90" r="78" fill="none" stroke="#E8836B" stroke-width="11" stroke-linecap="round" stroke-dasharray="490.09" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.5s linear;"></circle>
             </svg>
             <div class="timer-center">
               <div id="timerClock" class="timer-clock">25:00</div>
@@ -1863,11 +1811,11 @@
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
               <circle cx="18" cy="18" r="14" fill="#FFF8E6" stroke="#D99B2B" stroke-width="2.2"/>
               <path d="M4.5 18H31.5" stroke="#D99B2B" stroke-width="2.2"/>
-              <path d="M4.5 18C4.5 10.5 10.5 4.5 18 4.5C25.5 4.5 31.5 10.5 31.5 18H4.5Z" fill="#F27D52"/>
+              <path d="M4.5 18C4.5 10.5 10.5 4.5 18 4.5C25.5 4.5 31.5 10.5 31.5 18H4.5Z" fill="#E8836B"/>
               <circle cx="18" cy="18" r="4" fill="#FFFFFF" stroke="#D99B2B" stroke-width="2"/>
             </svg>
           </div>
-          <h2 class="section-title" style="justify-content:center; margin-bottom:4px;">村の小物ガチャ</h2>
+          <h2 class="section-title" style="justify-content:center; margin-bottom:4px;">Loomi 小物ガチャ</h2>
           <p class="section-sub" style="color:#8F6B2E;">家事でたまったポイントで回せます（柵・低木は最大5個まで出現）</p>
           <button id="btnPullGacha" class="btn-primary" onclick="pullGacha()">100ポイントでガチャを回す</button>
         </div>
@@ -1999,6 +1947,23 @@
 
       <!-- TAB 5: 設定 -->
       <section id="tab-settings" class="tab-panel pad-panel">
+        <!-- アプリとしてダウンロード（ホーム画面に追加） -->
+        <div class="card-box gold">
+          <div class="pwa-install-card">
+            <div class="pwa-icon-preview">
+              <img id="settingsPwaIconPreview" alt="Loomi アイコン" />
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:14px; font-weight:800; color:var(--navy);">Loomi をアプリとして追加</div>
+              <div style="font-size:11px; font-weight:700; color:var(--gold-text); margin-top:2px;">ホーム画面にアイコンを置いてすぐ起動できます</div>
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top:12px; padding:11px 14px;" onclick="triggerPwaInstall()">
+            <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>ホーム画面に追加（ダウンロード）</span>
+          </button>
+        </div>
+
         <div class="card-box">
           <div class="section-head" style="margin-bottom:6px;">
             <h2 class="section-title">季節設定（リアルタイム連動）</h2>
@@ -2103,8 +2068,197 @@
 
   <script>
     /* =========================================================================
-       0. CUSTOM SVG ICON LIBRARY (ZERO EMOJIS)
+       0. CUSTOM SVG ICON LIBRARY (ZERO EMOJIS) & PWA ICON SETUP
        ========================================================================= */
+    let deferredInstallPrompt = null;
+    let builtInLoomiIconPng = '';
+
+    function generateFlatLoomiIconPng() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+
+      // Soft warm cream-peach flat background
+      const grad = ctx.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, '#FDF1EA');
+      grad.addColorStop(1, '#FBE2D0');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Flat pastel sun
+      ctx.fillStyle = '#F7C998';
+      ctx.beginPath();
+      ctx.arc(308, 178, 72, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Flat pine tree behind house (left)
+      ctx.fillStyle = '#6FA063';
+      ctx.beginPath();
+      ctx.moveTo(148, 206);
+      ctx.lineTo(116, 304);
+      ctx.lineTo(180, 304);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#82B374';
+      ctx.beginPath();
+      ctx.moveTo(148, 176);
+      ctx.lineTo(124, 248);
+      ctx.lineTo(172, 248);
+      ctx.closePath();
+      ctx.fill();
+
+      // Isometric flat red cottage (left wall)
+      ctx.fillStyle = '#C9443A';
+      ctx.beginPath();
+      ctx.moveTo(160, 248);
+      ctx.lineTo(256, 296);
+      ctx.lineTo(256, 366);
+      ctx.lineTo(160, 318);
+      ctx.closePath();
+      ctx.fill();
+
+      // Right wall
+      ctx.fillStyle = '#AE3830';
+      ctx.beginPath();
+      ctx.moveTo(256, 296);
+      ctx.lineTo(352, 248);
+      ctx.lineTo(352, 318);
+      ctx.lineTo(256, 366);
+      ctx.closePath();
+      ctx.fill();
+
+      // Gable triangle
+      ctx.fillStyle = '#C9443A';
+      ctx.beginPath();
+      ctx.moveTo(160, 248);
+      ctx.lineTo(208, 198);
+      ctx.lineTo(256, 296);
+      ctx.closePath();
+      ctx.fill();
+
+      // Flat snow roof
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.moveTo(204, 190);
+      ctx.lineTo(304, 142);
+      ctx.lineTo(364, 242);
+      ctx.lineTo(260, 296);
+      ctx.closePath();
+      ctx.fill();
+
+      // Roof trim
+      ctx.strokeStyle = '#8F5043';
+      ctx.lineWidth = 10;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(150, 246);
+      ctx.lineTo(206, 190);
+      ctx.lineTo(260, 294);
+      ctx.stroke();
+
+      // Chimney
+      ctx.fillStyle = '#C9443A';
+      ctx.fillRect(274, 178, 28, 36);
+      ctx.fillStyle = '#9C322A';
+      ctx.fillRect(290, 178, 12, 36);
+
+      // Minimal flat windows
+      ctx.fillStyle = '#8F2D27';
+      ctx.fillRect(178, 278, 18, 24);
+      ctx.fillRect(216, 296, 18, 24);
+      ctx.fillRect(278, 296, 18, 24);
+      ctx.fillRect(316, 278, 18, 24);
+
+      // Flat "Loomi" wordmark
+      ctx.fillStyle = '#7E4A3E';
+      ctx.font = '800 72px "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Loomi', 256, 434);
+
+      return c.toDataURL('image/png');
+    }
+
+    async function initPwaSupport() {
+      builtInLoomiIconPng = generateFlatLoomiIconPng();
+      let iconHref = builtInLoomiIconPng;
+
+      // Prefer user-uploaded ./images/icon.png if available on GitHub
+      try {
+        await loadImageFromUrl('./images/icon.png');
+        iconHref = new URL('./images/icon.png', location.href).href;
+      } catch (e) {
+        try {
+          await loadImageFromUrl('./icon.png');
+          iconHref = new URL('./icon.png', location.href).href;
+        } catch (e2) {}
+      }
+
+      const fav = document.getElementById('dynamicFavicon');
+      const apple = document.getElementById('dynamicAppleIcon');
+      const preview = document.getElementById('settingsPwaIconPreview');
+      if (fav) fav.href = iconHref;
+      if (apple) apple.href = iconHref;
+      if (preview) preview.src = iconHref;
+
+      // Build dynamic Web App Manifest
+      try {
+        const manifest = {
+          name: 'Loomi',
+          short_name: 'Loomi',
+          description: '日々の食費・家事・作業で小さな島を育てる箱庭アプリ',
+          start_url: location.href.split('#')[0],
+          display: 'standalone',
+          background_color: '#FFFDFB',
+          theme_color: '#FFFDFB',
+          icons: [
+            { src: iconHref, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestEl = document.getElementById('dynamicManifest');
+        if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+      } catch (e) {}
+
+      // Hide top install button if already running as standalone installed app
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        const btn = document.getElementById('topInstallBtn');
+        if (btn) btn.style.display = 'none';
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    async function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const res = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (res && res.outcome === 'accepted') {
+          showToast('Loomi をホーム画面に追加しました！');
+        }
+        return;
+      }
+
+      const iconSrc = (document.getElementById('settingsPwaIconPreview')?.src) || builtInLoomiIconPng;
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const guideText = isIOS
+        ? 'Safari 下部の「共有」ボタンをタップし、「ホーム画面に追加」を選ぶと Loomi のアイコンがホーム画面に保存されます。'
+        : 'ブラウザ右上のメニュー（︙）から「ホーム画面に追加」または「アプリをインストール」を選ぶと、アプリとして起動できます。';
+
+      openModal(
+        'INSTALL APP',
+        'Loomi をホーム画面に追加',
+        guideText,
+        `<img src="${iconSrc}" alt="Loomi" style="border-radius:18px;" />`
+      );
+    }
+
     function svgIcon(name, size = 14, color = 'currentColor') {
       const attrs = `class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`;
       switch (name) {
@@ -2179,7 +2333,6 @@
       { id: 'seasonal',   name: '小花プランター',   x: 34, y: 47, w: 13, z: 33, maxCount: 1, seasonNames: { spring: '春の小花プランター', summer: '夏の小花プランター', autumn: '秋の小花プランター', winter: '雪の小花プランター' } }
     ];
 
-    // 3x3 square prop sheet layout (row-major)
     const PROP_GRID_3X3 = [
       'birdtree',  'seasonal',  'fountain',
       'bench',     'shrubs',    'fence',
@@ -2244,7 +2397,7 @@
         seasonLayouts: defaultSeasonLayouts(),
         levelConfig: cloneDefaults(),
         logs: [
-          { type: 'house', title: 'こもれび村へようこそ', detail: '初期ポイント +200', time: 'はじめ' }
+          { type: 'house', title: 'Loomi へようこそ', detail: '初期ポイント +200', time: 'はじめ' }
         ]
       };
     }
@@ -2308,7 +2461,6 @@
     let timerRunning = false;
     let timerId = null;
 
-    // Loaded image assets (in-memory, auto-loaded from GitHub ./images/ or ./)
     let assets = {
       islands: { spring: null, summer: null, autumn: null, winter: null },
       houses:  { normal: { 1: null, 2: null, 3: null, 4: null }, winter: { 1: null, 2: null, 3: null, 4: null } },
@@ -2353,24 +2505,9 @@
       syncAllUI();
     }
 
-    function cycleSeasonMode() {
-      const list = ['auto', 'spring', 'summer', 'autumn', 'winter'];
-      const idx = (list.indexOf(state.seasonMode) + 1) % list.length;
-      state.seasonMode = list[idx];
-      syncAllUI();
-      showToast(state.seasonMode === 'auto' ? '季節：リアルタイム自動' : `季節プレビュー：${SEASON_META[state.seasonMode].label}`);
-    }
-
     function setTimeOfDayMode(mode) {
       state.todMode = mode;
       syncAllUI();
-    }
-
-    function cycleTimeOfDay() {
-      const idx = (TOD_MODES.indexOf(state.todMode) + 1) % TOD_MODES.length;
-      state.todMode = TOD_MODES[idx];
-      syncAllUI();
-      showToast(state.todMode === 'auto' ? '時間帯：自動' : `時間帯：${TOD_INFO[state.todMode].label}`);
     }
 
     /* =========================================================================
@@ -2435,7 +2572,6 @@
       return transparentCorners >= 3;
     }
 
-    // Strict pure-white outer flood-fill so snow highlights stay intact
     function removeOuterWhiteBackground(canvas, strictSnow = false) {
       if (hasExistingTransparency(canvas)) return canvas;
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -2555,7 +2691,6 @@
     async function loadAllGitHubAssets() {
       assetDiagnostics = {};
 
-      // 1. Islands (4 seasons)
       const islandMap = {
         spring: ['island_spring', '3287'],
         summer: ['island_summer', '3288'],
@@ -2577,7 +2712,6 @@
         }
       }
 
-      // 2. Houses (Individual Lv.1-4 first, fallback to 2x2 sheet)
       for (const variant of ['normal', 'winter']) {
         const sheetNames = variant === 'normal' ? ['houses_normal', '3295'] : ['houses_winter', '3296'];
         let indivLoaded = 0;
@@ -2614,7 +2748,6 @@
         }
       }
 
-      // 3. Props 3x3 sheets (4 seasons) + dedicated soil flowerbeds
       const propSheetMap = {
         spring: ['props_spring', '3291'],
         summer: ['props_summer', '3292'],
@@ -2642,7 +2775,6 @@
           assetDiagnostics[`props_${s}`] = { label: `${SEASON_META[s].label}の小物`, status: 'ng', detail: 'エラー' };
         }
 
-        // Dedicated soil flowerbed override
         try {
           const fb = await loadFirstAvailableImage([`flowerbed_${s}`]);
           if (fb) {
@@ -2823,21 +2955,18 @@
       const cfg = state.levelConfig[lv] || DEFAULT_LEVEL_CFG[lv];
       const layout = getCurrentLayout();
 
-      // Backdrop & celestial
       const rect = document.getElementById('backdropRect');
       rect.className = `backdrop-rect tod-${tod}`;
       renderSkyCelestial(tod);
       renderSeasonParticles(season);
       updateStageClock();
 
-      // Top stage edit button
       const editBtn = document.getElementById('editModeBtn');
       editBtn.classList.toggle('active', editMode);
       editBtn.innerHTML = editMode
         ? `${svgIcon('check', 13, '#FFFFFF')}<span>かんりょう</span>`
         : `${svgIcon('edit', 13, 'currentColor')}<span>へんしゅう</span>`;
 
-      // Island base image
       const islandSrc = assets.islands[season] || assets.islands.spring || assets.islands.summer || assets.islands.autumn || assets.islands.winter;
       const baseImg = document.getElementById('islandBaseImg');
       const fallbackSvg = document.getElementById('fallbackIslandSvg');
@@ -2850,11 +2979,9 @@
         fallbackSvg.style.display = 'block';
       }
 
-      // Sprites layer (House + Props)
       const layer = document.getElementById('spritesLayer');
       layer.innerHTML = '';
 
-      // House wrapper
       const houseWrap = document.createElement('div');
       const isHouseSel = editMode && selectedTarget.type === 'house';
       houseWrap.className = `house-wrapper ${isHouseSel ? 'edit-selected' : ''} ${tapPlaceKeyMode ? 'tap-placing' : ''}`;
@@ -2897,7 +3024,6 @@
         <div class="house-handle smoke-handle ${editMode && selectedTarget.type === 'smoke' ? 'selected' : ''}" style="left:${cfg.smokeX}%; top:${cfg.smokeY}%;" title="煙をドラッグ">${svgIcon('smoke', 13, '#5C6B78')}</div>
       `;
 
-      // Handle events for key & smoke
       const keyHandle = houseWrap.querySelector('.key-handle');
       const smokeHandle = houseWrap.querySelector('.smoke-handle');
       keyHandle.onpointerdown = e => {
@@ -2938,7 +3064,6 @@
       };
       layer.appendChild(houseWrap);
 
-      // Placed props
       layout.placedProps.forEach(uid => {
         const meta = getPropMetaByUid(uid);
         if (!meta) return;
@@ -3070,7 +3195,6 @@
       saveState();
     });
 
-    // Two-finger pinch zoom on stage during edit mode
     let pinchCtx = null;
     function getTouchDist(t1, t2) {
       return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
@@ -3232,7 +3356,7 @@
       const layout = getCurrentLayout();
       const titleEl = document.getElementById('dockSelectedTitle');
 
-      if (selectedTarget.type === 'house') titleEl.innerHTML = `${svgIcon('house', 14, '#F27D52')}<span>おうち Lv.${lv}</span>`;
+      if (selectedTarget.type === 'house') titleEl.innerHTML = `${svgIcon('house', 14, '#E8836B')}<span>おうち Lv.${lv}</span>`;
       else if (selectedTarget.type === 'key') titleEl.innerHTML = `${svgIcon('key', 14, '#B4711C')}<span>ねじ (Lv.${lv})</span>`;
       else if (selectedTarget.type === 'smoke') titleEl.innerHTML = `${svgIcon('smoke', 14, '#5C6B78')}<span>煙 (Lv.${lv})</span>`;
       else titleEl.innerHTML = `${svgIcon('leaf', 14, '#77B75B')}<span>${getInstanceDisplayName(selectedTarget.id, season)}</span>`;
@@ -3263,7 +3387,6 @@
         pillsEl.appendChild(b);
       });
 
-      // Scale slider
       const info = getSelectedScaleInfo();
       const range = document.getElementById('dockScaleRange');
       range.min = info.min;
@@ -3272,7 +3395,6 @@
       range.value = info.val;
       document.getElementById('dockScaleVal').textContent = info.label;
 
-      // Context actions
       const actWrap = document.getElementById('dockActionsWrap');
       if (selectedTarget.type === 'prop') {
         actWrap.innerHTML = `
@@ -3288,7 +3410,6 @@
         `;
       }
 
-      // Item tray
       const trayEl = document.getElementById('dockItemTray');
       document.getElementById('dockTrayCount').textContent = `${state.unlockedProps.length}種`;
       trayEl.innerHTML = '';
@@ -3449,7 +3570,7 @@
         'FOCUS COMPLETE',
         `${state.category} ${rw.mins}分 完了`,
         `お疲れさまでした！ごほうびとして +${rw.points}ポイントを受け取りました。`,
-        svgIcon('timer', 44, '#F27D52')
+        svgIcon('timer', 44, '#E8836B')
       );
     }
 
@@ -3574,9 +3695,9 @@
           lvRes.rankedUp ? `RANK UP! RANK ${state.villageRank}` : 'BUDGET CLEAR',
           `食費 ¥${total.toLocaleString()} で達成`,
           lvRes.rankedUp
-            ? `2,000円以下を達成して +${rw.exp} EXP を獲得しました。さらに村ランクが ${state.villageRank} に上がり、ボーナス +${lvRes.bonusCoins}ポイントを受け取りました。`
+            ? `2,000円以下を達成して +${rw.exp} EXP を獲得しました。さらにランクが ${state.villageRank} に上がり、ボーナス +${lvRes.bonusCoins}ポイントを受け取りました。`
             : `2,000円以下を達成して +${rw.exp} EXP を受け取りました。`,
-          svgIcon(lvRes.rankedUp ? 'star' : 'bag', 44, '#F27D52')
+          svgIcon(lvRes.rankedUp ? 'star' : 'bag', 44, '#E8836B')
         );
       } else {
         state.logs.unshift({
@@ -3629,7 +3750,7 @@
         const card = document.createElement('div');
         card.className = `house-card ${i === lv ? 'current' : ''}`;
         card.innerHTML = `
-          <div class="house-thumb">${src ? `<img src="${src}" alt="Lv.${i}" />` : svgIcon('house', 26, i <= lv ? '#F27D52' : '#B5BEC6')}</div>
+          <div class="house-thumb">${src ? `<img src="${src}" alt="Lv.${i}" />` : svgIcon('house', 26, i <= lv ? '#E8836B' : '#B5BEC6')}</div>
           <div style="font-size:11px; font-weight:800;">Lv.${i} ${meta.name}</div>
           <div style="font-size:10px; font-weight:700; color:${i <= lv ? 'var(--green-accent)' : 'var(--text-muted)'};">${i === lv ? '現在のおうち' : (i < lv ? '達成済み' : `${meta.cost} P`)}</div>
         `;
@@ -3757,7 +3878,7 @@
         `HOUSE LEVEL ${nextLv}`,
         HOUSE_META[nextLv].name,
         'おうちが立派に増築されました！',
-        src ? `<img src="${src}" alt="Lv.${nextLv}" />` : svgIcon('house', 44, '#F27D52')
+        src ? `<img src="${src}" alt="Lv.${nextLv}" />` : svgIcon('house', 44, '#E8836B')
       );
     }
 
@@ -3979,7 +4100,6 @@
       keyRecBtn.textContent = state.showKey ? 'ON' : 'OFF';
       keyRecBtn.classList.toggle('on', state.showKey);
 
-      // Asset status grid
       const stGrid = document.getElementById('assetStatusGrid');
       stGrid.innerHTML = '';
       Object.values(assetDiagnostics).forEach(item => {
@@ -3989,7 +4109,6 @@
         stGrid.appendChild(div);
       });
 
-      // Current season 9 prop thumbnails
       const thumbsEl = document.getElementById('assetDiagThumbs');
       thumbsEl.innerHTML = '';
       PROPS_META.forEach(p => {
@@ -4004,7 +4123,6 @@
         thumbsEl.appendChild(d);
       });
 
-      // Logs
       const logList = document.getElementById('sessionLogList');
       logList.innerHTML = '';
       if (!state.logs || state.logs.length === 0) {
@@ -4015,7 +4133,7 @@
           row.className = 'log-row';
           row.innerHTML = `
             <div class="log-row-left">
-              <div class="log-ic-badge">${svgIcon(log.type || 'house', 15, '#F27D52')}</div>
+              <div class="log-ic-badge">${svgIcon(log.type || 'house', 15, '#E8836B')}</div>
               <div style="min-width:0;">
                 <div style="font-size:12px; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${log.title}</div>
                 <div style="font-size:10px; font-weight:700; color:var(--text-muted);">${log.detail}</div>
@@ -4078,7 +4196,6 @@
       });
       document.getElementById('topLvPill').textContent = `LV.${state.houseLevel}`;
 
-      // Island-top Rank & EXP progress bar
       const rank = state.villageRank || 1;
       const curExp = state.villageExp || 0;
       const needExp = getNeedExpForRank(rank);
@@ -4153,6 +4270,7 @@
        ========================================================================= */
     window.onload = function () {
       initPinchZoom();
+      initPwaSupport();
       updateTimerView();
       syncAllUI();
       loadAllGitHubAssets();
