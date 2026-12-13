@@ -52,7 +52,6 @@
       font-family: inherit;
     }
 
-    /* Inline SVG Icon Alignment */
     .ic {
       display: inline-block;
       vertical-align: middle;
@@ -85,7 +84,6 @@
       }
     }
 
-    /* Top Header Bar */
     .top-bar {
       flex-shrink: 0;
       display: flex;
@@ -139,7 +137,6 @@
       gap: 5px;
     }
 
-    /* Scrollable Main Area */
     .main-scroll {
       flex: 1;
       overflow-y: auto;
@@ -153,7 +150,6 @@
     .tab-panel.active { display: block; }
     .pad-panel { padding: 16px 18px 24px; }
 
-    /* Bottom Navigation (5 Tabs + Active Orange Dot) */
     .bottom-nav {
       flex-shrink: 0;
       height: 68px;
@@ -211,7 +207,6 @@
       user-select: none;
     }
 
-    /* Rounded Rectangle Backdrop Panel BEHIND the middle of the island */
     .backdrop-rect {
       position: absolute;
       width: 92%;
@@ -258,7 +253,6 @@
     .sky-star.s2 { animation-delay: -0.9s; animation-duration: 3.4s; }
     .sky-star.s3 { animation-delay: -1.7s; animation-duration: 2.3s; }
 
-    /* Drifting Stylized Flat Rounded-Bar Clouds (Left -> Right, Seamless) */
     @keyframes cloudDrift {
       0%   { transform: translateX(-130px); }
       100% { transform: translateX(430px); }
@@ -279,7 +273,6 @@
     .backdrop-rect.tod-evening .cloud-path { fill: rgba(255, 224, 200, 0.56); }
     .backdrop-rect.tod-night   .cloud-path { fill: rgba(220, 230, 255, 0.14); }
 
-    /* Stage Corner Floating Pills */
     .stage-pill-btn {
       position: absolute;
       z-index: 25;
@@ -309,7 +302,6 @@
     .tod-badge-btn { top: 10px; right: 16px; }
     .season-badge-btn { top: 44px; right: 16px; padding: 4px 11px; }
 
-    /* Seasonal Falling Particle SVG Overlay */
     .season-particles-svg {
       position: absolute;
       inset: 0;
@@ -340,7 +332,6 @@
     .season-snow { animation: snowFall 7.2s linear infinite; }
     .season-sparkle { transform-box: fill-box; transform-origin: center; animation: summerSparkle 3.2s ease-in-out infinite; }
 
-    /* Edit Mode States */
     .stage-card.edit-mode { padding-bottom: 10px; }
     .stage-card.edit-mode .island-viewport {
       touch-action: none;
@@ -400,7 +391,6 @@
       box-shadow: 0 3px 8px rgba(242, 125, 82, 0.3);
     }
 
-    /* Draggable Key & Smoke Handles on House (Edit Mode Only) */
     .house-handle {
       display: none;
       position: absolute;
@@ -436,7 +426,6 @@
       transform: translate(-50%, -50%) scale(1.12);
     }
 
-    /* Water Shimmer Overlay */
     .water-shimmer-svg {
       position: absolute;
       inset: 0;
@@ -481,7 +470,7 @@
       line-height: 1.1;
     }
 
-    /* Pop-Out Isometric Island Viewport */
+    /* Pop-Out Isometric Island Viewport (Clean soft shadow, no white border) */
     .island-viewport {
       position: relative;
       z-index: 2;
@@ -507,30 +496,6 @@
       z-index: 2;
       filter: drop-shadow(0 12px 18px rgba(35, 42, 52, 0.14));
     }
-    .island-sticker-wrap {
-      position: absolute;
-      inset: 0;
-    }
-    .island-sticker-wrap.has-outline {
-      filter:
-        drop-shadow(2.5px 0 0 #FFFFFF)
-        drop-shadow(-2.5px 0 0 #FFFFFF)
-        drop-shadow(0 2.5px 0 #FFFFFF)
-        drop-shadow(0 -2.5px 0 #FFFFFF)
-        drop-shadow(0 12px 20px rgba(35, 42, 52, 0.16));
-    }
-
-    .island-base-img,
-    .fallback-island-svg {
-      position: absolute;
-      left: 50%;
-      top: 52%;
-      transform: translate(-50%, -50%);
-      width: 84%;
-      height: auto;
-      pointer-events: none;
-      z-index: 2;
-    }
 
     .sprites-layer {
       position: absolute;
@@ -552,7 +517,6 @@
       pointer-events: none;
     }
 
-    /* House Wrapper: Holds House PNG + House-Relative SVG Overlay */
     .house-wrapper {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -584,7 +548,6 @@
       z-index: 10;
     }
 
-    /* Lineless faint light-gray chimney smoke (4 circles, seamless loop) */
     @keyframes smokeRise {
       0%   { transform: translate(0px, 0px) scale(0.35); opacity: 0; }
       22%  { transform: translate(1.5px, -6px) scale(0.82); opacity: 0.9; }
@@ -608,7 +571,6 @@
     .house-svg-overlay.timer-running .smoke-3 { animation-delay: -1.2s; }
     .house-svg-overlay.timer-running .smoke-4 { animation-delay: -1.8s; }
 
-    /* Golden-yellow Roof Wind-Up Key Rotation */
     @keyframes keySpin {
       0%   { transform: scaleX(1); }
       25%  { transform: scaleX(0.14); }
@@ -623,7 +585,6 @@
     }
     .house-svg-overlay.timer-running .key-head-spin { animation-duration: 1.3s; }
 
-    /* Stage Tooltip */
     .stage-tooltip {
       position: absolute;
       bottom: 12px;
@@ -979,7 +940,6 @@
     }
     .running-card.show { display: flex; }
 
-    /* Home Saving Quick Grid */
     .saving-quick-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1053,7 +1013,7 @@
     }
 
     /* =========================================================================
-       6. TIMER, GACHA, DECORATE & SETTINGS/ASSETS
+       6. TIMER, GACHA, DECORATE & SETTINGS
        ========================================================================= */
     .timer-ring-wrap {
       position: relative;
@@ -1177,59 +1137,9 @@
     }
     .toggle-pill.on { background: var(--accent); color: #FFFFFF; }
 
-    /* Dedicated Dropzone inside Settings & Assets Tab */
-    .asset-dropzone {
-      border: 2px dashed #C7D4D8;
-      background: #FFFFFF;
-      border-radius: 18px;
-      padding: 16px 14px;
-      text-align: center;
-      margin-bottom: 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      transition: border-color 0.18s ease, background 0.18s ease;
-    }
-    .asset-dropzone.drag-over {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .asset-slot {
-      background: #FFFFFF;
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-    .asset-slot-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .upload-label {
-      background: var(--surface-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
     .thumb-gallery {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-top: 10px;
     }
@@ -1241,8 +1151,8 @@
       text-align: center;
     }
     .thumb-item img {
-      width: 42px;
-      height: 42px;
+      width: 46px;
+      height: 46px;
       object-fit: contain;
       display: block;
       margin: 0 auto 4px;
@@ -1286,7 +1196,6 @@
       flex-shrink: 0;
     }
 
-    /* Asset Load Diagnostic Grid (Settings Tab) */
     .asset-status-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1321,7 +1230,6 @@
       color: var(--danger);
     }
 
-    /* Toast & Modal */
     .toast {
       position: absolute;
       top: 14px;
@@ -1375,8 +1283,6 @@
       padding: 12px;
     }
     .modal-visual img { max-width: 100%; max-height: 100%; object-fit: contain; }
-
-    .hidden-input { display: none; }
   </style>
 </head>
 <body>
@@ -1412,9 +1318,7 @@
          ======================================================================= -->
     <main id="mainScroll" class="main-scroll">
 
-      <!-- =====================================================================
-           SHARED STAGE (Visible on Home & Decorate tabs — Clean, No Upload UI!)
-           ===================================================================== -->
+      <!-- SHARED STAGE -->
       <div id="stageHost">
         <div id="stageCard" class="stage-card">
           <button id="editModeBtn" class="stage-pill-btn edit-mode-btn" onclick="toggleEditMode()"></button>
@@ -1423,11 +1327,9 @@
           <div id="stageTooltip" class="stage-tooltip"></div>
           <div class="edit-hint-pill">タップで選択・ドラッグで移動（2本指で拡縮）</div>
 
-          <!-- Horizontal Rounded Rectangle Backdrop Panel -->
           <div id="backdropRect" class="backdrop-rect tod-day">
             <svg id="skyCelestialSvg" class="sky-celestial" viewBox="0 0 380 180" preserveAspectRatio="xMidYMid slice"></svg>
 
-            <!-- Stylized Flat Rounded-Bar Clouds Drifting Left -> Right -->
             <svg class="cloud-svg cloud-a" viewBox="0 0 120 40" fill="none">
               <path class="cloud-path" d="M12 6 H96 A7 7 0 0 1 96 20 H74 A5 5 0 0 0 74 30 H106 A5 5 0 0 1 106 40 H32 A5 5 0 0 1 32 30 H48 A5 5 0 0 0 48 20 H12 A7 7 0 0 1 12 6 Z"/>
             </svg>
@@ -1439,10 +1341,8 @@
             </svg>
           </div>
 
-          <!-- Pop-Out Isometric Island Layer -->
           <div class="island-viewport">
             <div id="islandStickerWrap" class="island-sticker-wrap">
-              <!-- Built-in SVG Fallback Island -->
               <svg id="fallbackIslandSvg" class="fallback-island-svg" viewBox="0 0 360 280" fill="none">
                 <polygon points="180,38 326,112 180,186 34,112" fill="#92D36E"/>
                 <polygon points="180,38 250,74 180,110 110,74" fill="#A2DC7F"/>
@@ -1459,7 +1359,6 @@
 
               <img id="islandBaseImg" class="island-base-img" style="display:none;" alt="こもれび村の島" />
 
-              <!-- Subtle Animated Water Shimmer Overlay -->
               <svg class="water-shimmer-svg" viewBox="0 0 400 300" fill="none">
                 <rect class="water-glint" x="252" y="128" width="4" height="16" rx="2" fill="#FFFFFF" opacity="0.55"/>
                 <rect class="water-glint g2" x="260" y="134" width="3" height="14" rx="1.5" fill="#E3F6FF" opacity="0.5"/>
@@ -1467,11 +1366,9 @@
                 <ellipse class="water-glint" cx="246" cy="212" rx="8" ry="3" fill="#FFFFFF" opacity="0.4"/>
               </svg>
 
-              <!-- Props + House Layer -->
               <div id="spritesLayer" class="sprites-layer"></div>
             </div>
 
-            <!-- Seasonal Particle SVG Overlay (Outside sticker outline so particles have no white border) -->
             <svg id="seasonParticlesSvg" class="season-particles-svg" viewBox="0 0 400 300" fill="none"></svg>
           </div>
 
@@ -1481,7 +1378,7 @@
           </div>
         </div>
 
-        <!-- Compact Live Touch-Edit Dock (Shown directly below stage while editing) -->
+        <!-- Compact Live Touch-Edit Dock -->
         <div id="liveEditDock" class="live-edit-dock">
           <div class="dock-header">
             <div id="dockSelectedTitle" style="font-size:12px; font-weight:800; color:var(--text-main); display:inline-flex; align-items:center; gap:5px;">おうち Lv.1</div>
@@ -1494,10 +1391,8 @@
             </div>
           </div>
 
-          <!-- Quick Target Switcher Pills -->
           <div id="dockTargetPills" class="dock-target-pills"></div>
 
-          <!-- Real-Time Size Control -->
           <div class="dock-scale-row">
             <span style="font-size:10px; font-weight:800; color:var(--text-muted); flex-shrink:0;">大きさ</span>
             <button class="dock-step-btn" onclick="stepSelectedScale(-1)" aria-label="縮小">
@@ -1510,7 +1405,6 @@
             <span id="dockScaleVal" style="font-size:11px; font-weight:800; min-width:38px; text-align:right;">20%</span>
           </div>
 
-          <!-- Fine-Tune D-Pad & Layer/Transform Actions -->
           <div class="dock-controls-grid">
             <div class="dpad-grid">
               <div></div>
@@ -1537,7 +1431,6 @@
             <div id="dockActionsWrap" class="dock-actions-wrap"></div>
           </div>
 
-          <!-- Horizontal Scrollable Unlocked Item Tray -->
           <div class="dock-tray-label">
             <span>もちものトレイ（タップで配置 / しまう）</span>
             <span id="dockTrayCount">0種</span>
@@ -1550,12 +1443,9 @@
         </div>
       </div>
 
-      <!-- =====================================================================
-           TAB 1: ホーム (VILLAGE VIEW + SAVING RECORD SECTION — NO UPLOAD UI)
-           ===================================================================== -->
+      <!-- TAB 1: ホーム -->
       <section id="tab-home" class="tab-panel active">
         <div class="home-body">
-          <!-- Running Timer Status Card (Only visible when timer is running) -->
           <div id="homeRunningCard" class="running-card" onclick="switchTab('timer')">
             <div>
               <div style="font-size:10px; font-weight:700; opacity:0.85; display:flex; align-items:center; gap:5px;">
@@ -1567,7 +1457,6 @@
             <div id="homeRunningClock" style="font-size:22px; font-weight:800; font-variant-numeric:tabular-nums;">25:00</div>
           </div>
 
-          <!-- 2-Column Summary Widgets -->
           <div class="metrics-grid">
             <div class="metric-card tint">
               <div class="metric-label">
@@ -1587,7 +1476,6 @@
             </div>
           </div>
 
-          <!-- Dedicated Saving Record Section on Home Screen -->
           <div class="card-box gold" style="margin-bottom:0;">
             <div class="section-head">
               <h2 class="section-title" style="color:var(--gold-text);">
@@ -1601,7 +1489,6 @@
             </div>
             <p class="section-sub" style="color:#8F6B2E;">我慢したおやつやカフェ代を記録（100円 = 10コイン）</p>
 
-            <!-- One-Tap Quick Saving Buttons with Custom SVG Icons -->
             <div class="saving-quick-grid">
               <button class="saving-chip" onclick="recordQuickSaving('カフェ我慢', 500)">
                 <span class="saving-chip-ic">
@@ -1641,7 +1528,6 @@
               </button>
             </div>
 
-            <!-- Custom Amount & Memo Form -->
             <div style="display:flex; gap:8px; margin-bottom:8px;">
               <input id="savingMemo" class="text-input" type="text" placeholder="メモ（例：お弁当を作った）" style="flex:1.4;" />
               <input id="savingYen" class="text-input" type="number" min="10" step="50" placeholder="金額 (円)" style="flex:0.85;" />
@@ -1649,7 +1535,6 @@
             <button class="btn-primary" onclick="recordSaving()">節約を記録してコインを受け取る</button>
           </div>
 
-          <!-- 2 Quick Navigation Pills -->
           <div class="action-row-2">
             <button class="pill-btn primary" onclick="switchTab('timer')">
               <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M9 2h6"></path></svg>
@@ -1663,9 +1548,7 @@
         </div>
       </section>
 
-      <!-- =====================================================================
-           TAB 2: タイマー (WIND-UP FOCUS TIMER)
-           ===================================================================== -->
+      <!-- TAB 2: タイマー -->
       <section id="tab-timer" class="tab-panel pad-panel">
         <div class="section-head">
           <h2 class="section-title">
@@ -1711,9 +1594,7 @@
         </div>
       </section>
 
-      <!-- =====================================================================
-           TAB 3: ガチャ＆増築 (GACHA & HOUSE UPGRADE)
-           ===================================================================== -->
+      <!-- TAB 3: ガチャ＆増築 -->
       <section id="tab-gacha" class="tab-panel pad-panel">
         <div class="card-box gold" style="text-align:center;">
           <div id="gachaCapsule" class="gacha-capsule">
@@ -1725,7 +1606,7 @@
             </svg>
           </div>
           <h2 class="section-title" style="justify-content:center; margin-bottom:4px;">村の小物ガチャ</h2>
-          <p class="section-sub" style="color:#8F6B2E;">四季で姿が変わるアイソメ小物 全9種（季節限定モチーフ含む）</p>
+          <p class="section-sub" style="color:#8F6B2E;">四季で姿が変わるアイソメ小物 全9種</p>
           <button id="btnPullGacha" class="btn-primary" onclick="pullGacha()">100コインでガチャを回す</button>
         </div>
 
@@ -1750,16 +1631,13 @@
         </div>
       </section>
 
-      <!-- =====================================================================
-           TAB 4: もようがえ (DECORATE & PER-LEVEL FINE-TUNE)
-           ===================================================================== -->
+      <!-- TAB 4: もようがえ -->
       <section id="tab-decorate" class="tab-panel pad-panel">
         <button class="btn-primary" style="margin-bottom:12px;" onclick="toggleEditMode(true)">
           <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
           <span>プレビューを直接タッチして編集する</span>
         </button>
 
-        <!-- Per-Season Layout Switcher -->
         <div class="card-box" style="padding:12px 14px;">
           <div class="section-head" style="margin-bottom:8px;">
             <h2 class="section-title" style="font-size:13px;">季節ごとの配置を編集</h2>
@@ -1773,7 +1651,6 @@
           </div>
         </div>
 
-        <!-- Per-Level House, Wind-Up Key & Smoke Adjuster -->
         <div class="card-box tint">
           <div class="section-head">
             <h2 class="section-title">おうち・ねじ・煙の調整（レベル別）</h2>
@@ -1831,7 +1708,6 @@
           </div>
         </div>
 
-        <!-- Props Visibility & Position -->
         <div class="card-box">
           <div class="section-head">
             <h2 class="section-title">小物の配置 ON/OFF（<span id="decorateSeasonLabel">春</span>）</h2>
@@ -1859,11 +1735,8 @@
         </div>
       </section>
 
-      <!-- =====================================================================
-           TAB 5: 設定 (SETTINGS & ACTIVITY LOGS ONLY — ASSETS LOADED FROM GITHUB)
-           ===================================================================== -->
+      <!-- TAB 5: 設定 -->
       <section id="tab-settings" class="tab-panel pad-panel">
-        <!-- Real-Time Season & Time-of-Day Theme Selector -->
         <div class="card-box">
           <div class="section-head" style="margin-bottom:6px;">
             <h2 class="section-title">季節設定（リアルタイム連動）</h2>
@@ -1898,7 +1771,6 @@
           </div>
         </div>
 
-        <!-- Test & Data Management -->
         <div class="card-box">
           <h2 class="section-title" style="margin-bottom:8px;">テスト・データ管理</h2>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -1908,7 +1780,6 @@
           </div>
         </div>
 
-        <!-- Asset Load Status (GitHub Diagnostic) -->
         <div class="card-box tint">
           <div class="section-head" style="margin-bottom:6px;">
             <h2 class="section-title">画像読み込み状態（確認用）</h2>
@@ -1919,7 +1790,6 @@
           <div id="assetDiagThumbs" class="thumb-gallery"></div>
         </div>
 
-        <!-- Activity Logs -->
         <div class="card-box" style="margin-bottom:0;">
           <h2 class="section-title" style="margin-bottom:10px;">最近の活動ログ</h2>
           <div id="sessionLogList"></div>
@@ -1928,9 +1798,7 @@
 
     </main>
 
-    <!-- =======================================================================
-         BOTTOM NAVIGATION (5 TABS — CUSTOM SVG ICONS ONLY)
-         ======================================================================= -->
+    <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
@@ -1959,9 +1827,7 @@
       </button>
     </nav>
 
-    <!-- =======================================================================
-         RESULT MODAL
-         ======================================================================= -->
+    <!-- RESULT MODAL -->
     <div id="resultModal" class="modal-backdrop">
       <div class="modal-card">
         <div id="modalVisual" class="modal-visual"></div>
@@ -1975,7 +1841,7 @@
 
   <script>
     /* =========================================================================
-       0. CUSTOM SVG ICON LIBRARY (ZERO EMOJIS!)
+       0. CUSTOM SVG ICON LIBRARY (ZERO EMOJIS)
        ========================================================================= */
     function svgIcon(name, size = 14, color = 'currentColor') {
       const attrs = `class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`;
@@ -2004,7 +1870,7 @@
     }
 
     /* =========================================================================
-       1. CONSTANTS, DEFAULTS & METADATA (REAL-TIME 4 SEASONS)
+       1. CONSTANTS, DEFAULTS & METADATA
        ========================================================================= */
     const STORAGE_KEY = 'komorebi_village_v5';
 
@@ -2032,56 +1898,15 @@
       { id: 'birdtree',   name: '鳥のいる木',       x: 63, y: 26, w: 17, z: 15 },
       { id: 'fence',      name: '白い柵',           x: 42, y: 20, w: 14, z: 12 },
       { id: 'windmill',   name: '風車',             x: 53, y: 17, w: 13, z: 10 },
-      { id: 'seasonal',   name: '季節の飾り',       x: 34, y: 47, w: 13, z: 33, seasonNames: { spring: '春の小花プランター', summer: 'ひまわり柵', autumn: '秋のかぼちゃ', winter: '雪の白い柵(角)' } }
+      { id: 'seasonal',   name: '小花プランター',   x: 34, y: 47, w: 13, z: 33, seasonNames: { spring: '春の小花プランター', summer: '夏の小花プランター', autumn: '秋の小花プランター', winter: '雪の小花プランター' } }
     ];
 
-    // Normalized bounding boxes [rx, ry, rw, rh] carefully aligned to 3291..3294 seasonal prop sheets
-    const SEASON_PROP_BOXES = {
-      spring: {
-        birdtree:   [0.02, 0.04, 0.24, 0.47],
-        windmill:   [0.27, 0.09, 0.16, 0.38],
-        waterwheel: [0.44, 0.13, 0.16, 0.33],
-        fountain:   [0.61, 0.12, 0.17, 0.34],
-        bench:      [0.79, 0.10, 0.19, 0.37],
-        flowerbed:  [0.52, 0.48, 0.25, 0.31],
-        shrubs:     [0.79, 0.48, 0.09, 0.16],
-        fence:      [0.04, 0.80, 0.19, 0.14],
-        seasonal:   [0.25, 0.57, 0.14, 0.20]
-      },
-      summer: {
-        birdtree:   [0.03, 0.05, 0.22, 0.49],
-        windmill:   [0.26, 0.13, 0.14, 0.34],
-        waterwheel: [0.42, 0.14, 0.16, 0.32],
-        fountain:   [0.59, 0.13, 0.18, 0.34],
-        bench:      [0.78, 0.10, 0.20, 0.38],
-        flowerbed:  [0.31, 0.47, 0.20, 0.24],
-        shrubs:     [0.46, 0.77, 0.09, 0.16],
-        fence:      [0.65, 0.70, 0.16, 0.24],
-        seasonal:   [0.04, 0.58, 0.19, 0.36]
-      },
-      autumn: {
-        birdtree:   [0.02, 0.05, 0.23, 0.56],
-        windmill:   [0.25, 0.06, 0.16, 0.36],
-        waterwheel: [0.42, 0.07, 0.17, 0.35],
-        fountain:   [0.60, 0.07, 0.18, 0.35],
-        bench:      [0.79, 0.06, 0.19, 0.39],
-        flowerbed:  [0.31, 0.61, 0.27, 0.33],
-        shrubs:     [0.58, 0.61, 0.10, 0.17],
-        fence:      [0.78, 0.45, 0.20, 0.27],
-        seasonal:   [0.40, 0.45, 0.11, 0.14]
-      },
-      winter: {
-        birdtree:   [0.04, 0.05, 0.21, 0.46],
-        windmill:   [0.29, 0.07, 0.18, 0.42],
-        waterwheel: [0.52, 0.09, 0.18, 0.38],
-        fountain:   [0.75, 0.08, 0.21, 0.39],
-        bench:      [0.04, 0.54, 0.21, 0.42],
-        flowerbed:  [0.26, 0.56, 0.30, 0.38],
-        shrubs:     [0.58, 0.54, 0.13, 0.20],
-        fence:      [0.82, 0.72, 0.16, 0.24],
-        seasonal:   [0.83, 0.53, 0.15, 0.21]
-      }
-    };
+    // Uniform 3x3 grid layout for seasonal prop sheets (props_spring..winter.png)
+    const PROP_GRID_3X3 = [
+      ['birdtree',  'seasonal', 'fountain'],
+      ['bench',     'shrubs',   'fence'],
+      ['flowerbed', 'windmill', 'waterwheel']
+    ];
 
     const assets = {
       islands: { spring: null, summer: null, autumn: null, winter: null },
@@ -2093,9 +1918,10 @@
     };
 
     const assetLoadStatus = {
-      island_spring: null, island_summer: null, island_autumn: null, island_winter: null,
-      props_spring: null,  props_summer: null,  props_autumn: null,  props_winter: null,
-      houses_normal: null, houses_winter: null
+      island_spring: null,    island_summer: null,    island_autumn: null,    island_winter: null,
+      props_spring: null,     props_summer: null,     props_autumn: null,     props_winter: null,
+      flowerbed_spring: null, flowerbed_summer: null, flowerbed_autumn: null, flowerbed_winter: null,
+      houses_normal: null,    houses_winter: null
     };
 
     function cloneDefaults() {
@@ -2185,7 +2011,7 @@
        ========================================================================= */
     function resolveSeason() {
       if (state.seasonMode !== 'auto' && SEASONS.includes(state.seasonMode)) return state.seasonMode;
-      const month = new Date().getMonth() + 1; // 1..12
+      const month = new Date().getMonth() + 1;
       if (month >= 3 && month <= 5) return 'spring';
       if (month >= 6 && month <= 8) return 'summer';
       if (month >= 9 && month <= 11) return 'autumn';
@@ -2220,7 +2046,7 @@
     }
 
     /* =========================================================================
-       3. WHITE BACKGROUND REMOVAL (BFS) & TIGHT AUTO-CROPPING (GITHUB ASSETS)
+       3. BACKGROUND REMOVAL (AUTO-DETECT TRANSPARENT PNG) & 3x3 GRID SLICING
        ========================================================================= */
     function loadImg(src) {
       return new Promise(res => {
@@ -2231,11 +2057,10 @@
       });
     }
 
-    function removeWhiteBgToCanvas(img) {
+    function prepareImageCanvas(img) {
       let w = img.naturalWidth || img.width;
       let h = img.naturalHeight || img.height;
-      // Resize oversized images to keep BFS fast and memory-safe on mobile
-      const maxDim = 1400;
+      const maxDim = 1500;
       if (w > maxDim || h > maxDim) {
         const ratio = Math.min(maxDim / w, maxDim / h);
         w = Math.max(1, Math.round(w * ratio));
@@ -2249,11 +2074,19 @@
 
       const imgData = ctx.getImageData(0, 0, w, h);
       const d = imgData.data;
+
+      // If corners are already transparent (user uploaded transparent PNG), skip white-bg BFS!
+      const corners = [0, (w - 1) * 4, ((h - 1) * w) * 4, (w * h - 1) * 4];
+      const alreadyTransparent = corners.every(idx => d[idx + 3] < 20);
+      if (alreadyTransparent) {
+        return { canvas: c, data: d, width: w, height: h };
+      }
+
+      // Otherwise perform strict pure-white flood fill (preserves winter snow highlights)
       const visited = new Uint8Array(w * h);
       const queue = new Int32Array(w * h);
       let head = 0, tail = 0;
 
-      // Strict pure-white check so winter snow highlights are preserved
       function isBgWhite(i) {
         const r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
         if (a < 15) return true;
@@ -2285,7 +2118,6 @@
         if (py < h - 1 && !visited[p + w] && isBgWhite((p + w) * 4)) { visited[p + w] = 1; queue[tail++] = p + w; }
       }
 
-      // Soft anti-aliased alpha ramp on pixels bordering transparent background
       for (let y = 1; y < h - 1; y++) {
         for (let x = 1; x < w - 1; x++) {
           const p = y * w + x;
@@ -2306,70 +2138,18 @@
       return { canvas: c, data: d, width: w, height: h };
     }
 
-    function tightCropRegion(srcObj, rx, ry, rw, rh, cleanEdgeStrays = false) {
+    function tightCropRegion(srcObj, rx, ry, rw, rh) {
       const { canvas, data, width, height } = srcObj;
       const x0 = Math.max(0, Math.floor(rx));
       const y0 = Math.max(0, Math.floor(ry));
       const x1 = Math.min(width - 1, Math.ceil(rx + rw));
       const y1 = Math.min(height - 1, Math.ceil(ry + rh));
-      const regW = Math.max(1, x1 - x0 + 1);
-      const regH = Math.max(1, y1 - y0 + 1);
 
-      // Copy region to temporary canvas so we can optionally remove stray fragments touching the crop border
-      const temp = document.createElement('canvas');
-      temp.width = regW;
-      temp.height = regH;
-      const tCtx = temp.getContext('2d', { willReadFrequently: true });
-      tCtx.drawImage(canvas, x0, y0, regW, regH, 0, 0, regW, regH);
-      const tImg = tCtx.getImageData(0, 0, regW, regH);
-      const td = tImg.data;
-
-      if (cleanEdgeStrays) {
-        const compId = new Int32Array(regW * regH);
-        const q = new Int32Array(regW * regH);
-        let curId = 0;
-        const comps = [];
-        for (let y = 0; y < regH; y++) {
-          for (let x = 0; x < regW; x++) {
-            const idx = y * regW + x;
-            if (compId[idx] !== 0 || td[idx * 4 + 3] <= 20) continue;
-            curId++;
-            let h = 0, t = 0, count = 0, touchesBorder = false;
-            compId[idx] = curId;
-            q[t++] = idx;
-            while (h < t) {
-              const p = q[h++];
-              const px = p % regW;
-              const py = (p - px) / regW;
-              count++;
-              if (px === 0 || px === regW - 1 || py === 0 || py === regH - 1) touchesBorder = true;
-              if (px > 0 && compId[p - 1] === 0 && td[(p - 1) * 4 + 3] > 20) { compId[p - 1] = curId; q[t++] = p - 1; }
-              if (px < regW - 1 && compId[p + 1] === 0 && td[(p + 1) * 4 + 3] > 20) { compId[p + 1] = curId; q[t++] = p + 1; }
-              if (py > 0 && compId[p - regW] === 0 && td[(p - regW) * 4 + 3] > 20) { compId[p - regW] = curId; q[t++] = p - regW; }
-              if (py < regH - 1 && compId[p + regW] === 0 && td[(p + regW) * 4 + 3] > 20) { compId[p + regW] = curId; q[t++] = p + regW; }
-            }
-            comps.push({ id: curId, count, touchesBorder });
-          }
-        }
-        const maxCount = comps.reduce((m, c) => Math.max(m, c.count), 0);
-        const removeIds = new Set();
-        comps.forEach(c => {
-          // Remove small neighbor fragments clipped at the crop boundary
-          if (c.touchesBorder && c.count < maxCount * 0.22) removeIds.add(c.id);
-        });
-        if (removeIds.size > 0) {
-          for (let i = 0; i < compId.length; i++) {
-            if (removeIds.has(compId[i])) td[i * 4 + 3] = 0;
-          }
-          tCtx.putImageData(tImg, 0, 0);
-        }
-      }
-
-      let minX = regW - 1, maxX = 0, minY = regH - 1, maxY = 0, found = false;
-      for (let y = 0; y < regH; y++) {
-        const rowOff = y * regW;
-        for (let x = 0; x < regW; x++) {
-          if (td[(rowOff + x) * 4 + 3] > 20) {
+      let minX = x1, maxX = x0, minY = y1, maxY = y0, found = false;
+      for (let y = y0; y <= y1; y++) {
+        const rowOff = y * width;
+        for (let x = x0; x <= x1; x++) {
+          if (data[(rowOff + x) * 4 + 3] > 20) {
             if (x < minX) minX = x;
             if (x > maxX) maxX = x;
             if (y < minY) minY = y;
@@ -2379,84 +2159,123 @@
         }
       }
 
-      if (!found) return temp.toDataURL('image/png');
+      if (!found) return null;
       const pad = 2;
-      const tx = Math.max(0, minX - pad);
-      const ty = Math.max(0, minY - pad);
-      const tw = Math.min(regW - tx, maxX - minX + 1 + pad * 2);
-      const th = Math.min(regH - ty, maxY - minY + 1 + pad * 2);
+      const tx = Math.max(x0, minX - pad);
+      const ty = Math.max(y0, minY - pad);
+      const tw = Math.min(x1 - tx + 1, maxX - minX + 1 + pad * 2);
+      const th = Math.min(y1 - ty + 1, maxY - minY + 1 + pad * 2);
 
       const out = document.createElement('canvas');
       out.width = tw;
       out.height = th;
-      out.getContext('2d').drawImage(temp, tx, ty, tw, th, 0, 0, tw, th);
+      out.getContext('2d').drawImage(canvas, tx, ty, tw, th, 0, 0, tw, th);
       return out.toDataURL('image/png');
     }
 
-    function processSheet(type, img) {
-      const srcObj = removeWhiteBgToCanvas(img);
-      const { width, height } = srcObj;
-
-      if (type.startsWith('island_')) {
-        const season = type.split('_')[1];
-        assets.islands[season] = tightCropRegion(srcObj, 0, 0, width, height, false);
-      } else if (type === 'houses_normal' || type === 'houses_winter') {
-        const key = type === 'houses_winter' ? 'winter' : 'normal';
-        const hw = width / 2;
-        const hh = height / 2;
-        assets.houses[key][1] = tightCropRegion(srcObj, 0,  0,  hw, hh, false);
-        assets.houses[key][2] = tightCropRegion(srcObj, hw, 0,  hw, hh, false);
-        assets.houses[key][3] = tightCropRegion(srcObj, 0,  hh, hw, hh, false);
-        assets.houses[key][4] = tightCropRegion(srcObj, hw, hh, hw, hh, false);
-      } else if (type.startsWith('props_')) {
-        const season = type.split('_')[1];
-        const boxes = SEASON_PROP_BOXES[season] || SEASON_PROP_BOXES.spring;
-        assets.props[season] = {};
-        for (const meta of PROPS_META) {
-          const b = boxes[meta.id];
-          if (b) {
-            assets.props[season][meta.id] = tightCropRegion(srcObj, width * b[0], height * b[1], width * b[2], height * b[3], true);
+    async function fetchFirstAvailableImage(names) {
+      const dirs = ['./images/', './'];
+      const exts = ['.png', '.webp', '.jpg', '.jpeg', '.PNG'];
+      for (const dir of dirs) {
+        for (const name of names) {
+          for (const ext of exts) {
+            const url = `${dir}${name}${ext}`;
+            const img = await loadImg(url);
+            if (img) return { img, url: url.replace(/^\.\//, '') };
           }
         }
       }
+      return null;
     }
 
     async function tryAutoFetchLocalAssets() {
-      const baseNames = {
-        island_spring: ['island_spring', '3287'],
-        island_summer: ['island_summer', '3288'],
-        island_autumn: ['island_autumn', '3289'],
-        island_winter: ['island_winter', '3290'],
-        props_spring:  ['props_spring',  '3291'],
-        props_summer:  ['props_summer',  '3292'],
-        props_autumn:  ['props_autumn',  '3293'],
-        props_winter:  ['props_winter',  '3294'],
-        houses_normal: ['houses_normal', '3295'],
-        houses_winter: ['houses_winter', '3296']
-      };
-      const dirs = ['./images/', './'];
-      const exts = ['.png', '.webp', '.jpg', '.jpeg', '.PNG'];
+      // 1. Islands (4 seasons)
+      await Promise.all(SEASONS.map(async (s, idx) => {
+        const num = String(3287 + idx);
+        const key = `island_${s}`;
+        assetLoadStatus[key] = null;
+        const found = await fetchFirstAvailableImage([`island_${s}`, num]);
+        if (found) {
+          try {
+            const srcObj = prepareImageCanvas(found.img);
+            assets.islands[s] = tightCropRegion(srcObj, 0, 0, srcObj.width, srcObj.height);
+            assetLoadStatus[key] = found.url;
+          } catch (e) { console.warn(key, e); }
+        }
+      }));
 
-      await Promise.all(Object.entries(baseNames).map(async ([type, names]) => {
-        assetLoadStatus[type] = null;
-        const urls = [];
-        for (const dir of dirs) {
-          for (const name of names) {
-            for (const ext of exts) {
-              urls.push(`${dir}${name}${ext}`);
+      // 2. Seasonal 3x3 Prop Sheets (4 seasons)
+      await Promise.all(SEASONS.map(async (s, idx) => {
+        const num = String(3291 + idx);
+        const key = `props_${s}`;
+        assetLoadStatus[key] = null;
+        const found = await fetchFirstAvailableImage([`props_${s}`, num]);
+        if (found) {
+          try {
+            const srcObj = prepareImageCanvas(found.img);
+            const cellW = srcObj.width / 3;
+            const cellH = srcObj.height / 3;
+            assets.props[s] = {};
+            for (let r = 0; r < 3; r++) {
+              for (let c = 0; c < 3; c++) {
+                const propId = PROP_GRID_3X3[r][c];
+                assets.props[s][propId] = tightCropRegion(srcObj, c * cellW, r * cellH, cellW, cellH);
+              }
             }
+            assetLoadStatus[key] = found.url;
+          } catch (e) { console.warn(key, e); }
+        }
+      }));
+
+      // 3. Dedicated Soil Flowerbed Overrides (4 seasons)
+      await Promise.all(SEASONS.map(async (s) => {
+        const key = `flowerbed_${s}`;
+        assetLoadStatus[key] = null;
+        const found = await fetchFirstAvailableImage([`flowerbed_${s}`, `prop_${s}_flowerbed`]);
+        if (found) {
+          try {
+            const srcObj = prepareImageCanvas(found.img);
+            if (!assets.props[s]) assets.props[s] = {};
+            assets.props[s].flowerbed = tightCropRegion(srcObj, 0, 0, srcObj.width, srcObj.height);
+            assetLoadStatus[key] = found.url;
+          } catch (e) { console.warn(key, e); }
+        }
+      }));
+
+      // 4. Houses: Prefer individual house_{normal|winter}_lv{1..4}.png, fallback to 2x2 sheet
+      await Promise.all(['normal', 'winter'].map(async (variant) => {
+        const statusKey = `houses_${variant}`;
+        assetLoadStatus[statusKey] = null;
+        let individualLoaded = 0;
+        for (let lv = 1; lv <= 4; lv++) {
+          const found = await fetchFirstAvailableImage([`house_${variant}_lv${lv}`]);
+          if (found) {
+            try {
+              const srcObj = prepareImageCanvas(found.img);
+              assets.houses[variant][lv] = tightCropRegion(srcObj, 0, 0, srcObj.width, srcObj.height);
+              individualLoaded++;
+            } catch (e) { console.warn(`house_${variant}_lv${lv}`, e); }
           }
         }
-        for (const url of urls) {
-          const img = await loadImg(url);
-          if (img) {
+        if (individualLoaded === 4) {
+          assetLoadStatus[statusKey] = `house_${variant}_lv1..4`;
+        } else {
+          // Fallback to 2x2 house sheet for any missing levels
+          const num = variant === 'winter' ? '3296' : '3295';
+          const sheetFound = await fetchFirstAvailableImage([`houses_${variant}`, num]);
+          if (sheetFound) {
             try {
-              processSheet(type, img);
-              assetLoadStatus[type] = url.replace(/^\.\//, '');
-              break;
-            } catch (err) {
-              console.warn(`Asset process error (${type} @ ${url}):`, err);
-            }
+              const srcObj = prepareImageCanvas(sheetFound.img);
+              const hw = srcObj.width / 2;
+              const hh = srcObj.height / 2;
+              if (!assets.houses[variant][1]) assets.houses[variant][1] = tightCropRegion(srcObj, 0,  0,  hw, hh);
+              if (!assets.houses[variant][2]) assets.houses[variant][2] = tightCropRegion(srcObj, hw, 0,  hw, hh);
+              if (!assets.houses[variant][3]) assets.houses[variant][3] = tightCropRegion(srcObj, 0,  hh, hw, hh);
+              if (!assets.houses[variant][4]) assets.houses[variant][4] = tightCropRegion(srcObj, hw, hh, hw, hh);
+              assetLoadStatus[statusKey] = sheetFound.url;
+            } catch (e) { console.warn(statusKey, e); }
+          } else if (individualLoaded > 0) {
+            assetLoadStatus[statusKey] = `${individualLoaded}/4個別`;
           }
         }
       }));
@@ -2467,7 +2286,7 @@
       await tryAutoFetchLocalAssets();
       syncAllUI();
       const loadedCount = Object.values(assetLoadStatus).filter(Boolean).length;
-      showToast(`${loadedCount} / 10 枚の画像を読み込みました`);
+      showToast(`${loadedCount} / 14 項目を読み込みました`);
     }
 
     /* =========================================================================
@@ -2608,7 +2427,7 @@
     }
 
     /* =========================================================================
-       6. STAGE RENDERING (HOUSE-RELATIVE SVG OVERLAY)
+       5. STAGE RENDERING
        ========================================================================= */
     function getActiveDisplayLevel() {
       return (activeTab === 'decorate' && previewLevel) ? previewLevel : state.houseLevel;
@@ -2654,7 +2473,6 @@
       const layer = document.getElementById('spritesLayer');
       layer.innerHTML = '';
 
-      // 1. Render Placed Props for CURRENT SEASON
       layout.placedProps.forEach(id => {
         const meta = PROPS_META.find(p => p.id === id);
         if (!meta) return;
@@ -2686,7 +2504,6 @@
         layer.appendChild(el);
       });
 
-      // 2. Render House Wrapper + House-Relative SVG Overlay
       const lv = getActiveDisplayLevel();
       const cfg = state.levelConfig[lv];
       const houseSrc = getHouseImage(lv, season);
@@ -2748,7 +2565,6 @@
       svg.innerHTML = smokeHtml + keyHtml;
       houseWrap.appendChild(svg);
 
-      // Draggable Handles for Key & Smoke (Edit Mode)
       if (editMode) {
         if (state.showKey) {
           const kHandle = document.createElement('div');
@@ -2817,7 +2633,7 @@
     }
 
     /* =========================================================================
-       7. DIRECT TOUCH EDIT MODE (DRAG, PINCH-TO-ZOOM & LIVE DOCK)
+       6. DIRECT TOUCH EDIT MODE
        ========================================================================= */
     function toggleEditMode(force) {
       editMode = typeof force === 'boolean' ? force : !editMode;
@@ -2924,7 +2740,6 @@
     });
     window.addEventListener('pointercancel', () => { dragCtx = null; });
 
-    // 2-Finger Pinch-to-Zoom on Stage
     const vpEl = document.querySelector('.island-viewport');
     vpEl.addEventListener('touchstart', e => {
       if (!editMode || e.touches.length !== 2) return;
@@ -3175,7 +2990,7 @@
     }
 
     /* =========================================================================
-       8. SYNC ALL UI
+       7. SYNC ALL UI
        ========================================================================= */
     function syncAllUI() {
       document.getElementById('topLvPill').textContent = `LV.${state.houseLevel}`;
@@ -3212,7 +3027,7 @@
     }
 
     /* =========================================================================
-       9. TIMER SYSTEM
+       8. TIMER SYSTEM
        ========================================================================= */
     function formatMMSS(sec) {
       const s = Math.max(0, Math.floor(sec));
@@ -3333,7 +3148,7 @@
     }
 
     /* =========================================================================
-       10. SAVING LOG (ON HOME SCREEN)
+       9. SAVING LOG (ON HOME SCREEN)
        ========================================================================= */
     function recordQuickSaving(memo, yen) {
       const reward = Math.max(5, Math.round(yen / 10));
@@ -3362,7 +3177,7 @@
     }
 
     /* =========================================================================
-       11. GACHA & HOUSE UPGRADE
+       10. GACHA & HOUSE UPGRADE
        ========================================================================= */
     function renderGachaTab() {
       const lv = state.houseLevel;
@@ -3492,7 +3307,7 @@
     }
 
     /* =========================================================================
-       12. DECORATE TAB & PER-LEVEL SLIDERS
+       11. DECORATE TAB & PER-LEVEL SLIDERS
        ========================================================================= */
     function selectEditLevel(lv) {
       previewLevel = lv;
@@ -3645,21 +3460,24 @@
     }
 
     /* =========================================================================
-       13. SETTINGS & ACTIVITY LOG TAB
+       12. SETTINGS & ACTIVITY LOG TAB
        ========================================================================= */
     function renderSettingsTab() {
-      // Asset Load Diagnostic Status
       const statusLabels = [
-        ['island_spring', '春の島'],
-        ['island_summer', '夏の島'],
-        ['island_autumn', '秋の島'],
-        ['island_winter', '冬の島'],
-        ['props_spring',  '春の小物'],
-        ['props_summer',  '夏の小物'],
-        ['props_autumn',  '秋の小物'],
-        ['props_winter',  '冬の小物'],
-        ['houses_normal', '通常おうち'],
-        ['houses_winter', '冬おうち']
+        ['island_spring',    '春の島'],
+        ['island_summer',    '夏の島'],
+        ['island_autumn',    '秋の島'],
+        ['island_winter',    '冬の島'],
+        ['props_spring',     '春の小物(3x3)'],
+        ['props_summer',     '夏の小物(3x3)'],
+        ['props_autumn',     '秋の小物(3x3)'],
+        ['props_winter',     '冬の小物(3x3)'],
+        ['flowerbed_spring', '春の花壇(土付)'],
+        ['flowerbed_summer', '夏の花壇(土付)'],
+        ['flowerbed_autumn', '秋の花壇(土付)'],
+        ['flowerbed_winter', '冬の花壇(土付)'],
+        ['houses_normal',    '通常おうち'],
+        ['houses_winter',    '冬おうち']
       ];
       const statusGrid = document.getElementById('assetStatusGrid');
       if (statusGrid) {
@@ -3674,7 +3492,6 @@
         }).join('');
       }
 
-      // Show cropped thumbnails of current season props to verify slicing
       const thumbEl = document.getElementById('assetDiagThumbs');
       if (thumbEl) {
         const s = resolveSeason();
@@ -3736,7 +3553,7 @@
     }
 
     /* =========================================================================
-       14. NAVIGATION, MODAL, TOAST & INIT
+       13. NAVIGATION, MODAL, TOAST & INIT
        ========================================================================= */
     function switchTab(tab) {
       activeTab = tab;
@@ -3788,11 +3605,9 @@
       updateTimerView();
       syncAllUI();
 
-      // Load seasonal PNG assets directly from GitHub repository (./images/ or ./)
       await tryAutoFetchLocalAssets();
       syncAllUI();
 
-      // Auto-refresh real-time season & time-of-day every 60 seconds
       setInterval(() => {
         if (state.seasonMode === 'auto' || state.todMode === 'auto') {
           renderStage();
