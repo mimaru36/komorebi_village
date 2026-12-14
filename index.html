@@ -1319,7 +1319,7 @@
             <circle cx="12" cy="12" r="9"></circle>
             <circle cx="12" cy="12" r="4" fill="none"></circle>
           </svg>
-          <span class="coin-val">200</span>
+          <span class="coin-val">0</span>
         </span>
       </div>
     </header>
@@ -1787,7 +1787,7 @@
     /* =========================================================================
        1. CONSTANTS & MASTER DATA
        ========================================================================= */
-    const STORAGE_KEY = 'loomi_village_state_v4';
+    const STORAGE_KEY = 'loomi_village_state_v5';
     const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
     const GROCERY_LIMIT = 2000;
     const MULTI_ITEMS = new Set(['fence', 'shrubs']);
@@ -1824,13 +1824,10 @@
     function createInitialState() {
       const layouts = {};
       SEASONS.forEach(s => {
-        layouts[s] = [
-          { uid: 'flowerbed_1', itemId: 'flowerbed', x: 50, y: 74, w: 20, z: 22, flip: false },
-          { uid: 'windmill_1',  itemId: 'windmill',  x: 49, y: 21, w: 18, z: 8,  flip: false }
-        ];
+        layouts[s] = [];
       });
       return {
-        coins: 200,
+        coins: 0,
         rank: 1,
         exp: 0,
         houseLevel: 1,
@@ -1838,13 +1835,13 @@
         seasonMode: 'auto',
         todMode: 'auto',
         showKey: true,
-        ownedCounts: { flowerbed: 1, windmill: 1 },
+        ownedCounts: {},
         layouts,
         houseCfg: JSON.parse(JSON.stringify(DEFAULT_HOUSE_CFG)),
         todayGroceries: [],
         choreCountToday: 0,
         choreDate: new Date().toDateString(),
-        logs: [{ id: Date.now(), text: 'Loomi の小さな島がはじまりました', detail: '初期 200 P', time: 'はじめ' }]
+        logs: [{ id: Date.now(), text: 'Loomi の小さな島がはじまりました', detail: 'おうちだけの島からスタート', time: 'はじめ' }]
       };
     }
 
