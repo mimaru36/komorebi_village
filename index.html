@@ -825,18 +825,6 @@
       color: var(--text-muted);
     }
 
-    .running-card {
-      background: var(--navy);
-      color: #FFFFFF;
-      border-radius: 22px;
-      padding: 13px 16px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-    .running-card.show { display: flex; }
-
     .saving-total-pill {
       background: #FFFFFF;
       color: var(--navy);
@@ -1038,37 +1026,227 @@
     }
 
     /* =========================================================================
-       6. TIMER, GACHA, DECOR & SETTINGS PANELS
+       6. RECORDS, GACHA, DECOR & SETTINGS PANELS
        ========================================================================= */
-    .timer-ring-box {
-      position: relative;
-      width: 186px;
-      height: 186px;
-      margin: 8px auto 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    .records-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
     }
-    .timer-ring-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
+    .record-stat-card {
+      background: var(--surface-soft);
+      border-radius: 20px;
+      padding: 12px 8px;
+      text-align: center;
     }
-    .timer-digits {
-      font-size: 38px;
+    .record-stat-card.peach { background: var(--surface-peach); }
+    .record-stat-card.blush { background: var(--surface-blush); }
+    .record-stat-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .record-stat-val {
+      font-size: 15px;
       font-weight: 800;
       color: var(--navy);
       font-variant-numeric: tabular-nums;
-      line-height: 1;
     }
-    .timer-reward-sub {
+
+    .grocery-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .grocery-history-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .history-date-badge {
+      background: var(--surface-soft);
+      color: var(--navy);
       font-size: 11px;
       font-weight: 800;
-      color: var(--accent);
-      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .history-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .history-amount-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .history-amount {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .history-badge-clear {
+      font-size: 10px;
+      font-weight: 800;
+      color: #2E7D4F;
+      background: #E7F6EC;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .history-badge-over {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .history-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* 節約ログ カレンダー */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .cal-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .cal-nav-btn:active { transform: scale(0.92); background: var(--accent-soft); }
+    .cal-month-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .cal-weekdays span:first-child { color: #D9726A; }
+    .cal-weekdays span:last-child { color: #6B8EAD; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-cell {
+      min-height: 46px;
+      border-radius: 13px;
+      border: 1.5px solid transparent;
+      background: #FFFFFF;
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .cal-cell:active { transform: scale(0.94); }
+    .cal-cell.is-empty {
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+    .cal-cell.has-clear {
+      background: #E8F6EC;
+    }
+    .cal-cell.has-over {
+      background: #FBECE8;
+    }
+    .cal-cell.is-today .cal-day-num {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .cal-cell.is-selected {
+      border-color: var(--navy);
+      box-shadow: 0 3px 10px rgba(38, 45, 66, 0.12);
+    }
+    .cal-day-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .cal-day-amt {
+      font-size: 8.5px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cal-cell.has-clear .cal-day-amt { color: #2B7A4B; }
+    .cal-cell.has-over .cal-day-amt { color: #B95848; }
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .cal-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .cal-legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
     }
 
     .chip-row {
@@ -1449,15 +1627,6 @@
            ===================================================== -->
       <section id="tab-home" class="tab-panel active">
         <div class="home-body">
-          <!-- 実行中タイマーのミニバー -->
-          <div id="homeRunningCard" class="running-card" onclick="switchTab('timer')">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F0A38A" stroke-width="2.3"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
-              <span style="font-size:12px;font-weight:800;">集中タイマー稼働中</span>
-            </div>
-            <span id="homeRunningTime" style="font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;">25:00</span>
-          </div>
-
           <!-- 今日の食費（超シンプル：金額入力＋プラスマークのみ） -->
           <div class="card-box gold">
             <div class="section-head">
@@ -1539,9 +1708,9 @@
 
           <!-- クイックナビ -->
           <div class="action-row-2">
-            <button class="pill-btn primary" onclick="switchTab('timer')">
-              <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M9 2h6"></path></svg>
-              タイマーへ
+            <button class="pill-btn primary" onclick="switchTab('records')">
+              <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              節約ログを見る
             </button>
             <button class="pill-btn" onclick="switchTab('gacha')">
               <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line></svg>
@@ -1552,48 +1721,67 @@
       </section>
 
       <!-- =====================================================
-           TAB 2: タイマー
+           TAB 2: 節約ログ
            ===================================================== -->
-      <section id="tab-timer" class="tab-panel pad-panel">
+      <section id="tab-records" class="tab-panel pad-panel">
         <div class="section-head" style="margin-bottom:14px;">
           <h2 class="section-title">
-            <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E8836B" stroke-width="2.2" stroke-linecap="round"><circle cx="7.5" cy="15.5" r="4.5"></circle><path d="M21 2l-9.6 9.6"></path><path d="M15.5 7.5l3 3L22 7l-3-3"></path></svg>
-            ネジ巻き集中タイマー
-          </h2>
-          <span id="timerStatusLabel" style="font-size:11px;font-weight:800;color:var(--accent);">待機中</span>
-        </div>
-
-        <div class="card-box tint" style="text-align:center;">
-          <div class="timer-ring-box">
-            <svg class="timer-ring-svg" viewBox="0 0 180 180">
-              <circle cx="90" cy="90" r="78" fill="none" stroke="#FFFFFF" stroke-width="10"></circle>
-              <circle id="timerRingProgress" cx="90" cy="90" r="78" fill="none" stroke="#E8836B" stroke-width="10" stroke-linecap="round" stroke-dasharray="490.09" stroke-dashoffset="0"></circle>
+            <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E8836B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
             </svg>
-            <div id="timerDisplay" class="timer-digits">25:00</div>
-            <div id="timerRewardText" class="timer-reward-sub">完了で +50ポイント</div>
-          </div>
+            節約ログ
+          </h2>
+          <span id="recordsCountPill" class="saving-total-pill">今月 0件</span>
+        </div>
 
-          <div style="display:flex;gap:10px;">
-            <button id="btnTimerToggle" class="btn-primary" style="flex:1;" onclick="toggleTimer()">スタート</button>
-            <button class="btn-soft" style="padding:0 18px;" onclick="resetTimer()">リセット</button>
+        <div class="records-summary-grid">
+          <div class="record-stat-card peach">
+            <div class="record-stat-label">2,000円以下</div>
+            <div id="statClearDays" class="record-stat-val">0回</div>
+          </div>
+          <div class="record-stat-card blush">
+            <div class="record-stat-label">月の節約額</div>
+            <div id="statTotalSaved" class="record-stat-val">¥0</div>
+          </div>
+          <div class="record-stat-card">
+            <div class="record-stat-label">平均食費</div>
+            <div id="statAvgGrocery" class="record-stat-val">¥0</div>
           </div>
         </div>
 
-        <p class="section-sub">時間プリセット</p>
-        <div class="chip-row" id="presetRow">
-          <button class="select-chip" data-sec="10" onclick="setPreset(10, this)">10秒</button>
-          <button class="select-chip" data-sec="900" onclick="setPreset(900, this)">15分</button>
-          <button class="select-chip active" data-sec="1500" onclick="setPreset(1500, this)">25分</button>
-          <button class="select-chip" data-sec="2700" onclick="setPreset(2700, this)">45分</button>
-          <button class="select-chip" data-sec="3600" onclick="setPreset(3600, this)">60分</button>
+        <!-- カレンダーカード -->
+        <div class="card-box">
+          <div class="cal-header">
+            <button class="cal-nav-btn" onclick="changeCalMonth(-1)" aria-label="前の月">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <div id="calMonthTitle" class="cal-month-title">2026年 12月</div>
+            <button class="cal-nav-btn" onclick="changeCalMonth(1)" aria-label="次の月">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+
+          <div class="cal-weekdays">
+            <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+
+          <div class="cal-legend">
+            <span class="cal-legend-item"><span class="cal-legend-dot" style="background:#BCE5C9;"></span>2,000円以下</span>
+            <span class="cal-legend-item"><span class="cal-legend-dot" style="background:#F2C8BE;"></span>2,000円超</span>
+          </div>
         </div>
 
-        <p class="section-sub">カテゴリ</p>
-        <div class="chip-row" id="categoryRow">
-          <button class="select-chip" onclick="setCategory('勉強', this)">勉強</button>
-          <button class="select-chip active" onclick="setCategory('仕事', this)">仕事</button>
-          <button class="select-chip" onclick="setCategory('創作', this)">創作</button>
-          <button class="select-chip" onclick="setCategory('家事', this)">家事</button>
+        <!-- 選択日または月内の履歴リスト -->
+        <div class="card-box">
+          <div class="section-head">
+            <h3 id="historyListHeading" class="section-title">今月のきろく</h3>
+            <button id="btnClearCalFilter" class="btn-soft" style="display:none;" onclick="clearSelectedCalDate()">月全体を見る</button>
+          </div>
+          <div id="groceryHistoryList" class="grocery-history-list"></div>
         </div>
       </section>
 
@@ -1748,9 +1936,9 @@
         <span>ホーム</span>
         <span class="nav-dot"></span>
       </button>
-      <button class="nav-btn" data-tab="timer" onclick="switchTab('timer')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5"></path><path d="M9 2h6"></path></svg>
-        <span>タイマー</span>
+      <button class="nav-btn" data-tab="records" onclick="switchTab('records')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <span>節約ログ</span>
         <span class="nav-dot"></span>
       </button>
       <button class="nav-btn" data-tab="gacha" onclick="switchTab('gacha')">
@@ -1839,6 +2027,7 @@
         layouts,
         houseCfg: JSON.parse(JSON.stringify(DEFAULT_HOUSE_CFG)),
         todayGroceries: [],
+        groceryHistory: [],
         choreCountToday: 0,
         choreDate: new Date().toDateString(),
         logs: [{ id: Date.now(), text: 'Loomi の小さな島がはじまりました', detail: 'おうちだけの島からスタート', time: 'はじめ' }]
@@ -1852,18 +2041,16 @@
     let decorHouseLv = 1;
     let deferredInstallPrompt = null;
 
-    // タイマー状態
-    let timerPresetSec = 1500;
-    let timerRemainSec = 1500;
-    let timerRunning = false;
-    let timerCategory = '仕事';
-    let timerInterval = null;
+    // 節約ログ カレンダー状態
+    const _initNow = new Date();
+    let calYear = _initNow.getFullYear();
+    let calMonth = _initNow.getMonth(); // 0-11
+    let selectedCalDateKey = null;      // 'YYYY-MM-DD' または null（月全体）
 
-    // 読み込み済み画像キャッシュ
     const loadedAssets = {
-      islands: {},      // spring..winter -> dataUrl
-      houses: { normal: {}, winter: {} }, // lv 1..4 -> dataUrl
-      props: { spring: {}, summer: {}, autumn: {}, winter: {} }, // itemId -> dataUrl
+      islands: {},
+      houses: { normal: {}, winter: {} },
+      props: { spring: {}, summer: {}, autumn: {}, winter: {} },
       status: {}        // key -> 'OK' | '未検出'
     };
 
@@ -1878,7 +2065,8 @@
           ...parsed,
           ownedCounts: { ...def.ownedCounts, ...(parsed.ownedCounts || {}) },
           houseCfg: { ...def.houseCfg, ...(parsed.houseCfg || {}) },
-          layouts: { ...def.layouts, ...(parsed.layouts || {}) }
+          layouts: { ...def.layouts, ...(parsed.layouts || {}) },
+          groceryHistory: Array.isArray(parsed.groceryHistory) ? parsed.groceryHistory : []
         };
         if (merged.choreDate !== new Date().toDateString()) {
           merged.choreDate = new Date().toDateString();
@@ -2270,8 +2458,6 @@
         fallbackHouse.innerHTML = getFallbackHouseSvg(season, lv);
       }
 
-      const overlay = document.getElementById('houseSvgOverlay');
-      overlay.classList.toggle('timer-running', timerRunning);
       const smokeG = document.getElementById('svgSmokeGroup');
       smokeG.setAttribute('transform', `translate(${hCfg.smokeX}, ${hCfg.smokeY}) scale(${hCfg.smokeS})`);
       const keyG = document.getElementById('svgKeyGroup');
@@ -2625,16 +2811,43 @@
 
     function confirmDailyGrocery() {
       const total = state.todayGroceries.reduce((s, x) => s + x.amount, 0);
+      const itemCount = state.todayGroceries.length;
+      const now = new Date();
+      const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
+      const dateKey = formatDateKey(now);
+      const dateLabel = `${now.getMonth() + 1}/${now.getDate()}(${weekdays[now.getDay()]})`;
+      const timeLabel = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const cleared = total <= GROCERY_LIMIT;
+      const saved = cleared ? (GROCERY_LIMIT - total) : 0;
+      const gainedExp = cleared ? (50 + Math.floor(saved / 100) * 5) : 0;
+
+      state.groceryHistory.unshift({
+        id: Date.now(),
+        dateKey,
+        dateLabel,
+        timeLabel,
+        total,
+        itemCount,
+        cleared,
+        saved,
+        exp: gainedExp
+      });
+      if (state.groceryHistory.length > 300) state.groceryHistory.pop();
+
+      // カレンダーを今月に合わせて今日を選択状態に
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      selectedCalDateKey = dateKey;
+
       state.todayGroceries = [];
-      if (total <= GROCERY_LIMIT) {
-        const saved = GROCERY_LIMIT - total;
-        const gainedExp = 50 + Math.floor(saved / 100) * 5;
+      if (cleared) {
         addExp(gainedExp);
         addLog(`食費確定（¥${total.toLocaleString()}）`, `2,000円以下達成 +${gainedExp} EXP`);
         showToast(`2,000円以下クリア！ +${gainedExp} EXP`);
       } else {
         addLog(`食費確定（¥${total.toLocaleString()}）`, '記録しました');
-        showToast(`¥${total.toLocaleString()} を記録しました`);
+        showToast(`¥${total.toLocaleString()} を節約ログに記録しました`);
       }
       saveState();
       updateAllUI();
@@ -2652,84 +2865,173 @@
     }
 
     /* =========================================================================
-       8. TIMER
+       8. GROCERY HISTORY & CALENDAR (節約ログ)
        ========================================================================= */
-    function formatMMSS(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
+    function formatDateKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
     }
 
-    function calcTimerReward(sec) {
-      if (sec <= 30) return { pts: 20, exp: 20 };
-      const mins = Math.round(sec / 60);
-      return { pts: mins * 2, exp: mins };
+    function getEntryDateKey(entry) {
+      if (entry.dateKey) return entry.dateKey;
+      const d = new Date(entry.id || Date.now());
+      return formatDateKey(d);
     }
 
-    function updateTimerView() {
-      document.getElementById('timerDisplay').textContent = formatMMSS(timerRemainSec);
-      document.getElementById('homeRunningTime').textContent = formatMMSS(timerRemainSec);
-      const rw = calcTimerReward(timerPresetSec);
-      document.getElementById('timerRewardText').textContent = `完了で +${rw.pts}ポイント`;
-      const ratio = timerPresetSec > 0 ? (1 - timerRemainSec / timerPresetSec) : 0;
-      document.getElementById('timerRingProgress').style.strokeDashoffset = (490.09 * (1 - ratio)).toFixed(2);
-      document.getElementById('timerStatusLabel').textContent = timerRunning ? '稼働中' : '待機中';
-      document.getElementById('btnTimerToggle').textContent = timerRunning ? '一時停止' : (timerRemainSec < timerPresetSec ? '再開する' : 'スタート');
-      document.getElementById('homeRunningCard').classList.toggle('show', timerRunning);
-      const ov = document.getElementById('houseSvgOverlay');
-      if (ov) ov.classList.toggle('timer-running', timerRunning);
-    }
-
-    function setPreset(sec, btn) {
-      if (timerRunning) { showToast('一時停止してから変更してください'); return; }
-      timerPresetSec = sec;
-      timerRemainSec = sec;
-      document.querySelectorAll('#presetRow .select-chip').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      updateTimerView();
-    }
-
-    function setCategory(cat, btn) {
-      timerCategory = cat;
-      document.querySelectorAll('#categoryRow .select-chip').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-    }
-
-    function toggleTimer() {
-      if (timerRunning) {
-        clearInterval(timerInterval);
-        timerRunning = false;
-      } else {
-        if (timerRemainSec <= 0) timerRemainSec = timerPresetSec;
-        timerRunning = true;
-        timerInterval = setInterval(() => {
-          timerRemainSec -= 1;
-          updateTimerView();
-          if (timerRemainSec <= 0) completeTimer();
-        }, 1000);
+    function changeCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear -= 1;
+      } else if (calMonth > 11) {
+        calMonth = 0;
+        calYear += 1;
       }
-      updateTimerView();
+      selectedCalDateKey = null;
+      renderGroceryHistory();
     }
 
-    function resetTimer() {
-      clearInterval(timerInterval);
-      timerRunning = false;
-      timerRemainSec = timerPresetSec;
-      updateTimerView();
+    function selectCalDate(dateKey) {
+      selectedCalDateKey = (selectedCalDateKey === dateKey) ? null : dateKey;
+      renderGroceryHistory();
     }
 
-    function completeTimer() {
-      clearInterval(timerInterval);
-      timerRunning = false;
-      const rw = calcTimerReward(timerPresetSec);
-      timerRemainSec = timerPresetSec;
-      state.coins += rw.pts;
-      addExp(rw.exp);
-      addLog(`集中タイマー（${timerCategory}）`, `+${rw.pts} P / +${rw.exp} EXP`);
+    function clearSelectedCalDate() {
+      selectedCalDateKey = null;
+      renderGroceryHistory();
+    }
+
+    function renderGroceryHistory() {
+      const allList = state.groceryHistory || [];
+      const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+      const monthList = allList.filter(x => getEntryDateKey(x).startsWith(monthPrefix));
+
+      // 日付ごとの集計マップ（カレンダー表示用）
+      const dayMap = {};
+      monthList.forEach(entry => {
+        const key = getEntryDateKey(entry);
+        if (!dayMap[key]) {
+          dayMap[key] = { total: 0, count: 0, allCleared: true, entries: [] };
+        }
+        dayMap[key].total += entry.total;
+        dayMap[key].count += 1;
+        if (!entry.cleared) dayMap[key].allCleared = false;
+        dayMap[key].entries.push(entry);
+      });
+
+      // 月間サマリー更新
+      const clearDays = monthList.filter(x => x.cleared).length;
+      const totalSaved = monthList.reduce((sum, x) => sum + (x.saved || 0), 0);
+      const avg = monthList.length > 0
+        ? Math.round(monthList.reduce((sum, x) => sum + x.total, 0) / monthList.length)
+        : 0;
+
+      const countEl = document.getElementById('recordsCountPill');
+      if (countEl) countEl.textContent = `${calMonth + 1}月 ${monthList.length}件`;
+      const clearEl = document.getElementById('statClearDays');
+      if (clearEl) clearEl.textContent = `${clearDays}回`;
+      const savedEl = document.getElementById('statTotalSaved');
+      if (savedEl) savedEl.textContent = `¥${totalSaved.toLocaleString()}`;
+      const avgEl = document.getElementById('statAvgGrocery');
+      if (avgEl) avgEl.textContent = `¥${avg.toLocaleString()}`;
+
+      // カレンダー描画
+      const titleEl = document.getElementById('calMonthTitle');
+      if (titleEl) titleEl.textContent = `${calYear}年 ${calMonth + 1}月`;
+
+      const gridEl = document.getElementById('calGrid');
+      if (gridEl) {
+        gridEl.innerHTML = '';
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const todayKey = formatDateKey(new Date());
+
+        for (let i = 0; i < firstDay; i++) {
+          const empty = document.createElement('div');
+          empty.className = 'cal-cell is-empty';
+          gridEl.appendChild(empty);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const key = `${monthPrefix}-${String(day).padStart(2, '0')}`;
+          const info = dayMap[key];
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          const classes = ['cal-cell'];
+          if (key === todayKey) classes.push('is-today');
+          if (key === selectedCalDateKey) classes.push('is-selected');
+          if (info) {
+            classes.push(info.total <= GROCERY_LIMIT ? 'has-clear' : 'has-over');
+          }
+          cell.className = classes.join(' ');
+          cell.innerHTML = `
+            <span class="cal-day-num">${day}</span>
+            ${info ? `<span class="cal-day-amt">¥${info.total.toLocaleString()}</span>` : ''}
+          `;
+          cell.onclick = () => selectCalDate(key);
+          gridEl.appendChild(cell);
+        }
+      }
+
+      // 下部リスト（選択日 or 月全体）
+      const headingEl = document.getElementById('historyListHeading');
+      const clearFilterBtn = document.getElementById('btnClearCalFilter');
+      let targetList = monthList;
+
+      if (selectedCalDateKey && selectedCalDateKey.startsWith(monthPrefix)) {
+        const dayNum = parseInt(selectedCalDateKey.split('-')[2], 10);
+        if (headingEl) headingEl.textContent = `${calMonth + 1}月${dayNum}日のきろく`;
+        if (clearFilterBtn) clearFilterBtn.style.display = 'inline-flex';
+        targetList = dayMap[selectedCalDateKey] ? dayMap[selectedCalDateKey].entries : [];
+      } else {
+        if (headingEl) headingEl.textContent = `${calMonth + 1}月のきろく`;
+        if (clearFilterBtn) clearFilterBtn.style.display = 'none';
+      }
+
+      const wrap = document.getElementById('groceryHistoryList');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+
+      if (targetList.length === 0) {
+        wrap.innerHTML = selectedCalDateKey
+          ? '<div style="text-align:center;padding:20px 8px;font-size:12px;font-weight:700;color:var(--text-muted);">この日の食費のきろくはありません。</div>'
+          : '<div style="text-align:center;padding:20px 8px;font-size:12px;font-weight:700;color:var(--text-muted);">この月のきろくはまだありません。<br>ホームの「今日を確定する」から残せます。</div>';
+        return;
+      }
+
+      targetList.forEach(entry => {
+        const card = document.createElement('div');
+        card.className = 'grocery-history-card';
+        const badgeHtml = entry.cleared
+          ? `<span class="history-badge-clear">2,000円以下 +${entry.exp} EXP</span>`
+          : `<span class="history-badge-over">記録</span>`;
+        const subText = entry.cleared
+          ? `¥${(entry.saved || 0).toLocaleString()} 節約・${entry.timeLabel || ''}`
+          : `${entry.timeLabel || ''}`;
+
+        card.innerHTML = `
+          <span class="history-date-badge">${entry.dateLabel}</span>
+          <div class="history-main">
+            <div class="history-amount-row">
+              <span class="history-amount">¥${entry.total.toLocaleString()}</span>
+              ${badgeHtml}
+            </div>
+            <div class="history-sub">${subText}</div>
+          </div>
+          <button class="grocery-del-btn" aria-label="記録を削除">×</button>
+        `;
+        card.querySelector('button').onclick = () => deleteGroceryHistory(entry.id);
+        wrap.appendChild(card);
+      });
+    }
+
+    function deleteGroceryHistory(id) {
+      state.groceryHistory = (state.groceryHistory || []).filter(x => x.id !== id);
       saveState();
-      updateTimerView();
-      updateAllUI();
-      showInfoModal('集中おつかれさま！', `+${rw.pts}ポイント と +${rw.exp} EXP を獲得しました。`);
+      renderGroceryHistory();
+      showToast('節約ログを削除しました');
     }
 
     /* =========================================================================
@@ -3016,7 +3318,7 @@
       document.getElementById('stageSection').style.display = showStage ? 'block' : 'none';
       if (!showStage && editMode) toggleEditMode();
       document.getElementById('mainScroll').scrollTop = 0;
-
+      if (tab === 'records') renderGroceryHistory();
       if (tab === 'gacha') renderCollection();
       if (tab === 'decor') { renderDecorList(); syncHouseSliders(); }
       if (tab === 'settings') { renderLogs(); renderAssetStatus(); }
@@ -3043,6 +3345,7 @@
       document.getElementById('headerLvPill').textContent = `LV.${state.houseLevel}`;
       document.getElementById('choreTodayPill').textContent = `今日 ${state.choreCountToday}回`;
       renderGroceryCard();
+      renderGroceryHistory();
       renderStage();
       renderCollection();
       renderDecorList();
@@ -3079,7 +3382,6 @@
       updateQuietClock();
       setInterval(updateQuietClock, 15000);
       syncHouseSliders();
-      updateTimerView();
       updateAllUI();
       reloadGitHubAssets();
     };
